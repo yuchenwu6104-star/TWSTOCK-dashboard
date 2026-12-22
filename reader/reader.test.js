@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { parse, direction, columnKind } from './client/values.js'
 import { render } from './markdown.js'
 import { lineChart, timeline } from './charts.js'
+import { parseNote } from './articles.js'
 import { recolor, tintMarks } from './dots.js'
 import { chips, etfGrid, supplier } from './lines.js'
 import { setupFind } from './client/find.js'
@@ -302,4 +303,10 @@ describe('漲紅跌綠', () => {
     const [, , a, b] = root.querySelectorAll('tbody td')
     expect([a.querySelector('.down').textContent, a.querySelector('.up').textContent, b.querySelector('.up').textContent]).toEqual(['−5.22', '+6.40', '+1.35'])
   })
+})
+
+it('HackMD 筆記：標題、影片出處、AI 聲明分開排，內文不動', () => {
+  const n = parseNote('---\ntype: x\n---\n\n# 標題\n\n> 原始影片：[A [b] | C](https://youtu.be/x) | 頻道 | 2026-12-21\n\n第一段\n\n## 小標\n\n第二段\n\n---\n\n*本文根據 YouTube 影片內容由 AI 整理生成，僅供參考。*\n')
+  expect(n).toEqual({ heading: '標題', video: { title: 'A [b] | C', url: 'https://youtu.be/x', from: ['頻道', '2026-12-21'] }, body: '第一段\n\n## 小標\n\n第二段', note: '本文根據 YouTube 影片內容由 AI 整理生成，僅供參考。' })
+  expect(parseNote('沒有標題\n\n內文').body).toBe('沒有標題\n\n內文')
 })

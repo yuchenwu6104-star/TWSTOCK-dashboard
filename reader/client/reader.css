@@ -308,3 +308,27 @@ html:has(dialog[open]) { overflow: hidden; }
 .tw .up .bar, .tw .bar.up { --k: var(--up); }
 .tw .down .bar, .tw .bar.down { --k: var(--down); }
 .r-doc .bar.up, .r-doc .bar.down { color: inherit; }
+
+/* 文章：長文閱讀，欄寬窄一點、行距寬一點 */
+.a-doc { max-width: 40em; margin: 0 auto; font-size: 1.06rem; line-height: 1.9; }
+.a-doc h1 { font-size: 1.6rem; margin: 14px 0 8px; }
+.a-doc h2 { font-size: 1.28rem; margin: 48px 0 14px; }
+.r-doc.a-doc p { margin: 18px 0; }
+.r-doc .a-sub { margin: 0 0 6px !important; color: var(--dim); line-height: 1.6; }
+.r-doc .a-meta { margin: 6px 0 16px !important; font-size: .88rem; color: var(--dim); }
+.a-doc blockquote { font-size: 1rem; }
+.r-app .a-video { display: block; margin: 0 0 26px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--ink); font-size: .92rem; line-height: 1.5; text-decoration: none; }
+.a-video small { display: block; color: var(--accent); }
+.a-end { margin-top: 40px !important; padding-top: 14px; border-top: 1px solid var(--line); font-size: .86rem; color: var(--dim); }
+.a-more { max-width: 42em; margin: 24px auto 0; display: grid; gap: 10px; }
+.r-app .a-more a { padding: 12px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--ink); line-height: 1.5; text-decoration: none; }
+.a-more small { display: block; color: var(--dim); }
+.a-index { max-width: 46rem; margin: 0 auto; padding: 14px 16px 60px; }
+.a-find { width: 100%; padding: 10px 12px; font: inherit; font-size: 1rem; color: inherit; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
+.a-index > p { margin: 10px 2px; font-size: .88rem; }
+.a-list { list-style: none; }
+.a-list li { border-bottom: 1px solid var(--line); }
+.r-app .a-list a { display: block; padding: 14px 2px; color: var(--ink); line-height: 1.5; text-decoration: none; }
+.a-list small { display: block; color: var(--dim); }
+.a-list b { font-size: 1.08rem; }
+.a-list a span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin-top: 2px; font-size: .92rem; color: var(--dim); }
