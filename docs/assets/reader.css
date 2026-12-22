@@ -359,10 +359,19 @@ html:has(dialog[open]) { overflow: hidden; }
 .r-top header a { padding: 8px 0; text-decoration: none; }
 .r-h { margin-top: 30px; }
 .r-home > h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+/* 按天分段：捲動時日期停在頂端 */
+.a-day + .a-day { margin-top: 26px; }
+.a-day h3 { display: flex; align-items: baseline; gap: .5em; margin-bottom: 10px; padding: 8px 2px; border-bottom: 2px solid var(--line); font-size: 1.08rem; font-variant-numeric: tabular-nums; }
+.a-day h3 span { color: var(--accent); font-size: .88rem; }
+.a-day h3 small { margin-left: auto; color: var(--dim); font-weight: 400; }
+.a-index .a-day h3 { position: sticky; top: var(--bar); z-index: 2; background: var(--bg); }
+.a-index .a-find { margin-bottom: 12px; }
+.r-top .a-day + .a-day { margin-top: 14px; }
+.r-top .a-day h3 { padding-top: 0; }
 /* 平板三個方塊並排，不留 2+1 的空洞 */
 @media (min-width: 720px) { .r-latest, .r-top .a-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 660px) {
   .r-top .a-tiles { gap: 10px; }
   .r-top .a-tile { padding: 13px 16px; }
-  .r-top .a-tile + .a-tile span { display: none; }
+  .r-top .a-tile + .a-tile span, .r-top .a-day + .a-day span:not([data-ago]) { display: none; }
 }

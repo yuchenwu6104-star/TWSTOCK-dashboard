@@ -1,3 +1,5 @@
+import './ago.js'
+
 const lists = [...document.querySelectorAll('.r-days')]
 const months = lists.map((l) => l.dataset.month)
 const select = document.querySelector('.r-month select')
@@ -35,9 +37,3 @@ select.addEventListener('change', () => go({ month: select.value }))
 steps.forEach((b) => b.addEventListener('click', () => go({ month: months[months.indexOf(month) + +b.dataset.step] })))
 cats.forEach((b) => b.addEventListener('click', () => go({ cat: b.dataset.cat })))
 show()
-
-const today = new Date().setHours(0, 0, 0, 0)
-for (const el of document.querySelectorAll('[data-ago]')) {
-  const days = Math.round((today - new Date(`${el.dataset.ago}T00:00:00`)) / 86400000)
-  el.textContent = days <= 0 ? '今天' : days === 1 ? '昨天' : `${days} 天前`
-}
