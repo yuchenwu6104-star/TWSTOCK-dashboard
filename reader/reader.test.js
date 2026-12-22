@@ -1,9 +1,12 @@
 // @vitest-environment jsdom
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { parse, direction, columnKind } from './client/values.js'
 import { phrase, render } from './markdown.js'
 import { lineChart, timeline } from './charts.js'
-import { parseNote } from './articles.js'
+import { build as buildArticles, parseNote, stored, sync } from './articles.js'
 import { recolor, tintMarks } from './dots.js'
 import { chips, etfGrid, supplier } from './lines.js'
 import { setupFind } from './client/find.js'
@@ -330,4 +333,29 @@ it('標題斷詞：標點不落單、特殊字元有跳脫、文字不變', () =
   expect(phrase(t)).toContain('「勇氣」')
   expect(phrase(t)).not.toMatch(/<wbr>[，」]|<b>/)
   expect(phrase(t).replaceAll('<wbr>', '')).toBe('Apple 用「勇氣」拿掉耳機孔，&lt;b&gt;十年後')
+})
+
+it('文章同步：只收新發布的、單篇失敗不影響其他篇、按天分段、首頁只換文章區', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'articles-'))
+  const store = join(dir, 'store')
+  const note = (shortId, publishedAt) => ({ shortId, title: `標題${shortId}`, publishedAt, publishLink: `https://hackmd.io/@x/${shortId}`, content: '摘要' })
+  const notes = [note('d', '2027-01-01T01:00:00Z'), note('c', '2026-12-31T15:00:00Z'), note('b', '2026-12-31T10:00:00Z'), note('old', '2026-12-01T00:00:00Z')]
+  let broken = true
+  const asked = []
+  const source = { list: async () => notes, text: async (id) => { asked.push(id); if (id === 'c' && broken) throw new Error('壞了'); return `# 標題${id}\n\n內文${id}` } }
+  const opt = { store, source, since: '2026-12-10' }
+  expect(await sync(opt)).toEqual({ added: ['標題d', '標題b'], failed: ['壞了'] })
+  broken = false
+  expect((await sync(opt)).added).toEqual(['標題c'])
+  asked.length = 0
+  expect(await sync(opt)).toEqual({ added: [], failed: [] })
+  expect(asked).toEqual([])
+
+  writeFileSync(join(dir, 'index.html'), '前<!--articles-->舊<!--/articles-->後')
+  expect(buildArticles(stored(store), dir)).toBe(3)
+  const index = readFileSync(join(dir, 'a/index.html'), 'utf8')
+  expect(index.match(/<h3><time[^>]*>[^<]*/g).map((x) => x.replace(/<[^>]*>/g, ''))).toEqual(['1/1（五）', '2026 年 12/31（四）'])
+  expect(index).toContain('2 篇')
+  expect(readFileSync(join(dir, 'index.html'), 'utf8').replaceAll('<wbr>', '')).toMatch(/^前<!--articles--><section[\s\S]*標題b[\s\S]*<!--\/articles-->後$/)
+  rmSync(dir, { recursive: true })
 })

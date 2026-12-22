@@ -1,3 +1,5 @@
+import './ago.js'
+
 // 文章頁的目錄；文章列表的篩選
 const toc = document.querySelector('.r-sheet')
 document.querySelector('.r-tocbtn')?.addEventListener('click', () => toc.showModal())
@@ -7,10 +9,11 @@ toc?.addEventListener('click', (e) => {
 document.querySelector('.a-find')?.addEventListener('input', (e) => {
   const words = e.target.value.toLowerCase().split(/\s+/).filter(Boolean)
   let any = false
-  for (const card of document.querySelectorAll('.a-list > a')) {
+  for (const card of document.querySelectorAll('.a-tile')) {
     card.hidden = !words.every((w) => card.textContent.toLowerCase().includes(w))
     any ||= !card.hidden
   }
+  for (const day of document.querySelectorAll('.a-day')) day.hidden = !day.querySelector('.a-tile:not([hidden])')
   document.querySelector('.r-none').hidden = any
 })
 

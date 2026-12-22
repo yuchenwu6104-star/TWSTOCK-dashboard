@@ -51,7 +51,17 @@ ${others.length ? `<footer class="r-others">同一天：${others.map((r) => `<a 
   })
 }
 
-const tile = (a, root) => `<a class="r-card a-tile" href="${root}${a.id}/"><small>${esc(a.from || '文章')}</small><b>${phrase(a.title)}</b><span>${esc(a.summary)}</span><i>${dayLabel(a.date)} · ${a.minutes} 分鐘</i></a>`
+const tile = (a, root) => `<a class="r-card a-tile" href="${root}${a.id}/"><small>${esc(a.from || '文章')}</small><b>${phrase(a.title)}</b><span>${esc(a.summary)}</span><i>${a.minutes} 分鐘</i></a>`
+
+// 文章按天分段；跨年時把年份寫出來
+const byDay = (items, root, all = items) => [...new Set(items.map((a) => a.date))].map((date) => {
+  const count = all.filter((a) => a.date === date).length
+  return `<section class="a-day"><h3><time datetime="${date}">${date.slice(0, 4) === all[0].date.slice(0, 4) ? '' : `${date.slice(0, 4)} 年 `}${dayLabel(date)}</time><span data-ago="${date}"></span><small>${count} 篇</small></h3>
+<div class="a-tiles">${items.filter((a) => a.date === date).map((a) => tile(a, root)).join('\n')}</div></section>`
+}).join('\n')
+
+export const homeArticles = (articles) => `<!--articles-->${articles.length ? `<section class="r-top" aria-label="最新文章"><header><h2>文章</h2><a href="a/">全部文章 ›</a></header>
+${byDay(articles.slice(0, 3), 'a/', articles)}</section>` : ''}<!--/articles-->`
 
 export function articlePage({ title, heading, date, minutes, video, note, url, html, toc, summary, older, newer }) {
   const step = (a, label, mark) => (a ? `<a href="../${a.id}/" aria-label="${label}：${esc(a.title)}">${mark}</a>` : '<i></i>')
@@ -81,14 +91,13 @@ ${html}
   })
 }
 
-export function articleIndex({ items, total }) {
+export function articleIndex(items) {
   return page({
     root: '../', title: '文章', description: '訪談摘錄與文章', script: 'article.js',
     body: `<nav class="r-bar"><a href="../" class="r-back">‹ 首頁</a><b>文章</b><i class="r-tocbtn"></i></nav>
 <main class="a-index">
 <input class="a-find" type="search" placeholder="找標題、頻道、摘要" aria-label="找文章" autocomplete="off">
-${items.length < total ? `<p class="r-dim">預覽版：先放 ${items.length} 篇，HackMD 上公開的共 ${total.toLocaleString('en-US')} 篇。</p>` : ''}
-<div class="a-tiles a-list">${items.map((a) => tile(a, '')).join('\n')}</div>
+${byDay(items, '')}
 <p class="r-dim r-none" hidden>沒有符合的文章。</p>
 </main>`,
   })
@@ -113,9 +122,8 @@ export function homePage({ items, latest, articles = [] }) {
     root: '', title: '收盤觀察與日報', description: '台股收盤觀察、美股收盤觀察、機票日報', script: 'home.js',
     body: `<main class="r-home">
 <h1>最新文章與報告</h1>
-${articles.length ? `<section class="r-top" aria-label="最新文章"><header><h2>文章</h2><a href="a/">全部文章 ›</a></header>
-<div class="a-tiles">${articles.slice(0, 3).map((a) => tile(a, 'a/')).join('\n')}</div></section>
-` : ''}<h2 class="r-h">報告</h2>
+${homeArticles(articles)}
+<h2 class="r-h">報告</h2>
 <section class="r-latest" aria-label="最新報告">
 ${cards}
 </section>

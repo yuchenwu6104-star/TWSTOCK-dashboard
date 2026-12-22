@@ -1,39 +1,73 @@
-// 把 HackMD 個人頁上「公開」的筆記產生成閱讀頁：node articles.js <筆記代碼…>
+// HackMD 個人頁上「公開」的文章：
+//   node articles.js        從 reader/articles/ 的原文重新產生網頁（不連網）
+//   node articles.js sync   先看公開清單有沒有新文章，有才下載並重新產生
 // 只讀公開清單與公開原文，不登入、不用 token；沒列在公開頁的筆記不會進來。
-import { mkdirSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { render } from './markdown.js'
-import { articleIndex, articlePage } from './pages.js'
+import { articleIndex, articlePage, homeArticles } from './pages.js'
 
-const USER = 'slking995'
+const HERE = dirname(fileURLToPath(import.meta.url))
+const STORE = join(HERE, 'articles')
+const OUT = join(HERE, '../docs')
 const SITE = 'https://hackmd.io'
-const OUT = join(dirname(fileURLToPath(import.meta.url)), '../docs')
+const USER = 'slking995'
+const SINCE = '2026-12-22T08:20:46.792Z' // 只收這之後發布的，更早的舊文不補
+const MAX_PAGES = 5
 
 async function get(url) {
   const r = await fetch(url, { signal: AbortSignal.timeout(20_000) })
   if (!r.ok) throw new Error(`HackMD 回應 ${r.status}：${url}`)
   return r
 }
+const remote = {
+  async list(page) {
+    const { notes } = await (await get(`${SITE}/api/@${USER}/notes?limit=50&page=${page}&keyword=&sortBy=publishedAt&order=desc`)).json()
+    if (!Array.isArray(notes) || !notes.length) throw new Error('HackMD 公開清單是空的，格式可能改了')
+    return notes
+  },
+  async text(id) {
+    const r = await get(`${SITE}/@${USER}/${id}/download`)
+    if (!/markdown/.test(r.headers.get('content-type'))) throw new Error(`拿到的不是原文：${id}`)
+    return r.text()
+  },
+}
 
-export async function list() {
-  const notes = []
-  for (let page = 1, pages = 1; page <= pages; page++) {
-    const d = await (await get(`${SITE}/api/@${USER}/notes?limit=50&page=${page}&keyword=&sortBy=publishedAt&order=desc`)).json()
-    pages = d.meta.totalPages
-    notes.push(...d.notes)
+// 下載還沒收過的新文章。單篇失敗不影響其他篇，也不重試，等下一次排程。
+export async function sync({ store = STORE, source = remote, since = SINCE } = {}) {
+  mkdirSync(store, { recursive: true })
+  const isNew = (n) => n.publishedAt > since && !existsSync(join(store, `${n.shortId}.json`))
+  const fresh = []
+  for (let page = 1; page <= MAX_PAGES; page++) {
+    const notes = await source.list(page)
+    fresh.push(...notes.filter(isNew))
+    if (!notes.every(isNew)) break // 已經接上收過的，不用再往前翻
   }
-  return notes
+  const added = []
+  const failed = []
+  for (const { shortId, title, publishedAt, publishLink, content } of fresh) {
+    try {
+      if (!/^[\w-]+$/.test(shortId)) throw new Error(`代碼格式不對：${shortId}`)
+      const text = await source.text(shortId)
+      if (!text.trim()) throw new Error(`原文是空的：${shortId}`)
+      writeFileSync(join(store, `${shortId}.json`), `${JSON.stringify({ shortId, title, publishedAt, publishLink, content, source: text }, null, 1)}\n`)
+      added.push(title)
+    } catch (e) {
+      failed.push(e.message)
+    }
+  }
+  return { added, failed }
 }
 
-async function text(id) {
-  const r = await get(`${SITE}/@${USER}/${id}/download`)
-  if (!/markdown/.test(r.headers.get('content-type'))) throw new Error(`拿到的不是原文：${id}`)
-  return r.text()
-}
+export const stored = (store = STORE) => readdirSync(store).filter((f) => f.endsWith('.json')).map((f) => JSON.parse(readFileSync(join(store, f), 'utf8')))
 
 const taipei = (iso) => new Date(Date.parse(iso) + 8 * 3600_000).toISOString().slice(0, 10)
 const plain = (s) => s.replace(/\[(.+)\]\(https?:[^)\s]*\)/g, '$1').replace(/[*_`\\]/g, '').trim()
+
+// HackMD 自動摘要有時把影片出處也抓進來，還帶著跳脫字元
+const tidy = (s) => s.replace(/&apos;|&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&')
+  .replace(/^\s*原始影片[：:].*?\d{4}-\d\d-\d\d\s*(?:導言\s*)?/, '').trim()
 
 // 原文 → { heading, video, body, note }：標題、影片出處、AI 聲明拿出來另外排，其餘內文不動
 export function parseNote(source) {
@@ -68,33 +102,43 @@ export function parseNote(source) {
   return { heading, video, body, note }
 }
 
-// source 只給測試用：改從本機讀清單與原文
-export async function build(ids, out = OUT, source = { list, text }) {
-  const all = await source.list()
-  ids ||= all.map((n) => n.shortId)
-  const picked = all.filter((n) => ids.includes(n.shortId))
-  const missing = ids.filter((id) => !picked.some((n) => n.shortId === id))
-  if (missing.length) throw new Error(`公開清單裡沒有：${missing.join('、')}`)
-  const items = []
-  for (const n of picked) {
-    const { body, ...rest } = parseNote(await source.text(n.shortId))
-    items.push({
-      id: n.shortId, title: (/^\d{4}-\d\d-\d\d_\S+$/.test(n.title.trim()) && rest.heading) || n.title.replace(/^#+ /, '').trim(), date: taipei(n.publishedAt), summary: n.content.trim(), url: n.publishLink,
+export function build(notes = stored(), out = OUT) {
+  const sorted = [...notes].sort((a, b) => (a.publishedAt < b.publishedAt ? 1 : -1))
+  const items = sorted.map((n) => {
+    const { body, ...rest } = parseNote(n.source)
+    const title = n.title.trim()
+    return {
+      id: n.shortId, date: taipei(n.publishedAt), summary: tidy(n.content), url: n.publishLink,
+      // 標題忘了改、還是檔名時，用內文的大標
+      title: (/^\d{4}-\d\d-\d\d_\S+$/.test(title) && rest.heading) || title.replace(/^#+ /, ''),
       minutes: Math.max(1, Math.round(body.length / 500)), from: rest.video?.from[0] || '', ...rest, ...render(body, { article: true }),
-    })
-  }
+    }
+  })
   const write = (rel, text) => {
     mkdirSync(dirname(join(out, rel)), { recursive: true })
     writeFileSync(join(out, rel), text)
   }
   items.forEach((a, i) => write(`a/${a.id}/index.html`, articlePage({ ...a, newer: items[i - 1], older: items[i + 1] })))
-  // 首頁的文章方塊從這裡讀
-  write('a/list.json', JSON.stringify(items.map(({ id, title, date, summary, minutes, from }) => ({ id, title, date, summary, minutes, from }))))
-  write('a/index.html', articleIndex({ items, total: all.length }))
-  return { total: all.length, written: items.length }
+  const list = items.map(({ id, title, date, summary, minutes, from }) => ({ id, title, date, summary, minutes, from }))
+  write('a/list.json', JSON.stringify(list)) // build.js 產生首頁時讀這份
+  write('a/index.html', articleIndex(list))
+  // 首頁只換文章那一塊，報告部分不動
+  const home = join(out, 'index.html')
+  if (existsSync(home)) {
+    const html = readFileSync(home, 'utf8')
+    if (!SECTION.test(html)) throw new Error('首頁找不到文章區塊')
+    writeFileSync(home, html.replace(SECTION, () => homeArticles(list)))
+  }
+  return items.length
 }
+const SECTION = /<!--articles-->[\s\S]*?<!--\/articles-->/
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const r = await build(process.argv.slice(2))
-  console.log(`✓ 公開筆記 ${r.total} 篇，這次產生 ${r.written} 篇`)
+  const syncing = process.argv[2] === 'sync'
+  const { added, failed } = syncing
+    ? await sync().catch((e) => { console.error(`✗ 讀不到公開清單，下次再試：${e.message}`); process.exit(1) })
+    : { added: [], failed: [] }
+  const total = build() // 每次都重產，上次中斷的也會補上；內容沒變就不會有新的 commit
+  console.log(syncing && !added.length ? `沒有新文章（共 ${total} 篇）` : `✓ 文章共 ${total} 篇${added.length ? `，新增 ${added.length} 篇：${added.join('／')}` : ''}`)
+  failed.forEach((m) => console.error(`✗ ${m}`))
 }
