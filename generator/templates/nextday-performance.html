@@ -17,14 +17,14 @@
     <div class="perf-cards">
         <div class="perf-card">
             <div class="title">隔日開盤報酬率</div>
-            <div class="value" style="color: var(--up);">
+            <div class="value" style="color: {% if stats.open_return >= 0 %}var(--up){% else %}var(--down){% endif %};">
                 {{ "%+.2f"|format(stats.open_return) }}%
             </div>
             <div class="sub">正報酬率 {{ "%.1f"|format(stats.open_positive_rate) }}%</div>
         </div>
         <div class="perf-card">
             <div class="title">隔日均價報酬率</div>
-            <div class="value" style="color: var(--up);">
+            <div class="value" style="color: {% if stats.avg_return >= 0 %}var(--up){% else %}var(--down){% endif %};">
                 {{ "%+.2f"|format(stats.avg_return) }}%
             </div>
             <div class="sub">正報酬率 {{ "%.1f"|format(stats.avg_positive_rate) }}%</div>
@@ -178,7 +178,7 @@
             datasets: [
                 {
                     label: '開盤報酬', data: history.map(h => h.open_return),
-                    borderColor: '#ED4B9E', backgroundColor: 'transparent',
+                    borderColor: '#3b82f6', backgroundColor: 'transparent',
                     borderWidth: 2, pointRadius: 4, tension: 0.3,
                 },
                 {
@@ -188,7 +188,7 @@
                 },
                 {
                     label: '收盤報酬', data: history.map(h => h.close_return),
-                    borderColor: '#31D0AA', backgroundColor: 'transparent',
+                    borderColor: '#280D5F', backgroundColor: 'transparent',
                     borderWidth: 2, pointRadius: 4, tension: 0.3,
                 },
             ]

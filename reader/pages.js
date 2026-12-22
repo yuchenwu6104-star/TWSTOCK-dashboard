@@ -1,5 +1,6 @@
 // 頁面樣板。連結一律用相對路徑，放在網域根目錄或子路徑下都能用。
 import MarkdownIt from 'markdown-it'
+import { tintMarks } from './dots.js'
 import { CATEGORIES } from './source.js'
 
 const esc = new MarkdownIt().utils.escapeHtml
@@ -26,13 +27,13 @@ ${body}
 </html>
 `
 
-const tocList = (toc) => `<ol class="r-toc">${toc.filter((h) => h.level > 1).map((h) =>
-  `<li class="${h.part ? 'part' : `h${h.level}`}"><a href="#${h.id}">${esc(h.text)}</a></li>`).join('')}</ol>`
+const tocList = (toc, category) => `<ol class="r-toc">${toc.filter((h) => h.level > 1).map((h) =>
+  `<li class="${h.part ? 'part' : `h${h.level}`}"><a href="#${h.id}">${category === 'flight' ? esc(h.text) : tintMarks(esc(h.text))}</a></li>`).join('')}</ol>`
 
 export function reportPage({ category, date, html, toc, older, newer, others, points }) {
   const title = `${NAME[category]} ${date}`
   const step = (r, label, mark) => (r ? `<a href="../${r.date}/" aria-label="${label} ${r.date}">${mark}</a>` : '<i></i>')
-  const list = tocList(toc)
+  const list = tocList(toc, category)
   return page({
     root: '../../../', title, description: points[0] || title, script: 'report.js',
     body: `<nav class="r-bar">
@@ -55,7 +56,7 @@ export function homePage({ items, latest }) {
     const l = latest[c.id]
     return `<a class="r-card" href="r/${c.id}/${l.date}/"><h2>${c.name}</h2>
 <p class="r-date">${dayLabel(l.date)}<span data-ago="${l.date}"></span></p>
-<ul>${l.points.map((p) => `<li><span>${esc(p)}</span></li>`).join('')}</ul></a>`
+<ul>${l.points.map((p) => `<li><span>${c.id === 'flight' ? esc(p) : tintMarks(esc(p))}</span></li>`).join('')}</ul></a>`
   }).join('\n')
   const month = (ym, i) => {
     const days = [...new Set(items.filter((r) => r.date.startsWith(ym)).map((r) => r.date))].sort().reverse()

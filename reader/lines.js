@@ -8,7 +8,7 @@ const plain = (s) => s.replace(/[*_`]/g, '')
 // 「🟢 **3680 家登**（tier1｜…）｜客戶… | 今日 +2.0%」→ 摘要列的欄位
 export function supplier(content) {
   const text = plain(content)
-  const m = /^\s*(?:🟢|🟡|🔴|⚪|🔁)\s*(\d{4})\s*([^\s（(｜|，、+−-][^（(｜|，、+−]*?)\s*[（(]([^）)]*)[）)]\s*(.*)$/su.exec(text)
+  const m = /^\s*(?:🔵|🟢|🟡|🔴|⚪|🔁)\s*(\d{4})\s*([^\s（(｜|，、+−-][^（(｜|，、+−]*?)\s*[（(]([^）)]*)[）)]\s*(.*)$/su.exec(text)
   if (!m) return null
   const [, code, name, tags, rest] = m
   const price = /(今日|\d{1,2}\/\d{1,2})\s*(?:台股)?\s*收?\s*([+\-−]?\d+(?:\.\d+)?%)/.exec(rest)
@@ -38,7 +38,7 @@ export function etfGrid(content) {
   const max = Math.max(...cells.map((c) => size(c[1]))) || 1
   return {
     title: plain(m[1]),
-    html: `<span class="etf">${cells.map(([n, v]) => `<span><b>${n}</b><span class="${tone(v)}">${v}</span><i style="width:${Math.round((size(v) / max) * 100)}%"></i></span>`).join('')}</span>${/^[。.]?$/.test(tail) ? '' : `<span class="r-dim">${esc(tail)}</span>`}`,
+    html: `<span class="etf">${cells.map(([n, v]) => `<span><b>${n}</b><span class="${tone(v)}">${v}</span><i class="${tone(v)}" style="width:${Math.round((size(v) / max) * 100)}%"></i></span>`).join('')}</span>${/^[。.]?$/.test(tail) ? '' : `<span class="r-dim">${esc(tail)}</span>`}`,
   }
 }
 

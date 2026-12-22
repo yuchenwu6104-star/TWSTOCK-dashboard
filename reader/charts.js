@@ -52,6 +52,25 @@ function path(values, xs, y) {
   return d
 }
 
+// 有基準線的圖：線上紅、線下綠，穿越處切開
+function sides(values, xs, y, base) {
+  const d = { up: '', down: '' }
+  const side = (v) => (v >= base ? 'up' : 'down')
+  for (let i = 1; i < values.length; i++) {
+    const [a, b] = [values[i - 1], values[i]]
+    if (a === null || b === null) continue
+    const from = `M${xs[i - 1]} ${y(a)}`
+    const to = `L${xs[i]} ${y(b)}`
+    if ((a - base) * (b - base) >= 0) d[side(a === base ? b : a)] += from + to
+    else {
+      const x = r1(xs[i - 1] + ((base - a) / (b - a)) * (xs[i] - xs[i - 1]))
+      d[side(a)] += `${from}L${x} ${y(base)}`
+      d[side(b)] += `M${x} ${y(base)}${to}`
+    }
+  }
+  return Object.entries(d).filter(([, p]) => p).map(([k, p]) => `<path class="${k}" d="${p}"/>`).join('')
+}
+
 // 列內迷你線：只看形狀
 export function sparkline(values, labels, { invert = false, base } = {}) {
   const w = 84
@@ -77,7 +96,8 @@ export function lineChart({ title, labels, texts, invert = false, base, unit = '
   const last = known.at(-1)
   const best = known.reduce((a, i) => ((invert ? values[i] < values[a] : values[i] > values[a]) ? i : a), first)
   const worst = known.reduce((a, i) => ((invert ? values[i] > values[a] : values[i] < values[a]) ? i : a), first)
-  const dot = (i) => `<circle cx="${xs[i]}" cy="${y(values[i])}" r="3"/>`
+  const tone = (i) => (base === undefined || values[i] === base ? '' : ` class="${values[i] > base ? 'up' : 'down'}"`)
+  const dot = (i) => `<circle${tone(i)} cx="${xs[i]}" cy="${y(values[i])}" r="3"/>`
   const mark = (i, above) => {
     if (i === last || (i === first && known.length > 4 && values[first] === values[last])) return ''
     const anchor = xs[i] < 40 ? 'start' : xs[i] > W - right - 30 ? 'end' : 'middle'
@@ -88,5 +108,5 @@ export function lineChart({ title, labels, texts, invert = false, base, unit = '
   const near = [best, worst].some((i) => xs[i] - xs[first] < 90)
   const start = !near ? `${dot(first)}<text x="${Math.max(2, xs[first] - 4)}" y="${y(values[first]) + (y(values[first]) > height / 2 ? -7 : 15)}">${show(first)}</text>` : ''
   const line = base === undefined ? '' : `<path class="b" d="M${PAD.left} ${y(base)}H${W - right}"/>`
-  return `<figure class="ch"><figcaption>${esc(title)}</figcaption><svg viewBox="0 0 ${W} ${height}" role="img" aria-label="${esc(title)}：${esc(clean(labels[first]))} ${show(first)}，${esc(clean(labels[last]))} ${show(last)}">${line}<path d="${path(values, xs, y)}"/>${start}${flat ? '' : mark(best, true) + mark(worst, false)}${dot(last)}<text class="e" x="${xs[last] + 7}" y="${y(values[last]) + 4}">${show(last)}</text><text class="t" x="${PAD.left}" y="${height - 3}">${esc(short(labels[first]))}</text><text class="t" x="${xs[last]}" y="${height - 3}" text-anchor="end">${esc(short(labels[last]))}</text></svg></figure>`
+  return `<figure class="ch"><figcaption>${esc(title)}</figcaption><svg viewBox="0 0 ${W} ${height}" role="img" aria-label="${esc(title)}：${esc(clean(labels[first]))} ${show(first)}，${esc(clean(labels[last]))} ${show(last)}">${line}${base === undefined ? `<path d="${path(values, xs, y)}"/>` : sides(values, xs, y, base)}${start}${flat ? '' : mark(best, true) + mark(worst, false)}${dot(last)}<text class="e" x="${xs[last] + 7}" y="${y(values[last]) + 4}">${show(last)}</text><text class="t" x="${PAD.left}" y="${height - 3}">${esc(short(labels[first]))}</text><text class="t" x="${xs[last]}" y="${height - 3}" text-anchor="end">${esc(short(labels[last]))}</text></svg></figure>`
 }

@@ -1,7 +1,8 @@
 import MarkdownIt from 'markdown-it'
-import { columnKind, direction, isCodeHeader, isNameHeader, parse } from './client/values.js'
+import { columnKind, direction, isChange, isCodeHeader, isNameHeader, parse } from './client/values.js'
 import { plan, quadrantRule } from './columns.js'
 import { isCrosswalk, crosswalk } from './crosswalk.js'
+import { tintMarks } from './dots.js'
 import { chips, etfGrid, supplier, supplierSummary } from './lines.js'
 import { rowVisual, tableChart } from './visuals.js'
 import { foldNotes } from './notes.js'
@@ -75,6 +76,12 @@ const SIGNED_PCT = /(?<![\w.~～–-])[+\-−]\d[\d,]*(?:\.\d+)?%/g
 const tint = (children) => children.map((t) => (t.type !== 'text' ? t : raw(
   esc(t.content).replace(SIGNED_PCT, (m) => (parseFloat(m.slice(1)) ? `<span class="${m[0] === '+' ? 'up' : 'down'}">${m}</span>` : m)),
 )))
+// 漲跌欄的格子不一定是單純一個數字（「−5.22→+6.40」「+1.35*」），逐個數字上色
+const SIGNED = /(?<![\w.~～–-])[+\-−]\d[\d,]*(?:\.\d+)?%?/g
+const tintEach = (children) => children.map((t) => (t.type !== 'text' ? t : raw(
+  esc(t.content).replace(SIGNED, (m) => (parseFloat(m.slice(1).replace(/,/g, '')) ? `<span class="${m[0] === '+' ? 'up' : 'down'}">${m}</span>` : m)),
+)))
+const mixed = (text) => /(?<![\w.~～–-])\+\d/.test(text) && /(?<![\w.~～–-])[\-−]\d/.test(text)
 // 表頭只在括號前、斜線與箭頭後換行，不會把「漲跌%」拆開
 const softHead = (children) => children.map((t) => (t.type !== 'text' ? t : raw(
   esc(t.content).replace(/(?=[（(])|(?<=[/→])/g, '<wbr>'),
@@ -130,9 +137,12 @@ function layoutTable(tokens, start, { category, date, used }) {
   })
   body.forEach((row, r) => row.cells.forEach(({ open, inline }, c) => {
     const cell = parsed[c][r]
-    const tone = category === 'flight' ? '' : TONE[direction(cell, headers[c])]
+    const change = category !== 'flight' && isChange(headers[c])
+    const each = change && (mixed(texts[c][r]) || (cell.kind === 'text' || !direction(cell, headers[c])))
+    const tone = category === 'flight' || each ? '' : TONE[direction(cell, headers[c])]
     open.attrs = [['class', tone ? `${cls[c]} ${tone}` : cls[c]]]
-    if (category !== 'flight' && !tone && cell.kind === 'text' && !/量對帳/.test(texts[c][r])) inline.children = tint(inline.children)
+    if (each) inline.children = tintEach(inline.children)
+    else if (category !== 'flight' && !tone && cell.kind === 'text' && !/量對帳/.test(texts[c][r])) inline.children = tint(inline.children)
   }))
 
   // 只有一兩列又放不下的統計表（例：漲跌分布）在手機上直接轉成直式，不必點開
@@ -144,7 +154,7 @@ function layoutTable(tokens, start, { category, date, used }) {
     const spread = /^分布/.test(headers[0]) ? body.map((_, r) => Math.max(...headers.map((_, c) => (c ? size(c, r) : 0)))) : []
     const cell = (c, r) => {
       const html = md.renderer.render(body[r].cells[c].inline.children, md.options, {})
-      return c && spread[r] && parsed[c][r].kind === 'num' ? `<span class="bar" style="--w:${Math.round((size(c, r) / spread[r]) * 100)}%">${html}</span>` : html
+      return c && spread[r] && parsed[c][r].kind === 'num' ? `<span class="bar${/\+/.test(headers[c]) ? ' up' : /[−-]\d/.test(headers[c]) ? ' down' : ''}" style="--w:${Math.round((size(c, r) / spread[r]) * 100)}%">${html}</span>` : html
     }
     const line = (c) => `<tr><th>${esc(headers[c])}</th>${body.map((r, i) =>
       `<td class="${r.cells[c].open.attrGet('class').replace(/\b(?:wrap|[mlx]|id)\b/g, '').trim()}">${cell(c, i)}</td>`).join('')}</tr>`
@@ -262,5 +272,6 @@ export function render(source, { category = '', date = '' } = {}) {
     }
     toc.push({ id, part, level: +t.tag[1], text: raw.replace(/─+|[*`]/g, '').trim() })
   })
-  return { html: md.renderer.render(tokens, md.options, {}), toc }
+  const html = md.renderer.render(tokens, md.options, {})
+  return { html: category === 'flight' ? html : tintMarks(html), toc }
 }

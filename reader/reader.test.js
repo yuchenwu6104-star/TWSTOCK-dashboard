@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { parse, direction, columnKind } from './client/values.js'
 import { render } from './markdown.js'
 import { lineChart, timeline } from './charts.js'
+import { recolor, tintMarks } from './dots.js'
 import { chips, etfGrid, supplier } from './lines.js'
 import { setupFind } from './client/find.js'
 import { stocks, tone } from './crosswalk.js'
@@ -272,5 +273,33 @@ describe('密集條列', () => {
     const ask = (v) => { dialog.querySelector('input').value = v; dialog.querySelector('input').dispatchEvent(new Event('input')); return dialog.querySelector('.r-found').textContent }
     expect(ask('台積')).toContain('甲段')
     expect(ask('9999')).toContain('沒有')
+  })
+})
+
+describe('漲紅跌綠', () => {
+  it('方向圓點對調', () => {
+    expect(recolor('| 🟢 Semiconductors | 34 | +2.03% |')).toContain('🔴 Semi')
+    expect(recolor('| 🔴 Capital Markets | XLF +0.90% | −1.81% |')).toContain('🟢 Capital')
+    expect(recolor('半導體設備 🔴 負面（KLAC −3.21%）；記憶體 🟢 正面')).toBe('半導體設備 🟢 負面（KLAC −3.21%）；記憶體 🔴 正面')
+  })
+  it('可信度圓點與漲跌無關，改中性藍', () => {
+    expect(recolor('- 🟢 **3680 家登**（tier1｜rank 2/27）｜EUV | 今日 −4.3%')).toContain('🔵 **3680')
+    expect(recolor('🟢high／🟡medium／⚪low')).toBe('🔵high／🟡medium／⚪low')
+    expect(recolor('| 9/14 | 🔴 **全場最關鍵** |')).toContain('⭐')
+  })
+  it('換色後供應鏈仍是一檔一行', () => expect(supplier(recolor('🟢 **3680 家登**（tier1）｜EUV | 今日 +2.0%')).code).toBe('3680'))
+  it('折線在基準線上紅下綠，穿越處切開；名次不上色', () => {
+    const o = { title: 'x', labels: ['09:00', '09:30', '10:00', '10:30'], texts: ['+2', '−2', '−1', '+1'] }
+    const svg = lineChart({ ...o, base: 0 })
+    expect(svg.match(/<path class="(?:up|down)"/g)).toHaveLength(2)
+    expect(svg).toContain('<circle class="up"')
+    expect(lineChart(o)).not.toMatch(/class="(?:up|down)"/)
+  })
+  it('🔻、📉 轉綠，屬性不動', () => expect(tintMarks('<b title="🔻">🔻</b>')).toBe('<b title="🔻"><span class="g-tri">🔻</span></b>'))
+  it('長條跟著正負', () => expect(etfGrid('**類股 ETF**：' + ['A', 'B', 'C', 'D', 'E'].map((x) => `XL${x} +1.0%`).join('｜') + '｜XLF −2.0%').html).toContain('<i class="down"'))
+  it('一格多個漲跌各自上色，帶註記的也算', () => {
+    const root = mount('| 代碼 | 名稱 | 開%→收% | 今日漲跌% |\n|--|--|--|--|\n| 2330 | 台積電 | −5.22→+6.40 | +1.35* |')
+    const [, , a, b] = root.querySelectorAll('tbody td')
+    expect([a.querySelector('.down').textContent, a.querySelector('.up').textContent, b.querySelector('.up').textContent]).toEqual(['−5.22', '+6.40', '+1.35'])
   })
 })

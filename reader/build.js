@@ -2,6 +2,7 @@
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { recolor } from './dots.js'
 import { render } from './markdown.js'
 import { homePage, notFoundPage, reportPage } from './pages.js'
 import { CATEGORIES, VAULT, highlights, read, scan } from './source.js'
@@ -38,7 +39,7 @@ export function build({ vault = VAULT, out, now = Date.now() }) {
   for (const { id } of CATEGORIES) {
     const same = items.filter((r) => r.category === id)
     same.forEach((r, i) => {
-      const text = read(r.path)
+      const text = id === 'flight' ? read(r.path) : recolor(read(r.path))
       const points = highlights(id, text)
       if (!i) latest[id] = { date: r.date, points }
       write(`r/${id}/${r.date}/index.html`, reportPage({
