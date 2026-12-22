@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { afterEach, beforeEach, expect, it } from 'vitest'
 import { build } from './build.js'
-import { highlights, scan } from './source.js'
+import { highlights, quotes, scan } from './source.js'
 
 const TW = '投資筆記/每週總結/收盤觀察/'
 const US = '投資筆記/每週總結/美股觀察/daily/'
@@ -64,4 +64,11 @@ it('首頁重點', () => {
   expect(highlights('tw', '> [!tldr]\n> - **甲** +1%\n> - 乙\n\n> - 不算')).toEqual(['甲 +1%', '乙'])
   expect(highlights('flight', '## 🔥 今日撿便宜\n| A→B | [$9,000](u) | 1/1–1/2 |\n| A→C | [$800](u) | 1/3–1/4 |\n## 其他\n| X | $1 | 1/1–1/2 |'))
     .toEqual(['A→C $800（1/3–1/4）', 'A→B $9,000（1/1–1/2）'])
+})
+it('指數只取收盤表與指數收盤行，欄位照欄名找', () => {
+  expect(quotes('tw', '| 指數 | 收盤 | 漲跌 | 漲跌% | 開盤 |\n|---|---|---|---|---|\n| 加權指數 | 49313.44 | -492.93 | -0.99% | 1 |\n| 櫃買指數 | 300.1 | +1 | +0.33 | 2 |'))
+    .toEqual([{ name: '加權', value: '49313.44', pct: '−0.99%' }, { name: '櫃買', value: '300.1', pct: '+0.33%' }])
+  expect(quotes('us', '> 指數收盤（驗證）：S&P 500 7,349.16（+0.66%）｜Dow 49,799.83（−0.45%，連 2 黑）\n**一句話**：Nasdaq +9.9%、SMH +8%\n**類股 ETF（方向）**：SOXX −0.82%｜SMH −0.99%'))
+    .toEqual([{ name: 'S&P', pct: '+0.66%' }, { name: 'Dow', pct: '−0.45%' }, { name: 'SMH', pct: '−0.99%' }, { name: 'SOXX', pct: '−0.82%' }])
+  expect(quotes('us', '一句話：S&P +1%')).toEqual([])
 })

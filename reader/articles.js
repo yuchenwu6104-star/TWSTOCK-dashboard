@@ -6,7 +6,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { render } from './markdown.js'
-import { articleIndex, articlePage, homeArticles } from './pages.js'
+import { articleIndex, articlePage, writeHome } from './pages.js'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
 const STORE = join(HERE, 'articles')
@@ -120,18 +120,11 @@ export function build(notes = stored(), out = OUT) {
   }
   items.forEach((a, i) => write(`a/${a.id}/index.html`, articlePage({ ...a, newer: items[i - 1], older: items[i + 1] })))
   const list = items.map(({ id, title, date, summary, minutes, from }) => ({ id, title, date, summary, minutes, from }))
-  write('a/list.json', JSON.stringify(list)) // build.js 產生首頁時讀這份
+  write('a/list.json', JSON.stringify(list)) // 產生首頁時讀這份
   write('a/index.html', articleIndex(list))
-  // 首頁只換文章那一塊，報告部分不動
-  const home = join(out, 'index.html')
-  if (existsSync(home)) {
-    const html = readFileSync(home, 'utf8')
-    if (!SECTION.test(html)) throw new Error('首頁找不到文章區塊')
-    writeFileSync(home, html.replace(SECTION, () => homeArticles(list)))
-  }
+  writeHome(out, write)
   return items.length
 }
-const SECTION = /<!--articles-->[\s\S]*?<!--\/articles-->/
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const syncing = process.argv[2] === 'sync'

@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
@@ -335,7 +335,7 @@ it('標題斷詞：標點不落單、特殊字元有跳脫、文字不變', () =
   expect(phrase(t).replaceAll('<wbr>', '')).toBe('Apple 用「勇氣」拿掉耳機孔，&lt;b&gt;十年後')
 })
 
-it('文章同步：只收新發布的、單篇失敗不影響其他篇、按天分段、首頁只換文章區', async () => {
+it('文章同步：只收新發布的、單篇失敗不影響其他篇、按天分段、首頁一起重排', async () => {
   const dir = mkdtempSync(join(tmpdir(), 'articles-'))
   const store = join(dir, 'store')
   const note = (shortId, publishedAt) => ({ shortId, title: `標題${shortId}`, publishedAt, publishLink: `https://hackmd.io/@x/${shortId}`, content: '摘要' })
@@ -351,11 +351,21 @@ it('文章同步：只收新發布的、單篇失敗不影響其他篇、按天�
   expect(await sync(opt)).toEqual({ added: [], failed: [] })
   expect(asked).toEqual([])
 
-  writeFileSync(join(dir, 'index.html'), '前<!--articles-->舊<!--/articles-->後')
+  // 報告清單還沒有時不產生首頁；有了就把文章和報告排在一起
   expect(buildArticles(stored(store), dir)).toBe(3)
+  expect(existsSync(join(dir, 'index.html'))).toBe(false)
   const index = readFileSync(join(dir, 'a/index.html'), 'utf8')
-  expect(index.match(/<h3><time[^>]*>[^<]*/g).map((x) => x.replace(/<[^>]*>/g, ''))).toEqual(['1/1（五）', '2026 年 12/31（四）'])
-  expect(index).toContain('2 篇')
-  expect(readFileSync(join(dir, 'index.html'), 'utf8').replaceAll('<wbr>', '')).toMatch(/^前<!--articles--><section[\s\S]*標題b[\s\S]*<!--\/articles-->後$/)
+  expect(index.match(/<section class="day.*?<\/time>/gs).map((x) => x.replace(/<[^>]*>/g, ''))).toEqual(['11 月星期五', '312026 年 12 月星期四'])
+  mkdirSync(join(dir, 'r'))
+  const latest = Object.fromEntries(['tw', 'us', 'flight'].map((c) => [c, { date: '2027-01-02', points: ['重點 +1.2%'], index: [] }]))
+  writeFileSync(join(dir, 'r/list.json'), JSON.stringify({ latest, days: { '2027-01-02': ['tw', 'us', 'flight'], '2026-12-31': ['tw'] } }))
+  buildArticles(stored(store), dir)
+  const home = readFileSync(join(dir, 'index.html'), 'utf8')
+  // 日期磚是最新的一天，文章比較舊時自己標日期
+  expect(home).toMatch(/<h2 class="leaf"><time datetime="2027-01-02">/)
+  expect(home).toContain('1/1　文章')
+  expect(home.match(/class="tile [^"]*" href="a\/[bcd]\/"/g)).toHaveLength(3)
+  expect(home).toContain('<span class="up">+1.2%</span>')
+  expect(home).toContain('href="r/tw/2026-12-31/"')
   rmSync(dir, { recursive: true })
 })

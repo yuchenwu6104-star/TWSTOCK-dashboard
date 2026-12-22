@@ -73,3 +73,36 @@ export function highlights(category, text, limit = 4) {
   }
   return deals.sort((a, b) => a[0] - b[0]).slice(0, limit).map((d) => d[1])
 }
+
+const PCT = /^[+\-−]?\d+(?:\.\d+)?%?$/
+
+// 磚上的指數漲跌。只取報告裡的收盤表與「指數收盤」行，不從敘述文字猜；找不到就回空的，畫面不顯示那一塊。
+export function quotes(category, text) {
+  const lines = text.split('\n')
+  if (category === 'tw') {
+    const cells = (l) => l.trim().replace(/^\||\|$/g, '').split('|').map(plain)
+    let head = []
+    const found = {}
+    lines.forEach((line, i) => {
+      if (!line.startsWith('|')) return
+      if (/^\|[\s:|-]+$/.test(lines[i + 1] || '')) { head = cells(line); return }
+      const row = cells(line)
+      const name = /^(加權|櫃買)/.exec(row[0])?.[1]
+      const value = row[head.indexOf('收盤')]
+      const pct = row[head.findIndex((h) => /^(漲跌\s*%|幅度)$/.test(h))]
+      if (name && !found[name] && value && PCT.test(pct || '')) found[name] = { name, value, pct: `${pct.replace('%', '').replace('-', '−')}%` }
+    })
+    return ['加權', '櫃買'].map((n) => found[n]).filter(Boolean)
+  }
+  if (category !== 'us') return []
+  const pick = (line, names, re) => names.map(([find, name]) => {
+    const m = line && re(find).exec(line)
+    return m && { name, pct: `${m[1].replace('-', '−')}%` }
+  }).filter(Boolean)
+  const closing = lines.find((l) => /^>?\s*\**指數收盤/.test(l))
+  const sectors = lines.find((l) => /^\**類股 ?ETF/.test(l))
+  return [
+    ...pick(plain(closing || ''), [['S&P 500', 'S&P'], ['Nasdaq Composite', 'Nasdaq'], ['Dow', 'Dow']], (n) => new RegExp(`${n} [\\d,.]+（([+\\-−]?\\d+(?:\\.\\d+)?)%`)),
+    ...pick(plain(sectors || ''), [['SMH', 'SMH'], ['SOXX', 'SOXX']], (n) => new RegExp(`${n} ([+\\-−]?\\d+(?:\\.\\d+)?)%`)),
+  ]
+}

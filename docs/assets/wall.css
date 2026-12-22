@@ -1,4 +1,4 @@
-/* 方案 C2 磚牆：同一張格子牆，磚有大有小。黃磚是日期，黑磚是頭條，紅綠磚是指數。 */
+/* 首頁與報告「磚牆」：同一張格子牆，磚有大有小。黃磚是日期，黑磚是頭條，紅綠磚是指數。 */
 :root {
   --bg: #d8dbdd; --panel: #ffffff; --ink: #15181b; --dim: #52585e; --line: #d3d7da; --head: #edeff1;
   --mass: #ffcb2e; --on-mass: #15181b;
@@ -154,63 +154,25 @@ body { font-family: 'Helvetica Neue', Helvetica, 'Segoe UI', Roboto, 'PingFang T
   .arch .r-days li { min-height: 76px; }
 }
 
-/* 文章、報告共用外框 */
+/* 報告的外框 */
 .r-bar { background: var(--bg); color: var(--ink); }
 .r-bar a, .r-bar button { color: var(--ink); font-weight: 500; }
-.a-bar { height: 5px; bottom: 0; background: var(--mass); box-shadow: 0 1px var(--ink); }
 .r-toc a { padding: 6px 0; line-height: 1.45; }
-.r-toc a[aria-current] { font-weight: 700; box-shadow: inset 5px 0 var(--mass); padding-left: 12px; }
 .r-toc .h3 a, .r-toc .h4 a { padding-left: 1em; }
 .r-sheet .r-toc { font-size: 1rem; }
 .r-sheet .r-toc a { padding-top: 9px; padding-bottom: 9px; }
 .tag { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); margin-bottom: var(--gap); }
 .tag .leaf b { font-size: 3.6rem; }
 .tag .cell em { order: 3; margin-left: auto; }
-.c2-main > aside, .k-report .r-layout aside { display: none; }
-.c2-main > aside, .k-report .r-layout aside { padding: 14px 18px 24px; background: var(--panel); overflow-y: auto; }
-
-/* 文章：標題一塊黑磚，之後一節一塊 */
-.c2-main { max-width: 1240px; margin: 0 auto; padding: 0 var(--gap) 40px; }
-.c2-main main { min-width: 0; }
-.mins { display: flex; align-items: flex-end; gap: 6px; padding: 12px 14px; background: var(--panel); }
-.mins b { font: 700 2.4rem/1 var(--numeral); }
-.a-doc { font-size: 1.09rem; line-height: 1.86; }
-.a-doc header { margin: 0 -18px; padding: 22px 18px 18px; background: var(--lead); color: var(--on-lead); }
-.a-doc .intro, .a-doc section { padding: 0 18px 8px; background: var(--panel); }
-.a-doc h1 { margin: 0; font-size: clamp(1.6rem, .93rem + 2.9vw, 3rem); font-weight: 800; line-height: 1.28; }
-.r-doc .a-sub { margin: 12px 0 0; font-size: 1.12rem; line-height: 1.6; color: var(--on-lead); }
-.r-doc .a-meta { margin: 10px 0 0; font-size: .92rem; color: var(--lead-dim); }
-.a-video { margin-top: 14px; padding: 12px 14px; background: var(--panel); color: var(--ink); font-size: .95rem; line-height: 1.55; }
-.a-video small { font-size: .88rem; color: var(--accent); }
-.a-video:hover { background: var(--head); }
-.a-doc p { max-width: 40em; margin: 1em 0; }
-.a-doc section { margin-top: var(--gap); padding-top: 18px; }
-.a-doc h2 { margin: 0 0 12px; font-size: 1.44rem; line-height: 1.4; }
-.a-doc h3 { margin: 1.9em 0 .4em; font-size: 1.1em; line-height: 1.5; }
-.a-doc .q { padding: 14px 16px; background: var(--head); font-size: 1.12em; font-weight: 700; line-height: 1.65; }
-.r-doc .a-end { margin-top: 2.6em; font-size: .9rem; line-height: 1.6; color: var(--dim); }
-.a-more { display: grid; gap: var(--gap); margin-top: var(--gap); }
-.a-more a { padding: 16px 18px; background: var(--panel); color: var(--ink); font-weight: 700; line-height: 1.5; text-decoration: none; overflow-wrap: anywhere; }
-.a-more a:hover { background: var(--head); }
-.a-more small { display: block; font-size: .88rem; font-weight: 400; color: var(--dim); }
-@media (min-width: 700px) { .a-more { grid-template-columns: 1fr 1fr; } .tag { grid-template-columns: 1fr 3fr; } .a-doc .intro, .a-doc section { padding-left: 36px; padding-right: 36px; } .a-doc header { margin: 0 -36px; padding: 32px 36px 28px; } .a-doc section { padding-top: 28px; padding-bottom: 20px; } }
-@media (min-width: 1000px) {
-  .c2-main { display: grid; grid-template-columns: 250px minmax(0, 1fr); grid-template-rows: auto 1fr; gap: var(--gap); padding-bottom: 64px; }
-  .c2-main > main { grid-area: 1 / 2 / 3 / 3; }
-  .tag { grid-template-columns: 1fr; margin: 0; }
-  .tag .leaf b { font-size: 8.6rem; }
-  .c2-main > aside { display: block; align-self: start; position: sticky; top: calc(var(--bar) + var(--gap)); max-height: calc(100dvh - var(--bar) - 2 * var(--gap)); }
-  .a-doc { font-size: 1.15rem; }
-  .a-doc .intro, .a-doc section { padding-left: 56px; padding-right: 56px; }
-  .a-doc header { margin: 0 -56px; padding: 40px 56px 34px; }
-}
+.k-report .r-layout aside { display: none; }
+.k-report .r-layout aside { padding: 14px 18px 24px; background: var(--panel); overflow-y: auto; }
 
 /* 報告：摘要一條一塊磚，每節一塊磚 */
 .k-report .r-layout { max-width: 1420px; margin: 0 auto; padding: 0 var(--gap) 48px; }
 .k-report .r-layout main { min-width: 0; }
 .k-report .r-doc { container-type: normal; }
 .k-report .r-doc > section, .k-report .intro { container-type: inline-size; }
-.k-report .r-doc > section { margin: 0 0 var(--gap); padding: 16px 12px 18px; background: var(--panel); }
+.k-report .r-doc > section { margin: var(--gap) 0; padding: 16px 12px 18px; background: var(--panel); }
 .k-report .r-doc h1 { margin: 0; padding: 16px; background: var(--lead); color: var(--on-lead); font-size: clamp(1.4rem, 1.1rem + 1.4vw, 2.2rem); }
 .k-report .r-doc h2 { margin: 0 0 12px; font-size: 1.3rem; }
 .k-report .r-doc h2.part { margin: 26px 0 8px; padding: 0 6px; border: 0; font-size: 1.5rem; color: var(--ink); }
@@ -218,6 +180,9 @@ body { font-family: 'Helvetica Neue', Helvetica, 'Segoe UI', Roboto, 'PingFang T
 .k-report .r-doc hr { display: none; }
 .k-report .callout { margin: var(--gap) 0 0; padding: 10px 16px; background: var(--panel); }
 .k-report section .callout { margin: 14px 0; background: var(--head); }
+.k-report .intro > :is(p, ul, ol, blockquote, .fold) { max-width: none; margin: var(--gap) 0 0; padding: 12px 16px; border: 0; background: var(--panel); }
+.k-report .intro > :is(ul, ol) { padding-left: 2.2em; }
+.k-report .intro + :is(section, h2) { margin-top: var(--gap); }
 .k-report .intro .c-tldr { padding: 0; background: none; }
 .k-report .intro .c-tldr .callout-title { padding: 12px 6px 6px; }
 .k-report .intro .c-tldr .callout-label { color: var(--ink); font-size: 1.3rem; }
@@ -231,6 +196,9 @@ body { font-family: 'Helvetica Neue', Helvetica, 'Segoe UI', Roboto, 'PingFang T
   .k-report .r-layout { display: grid; grid-template-columns: 250px minmax(0, 1fr); grid-template-rows: auto 1fr; gap: var(--gap); }
   .k-report .r-layout main { grid-area: 1 / 2 / 3 / 3; }
   .k-report .r-layout aside { display: block; align-self: start; position: sticky; top: calc(var(--bar) + var(--gap)); max-height: calc(100dvh - var(--bar) - 2 * var(--gap)); }
+  .k-report .tag { grid-template-columns: 1fr; align-content: start; margin: 0; }
   .k-report .tag .cells { grid-template-columns: 1fr; }
   .k-report .tag .leaf b { font-size: 6rem; }
 }
+/* 只有日期、沒有指數的報告：日期磚佔滿 */
+.tag > :only-child { grid-column: 1 / -1; }

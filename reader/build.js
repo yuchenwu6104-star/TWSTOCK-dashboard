@@ -4,8 +4,8 @@ import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { recolor } from './dots.js'
 import { render } from './markdown.js'
-import { homePage, notFoundPage, reportPage } from './pages.js'
-import { CATEGORIES, VAULT, highlights, read, scan } from './source.js'
+import { notFoundPage, reportPage, writeHome } from './pages.js'
+import { CATEGORIES, VAULT, highlights, quotes, read, scan } from './source.js'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
 const SETTLE_MS = 60_000
@@ -41,14 +41,19 @@ export function build({ vault = VAULT, out, now = Date.now() }) {
     same.forEach((r, i) => {
       const text = id === 'flight' ? read(r.path) : recolor(read(r.path))
       const points = highlights(id, text)
-      if (!i) latest[id] = { date: r.date, points }
+      const index = quotes(id, text)
+      if (!i) latest[id] = { date: r.date, points, index }
       write(`r/${id}/${r.date}/index.html`, reportPage({
-        ...r, ...render(text, r), points, newer: same[i - 1], older: same[i + 1],
+        ...r, ...render(text, r), points, index, newer: same[i - 1], older: same[i + 1],
         others: items.filter((o) => o.date === r.date && o.category !== id),
       }))
     })
   }
-  write('index.html', homePage({ items, latest, articles: existsSync(join(out, 'a/list.json')) ? JSON.parse(readFileSync(join(out, 'a/list.json'), 'utf8')) : [] }))
+  // 首頁要同時有報告和文章：各自留一份清單，誰更新了都能重排整頁
+  const days = {}
+  for (const r of items) (days[r.date] ??= []).push(r.category)
+  write('r/list.json', JSON.stringify({ latest, days }))
+  writeHome(out, write)
   write('404.html', notFoundPage())
   stale.forEach((k) => rmSync(join(root, k), { recursive: true }))
   rmSync(join(out, 'assets'), { recursive: true, force: true })
