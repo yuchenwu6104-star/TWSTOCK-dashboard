@@ -123,30 +123,101 @@ a.r-card:hover { border-color: var(--accent); }
 .fold summary { padding: 6px 0; cursor: pointer; }
 .fold p { margin: 0 0 8px !important; }
 
-/* 表格：.tw 外框 > .gh 固定表頭 + .ts 橫捲容器 */
-.tw { position: relative; margin: 12px 0; width: fit-content; max-width: 100%; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
-.gh { position: sticky; top: var(--bar); z-index: 3; overflow: hidden; border-radius: 7px 7px 0 0; }
-.ts { overflow-x: auto; overscroll-behavior-x: contain; border-radius: 7px; }
-.tw table { border-collapse: separate; border-spacing: 0; font-size: .88rem; line-height: 1.45; font-variant-numeric: tabular-nums; overflow-wrap: normal; }
-.gh table { table-layout: fixed; }
-.tw th, .tw td { padding: 8px 10px; text-align: left; white-space: nowrap; border-bottom: 1px solid var(--line); background: var(--panel); }
-.ts tbody tr:last-child td { border-bottom: 0; }
+/* 表格：不橫向捲動。欄位依容器寬度分三級顯示（由 columns.js 決定），其餘點列看。
+   級距：s < 640px ≤ m < 940px ≤ l；欄位 class m／l 表示從該級距起顯示，x 只在浮動視窗出現 */
+.r-doc { container-type: inline-size; }
+.tw { margin: 12px 0; width: fit-content; max-width: 100%; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
+.tw table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: .875rem; line-height: 1.45; font-variant-numeric: tabular-nums; overflow-wrap: normal; }
+.tw th, .tw td { padding: 9px 10px; text-align: left; white-space: nowrap; border-bottom: 1px solid var(--line); }
+.tw tbody tr:last-child > * { border-bottom: 0; }
 .tw th { background: var(--head); font-size: .8rem; font-weight: 600; vertical-align: bottom; white-space: normal; word-break: keep-all; }
+.tb thead th { position: sticky; top: var(--bar); z-index: 3; }
+.tb thead th:first-child { border-top-left-radius: 7px; }
+.tb thead th:last-child { border-top-right-radius: 7px; }
 .tw .num { text-align: right; }
-.tw td.long { white-space: normal; min-width: 14em; max-width: 26em; }
-.gh th button { all: unset; position: relative; box-sizing: border-box; display: block; width: 100%; cursor: pointer; }
-.gh th button:focus-visible { outline: 2px solid var(--accent); }
-.gh th[aria-sort='ascending'], .gh th[aria-sort='descending'] { color: var(--accent); box-shadow: inset 0 -2px var(--accent); }
-.gh th button::after { position: absolute; right: -10px; bottom: 0; font-size: .7rem; }
-.gh th[aria-sort='ascending'] button::after { content: '↑'; }
-.gh th[aria-sort='descending'] button::after { content: '↓'; }
+.tw td.wrap, .tw td.long, .tw td.id { white-space: normal; }
+.tw td.long { min-width: 13em; overflow-wrap: anywhere; }
+.tw td.id { font-weight: 600; min-width: 4.6em; overflow-wrap: anywhere; }
+.tw td.txt.wrap { min-width: 4em; overflow-wrap: anywhere; }
+.tw .flip td { white-space: normal; text-align: right; }
+.tw .flip tr:first-child td { font-weight: 600; }
+.flip tr:first-child th { border-top-left-radius: 7px; }
+.flip tr:last-child th { border-bottom-left-radius: 7px; }
+.tb th button { all: unset; position: relative; box-sizing: border-box; display: block; width: 100%; cursor: pointer; }
+.tb th button:focus-visible { outline: 2px solid var(--accent); }
+.tb th[aria-sort='ascending'], .tb th[aria-sort='descending'] { color: var(--accent); box-shadow: inset 0 -2px var(--accent); }
+.tb th button::after { position: absolute; right: -9px; bottom: 0; font-size: .7rem; }
+.tb th[aria-sort='ascending'] button::after { content: '↑'; }
+.tb th[aria-sort='descending'] button::after { content: '↓'; }
+.tw small, .tw .m, .tw .l, .tw .x, .tw .go, .flip { display: none; }
+.tw .go { width: 22px; padding: 0 8px 0 0; }
+.go button { all: unset; display: block; width: 14px; text-align: right; color: var(--dim); }
+.go button::before { content: '›'; font-size: 1.15rem; }
+.go button:focus-visible { outline: 2px solid var(--accent); }
+.tb tr.on td { background: var(--head); }
 
-.tw tr > :first-child { position: sticky; left: 0; z-index: 1; }
-.tw tr > .long:first-child { min-width: 8em; max-width: min(38vw, 16em); }
-.tw .pair tr > :nth-child(2) { position: sticky; left: var(--c0, 0); z-index: 1; white-space: normal; min-width: 5.6em; max-width: 8em; }
-.tw.scrolled table:not(.pair) tr > :first-child, .tw.scrolled .pair tr > :nth-child(2) { box-shadow: 1px 0 var(--line), 6px 0 8px -6px rgb(0 0 0 / .35); }
-.tw.more::after { content: ''; position: absolute; inset: 0 0 0 auto; width: 14px; z-index: 4; pointer-events: none; border-radius: 0 7px 7px 0; background: linear-gradient(to left, rgb(0 0 0 / .09), transparent); }
-@media (hover: hover) { .ts tbody tr:hover td { background: var(--head); } }
+@container (width < 640px) {
+  .r-doc pre { white-space: pre-wrap; }
+  .tw { width: 100%; }
+  .tw th, .tw td { padding-left: 6px; padding-right: 6px; }
+  .tw tr > :first-child, .tw .m + .id { padding-left: 12px; }
+  .tw tr > :last-child { padding-right: 12px; }
+  .tw tr > .go { padding: 0 8px 0 0; }
+  .tw small { display: block; font-size: .75rem; font-weight: 400; color: var(--dim); }
+  .tw td.long { min-width: 7em; }
+  .cl { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  .hs .go { display: table-cell; }
+  .hs tbody tr { cursor: pointer; }
+  .flips .tb { display: none; }
+  .flips .flip { display: table; }
+}
+@container (width >= 640px) {
+  .tw .m { display: table-cell; }
+}
+@container (640px <= width < 940px) {
+  .hm .go { display: table-cell; }
+  .hm tbody tr { cursor: pointer; }
+}
+@container (width >= 940px) {
+  .tw .l { display: table-cell; }
+  .hl .go { display: table-cell; }
+  .hl tbody tr { cursor: pointer; }
+}
+@container (width < 340px) { .tw td.txt { white-space: normal; } }
+/* 320px 等級的小螢幕再縮一點 */
+@container (width < 310px) {
+  .tw table { font-size: .78rem; }
+  .tw th { font-size: .72rem; }
+  .tw th, .tw td { padding-left: 4px; padding-right: 4px; }
+  .tw tr > :first-child, .tw .m + .id { padding-left: 8px; }
+}
+@media (hover: hover) { .tb tbody tr:hover td { background: var(--head); } }
+
+/* 點列後的完整資料：手機貼底、桌機置中 */
+html:has(dialog[open]) { overflow: hidden; }
+.r-row { width: 100%; max-width: 560px; max-height: 78dvh; margin: auto auto 0; padding: 0 16px calc(20px + env(safe-area-inset-bottom)); border: 0; border-radius: 14px 14px 0 0; background: var(--panel); color: var(--ink); overflow-y: auto; overscroll-behavior: contain; }
+.r-row:focus { outline: none; }
+.r-row::backdrop { background: rgb(0 0 0 / .4); }
+.r-row header { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; margin: 0 -16px 6px; padding: 10px 6px 4px 16px; background: var(--panel); border-bottom: 1px solid var(--line); }
+.r-row header::before { content: ''; position: absolute; top: 5px; left: 50%; width: 36px; height: 4px; margin-left: -18px; border-radius: 2px; background: var(--line); }
+.r-row h2 { flex: 1; min-width: 0; font-size: 1.1rem; line-height: 1.4; }
+.r-row h2 small { font-size: .85rem; font-weight: 400; color: var(--dim); }
+.r-row header button { flex: none; width: 44px; height: 44px; font-size: 1.3rem; color: var(--accent); }
+.r-row header button:last-child { font-size: 1rem; }
+.r-row dl { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; }
+.r-row dl > div { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--line); min-width: 0; }
+.r-row dt { flex: none; max-width: 60%; font-size: .82rem; color: var(--dim); }
+.r-row dd { min-width: 0; text-align: right; font-size: .95rem; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.r-row .wide { grid-column: 1 / -1; display: block; }
+.r-row .wide dt { max-width: none; }
+.r-row .wide dd { margin-top: 2px; text-align: left; line-height: 1.65; }
+.r-row .up { color: var(--up); }
+.r-row .down { color: var(--down); }
+@media (min-width: 700px) { .r-row { margin: auto; border-radius: 14px; } .r-row header::before { display: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .r-row { transition: transform .18s ease-out; }
+  @starting-style { .r-row[open] { transform: translateY(40%); } }
+}
 
 .r-doc .up { color: var(--up); }
 .r-doc .down { color: var(--down); }

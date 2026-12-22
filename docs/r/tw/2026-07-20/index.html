@@ -21,13 +21,13 @@
 <article class="r-doc" data-category="tw" data-date="2026-07-20">
 <h1 id="s1">📊 2026-07-20 台股收盤觀察</h1>
 <p>快照 <strong>235</strong> 批 <strong>563,209</strong> 筆｜<strong>2,715</strong> 檔個股｜三大法人 <strong>2026-07-20</strong>（T+0）｜融資融券 <strong>2026-07-17</strong>（T-1）｜當沖 <strong>2026-07-17</strong>（T-1）｜處置 <strong>22</strong> 檔（L1×10 / L2×12）｜注意 <strong>53</strong> 檔｜資料源 ✅ 富邦 API（open_price 覆蓋 94.9%）</p>
-<div class="callout c-note"><div class="callout-title"><span class="callout-label">備註</span> <span>資料新鮮度</span></div><ul>
+<details class="callout c-note"><summary class="callout-title"><span class="callout-label">備註</span> <span>資料新鮮度</span></summary><ul>
 <li>三大法人 <strong>2026-07-20</strong>（T+0，18:00 後官方已發布，本報告採用當日）｜融資融券 <strong>2026-07-17</strong>（T-1，官方約 20:00 更新，17:00 排程嘗試回填但官方尚未發布）｜當沖 <strong>2026-07-17</strong>（T-1，僅 TWSE，官方約 21:00 更新，嘗試回填但尚未發布）</li>
 <li>指數 OHLC：富邦 API（快照為當前值，已確認與當日盤中一致：開 42,793 → 低 41,967 → 收 42,450，與新聞相符）｜快照完整度：235 批、13:45 後為盤後靜態批，收盤基準取 13:30 競價批｜開盤基準：09:15:16（<strong>當日 09:01–09:14 為凍結的盤前試撮殘值，已用 ≥09:15 real_start 濾除</strong>，見數據觀察 §0）</li>
 <li>前晚美股 session：<strong>2026-07-17（週五）</strong>，SOX 當週跌破熊市門檻</li>
 <li>（17:00 即時產出，融資/當沖僅有 T-1，敘事中引用這些數字均標實際資料日＋滯後，未用「今日」）</li>
 </ul>
-</div><hr>
+</details><hr>
 <div class="callout c-tldr"><div class="callout-title"><span class="callout-label">摘要</span></div><ul>
 <li>加權 <strong>−0.52%（42,450）是權值撐出來的假穩</strong>：台積電 +1.31%、聯發科走高扛住指數，但個股<strong>跌 1,175 對漲 619、跌停 38 對漲停 18、櫃買 −2.62%</strong>——中小型半導體才是重災區。</li>
 <li>當日主線＝<strong>被動元件＋晶圓代工「擁擠交易」解散的第 2 根跌停</strong>：國巨、聯電連 2 個交易日鎖死，國巨自高點 1,220 腰斬至 630（−48%），公司否認家族賣股傳聞 ✅。</li>
@@ -44,81 +44,81 @@
 <p><strong>資金輪動與明日觀察點：避風港收紅、法人幾近持平。</strong> 三大法人 T+0 全市場外資 −0.2 億、投信 +1.2 億、自營 −1.6 億——<strong>指數層並非外資大砍出來的</strong>；金融股「外資賣、投信買」等量反向（台新新光金外資 −63,153／投信 +54,328 張）最簡約解釋是鉅額交易或成分股調節，非兩大法人對作。資金避風落在<strong>航運（族群 up 67%、漢翔 +6.21%）、金控/銀行（rank 全面改善、玉山金 +2.14%）、電信（遠傳/中華電收紅）、工業自動化（+1.66%）</strong>。明日觀察點（疑問句、非預測）：（1）國巨、聯電鎖跌停解套後的量能與承接，是否延續去化？（2）台積電龍頭錯殺反彈是一日情緒還是止穩訊號？（3）被動元件融資使用率仍高（合晶 40.9%、聯鈞 52.5%），去化壓力是否續壓？（4）避風港的航運/金融是短線避險還是輪動延續？</p>
 <hr>
 <h2 id="s4">📖 盤中劇本</h2>
-<div class="tw"><div class="ts"><table><thead>
+<div class="tw hs hm"><table class="tb"><thead>
 <tr>
-<th style="text-align:left">時段</th>
-<th style="text-align:center">時間</th>
-<th style="text-align:center">上漲%</th>
-<th style="text-align:center">漲跌比</th>
-<th style="text-align:center">均漲跌%</th>
-<th style="text-align:center">中位數%</th>
-<th style="text-align:center">漲停</th>
-<th style="text-align:left">關鍵事件</th>
-</tr>
+<th class="txt id" aria-sort="none"><button type="button">時段</button></th>
+<th class="txt m" aria-sort="none"><button type="button">時間</button></th>
+<th class="num" aria-sort="none"><button type="button">上漲%</button></th>
+<th class="num l" aria-sort="none"><button type="button">漲跌比</button></th>
+<th class="num" aria-sort="none"><button type="button">均漲跌%</button></th>
+<th class="num m" aria-sort="none"><button type="button">中位數%</button></th>
+<th class="num" aria-sort="none"><button type="button">漲停</button></th>
+<th class="long m" aria-sort="none"><button type="button">關鍵事件</button></th>
+<th class="go"></th></tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align:left">開盤</td>
-<td style="text-align:center">09:15</td>
-<td style="text-align:center">—</td>
-<td style="text-align:center">—</td>
-<td style="text-align:center">—</td>
-<td style="text-align:center">—</td>
-<td style="text-align:center">—</td>
-<td style="text-align:left">盤前試撮殘值 −7~−10%（凍結），09:15:16 真實開盤解凍；加權開 42,793（近平盤），台積電開 +1.3%</td>
-</tr>
+<td class="txt id">開盤<small>09:15</small></td>
+<td class="txt m">09:15</td>
+<td class="num">—</td>
+<td class="num l">—</td>
+<td class="num">—</td>
+<td class="num m">—</td>
+<td class="num">—</td>
+<td class="long m"><div class="cl">盤前試撮殘值 −7~−10%（凍結），09:15:16 真實開盤解凍；加權開 42,793（近平盤），台積電開 <span class="up">+1.3%</span></div></td>
+<td class="go"><button type="button" aria-label="開盤 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:left">早盤探底</td>
-<td style="text-align:center">09:30</td>
-<td style="text-align:center">19.3</td>
-<td style="text-align:center">0.26</td>
-<td style="text-align:center">−2.31</td>
-<td style="text-align:center">−1.43</td>
-<td style="text-align:center">4</td>
-<td style="text-align:left"><strong>全日最深</strong>：加權下探 41,967（−1.65%）；被動元件/晶圓代工鎖跌停 ✅(WebSearch)</td>
-</tr>
+<td class="txt id">早盤探底<small>09:30</small></td>
+<td class="txt m">09:30</td>
+<td class="num">19.3</td>
+<td class="num l">0.26</td>
+<td class="num down">−2.31</td>
+<td class="num m down">−1.43</td>
+<td class="num">4</td>
+<td class="long m"><div class="cl"><strong>全日最深</strong>：加權下探 41,967（<span class="down">−1.65%</span>）；被動元件/晶圓代工鎖跌停 ✅(WebSearch)</div></td>
+<td class="go"><button type="button" aria-label="早盤探底 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:left">中盤</td>
-<td style="text-align:center">11:00</td>
-<td style="text-align:center">27.7</td>
-<td style="text-align:center">0.42</td>
-<td style="text-align:center">−1.30</td>
-<td style="text-align:center">−0.79</td>
-<td style="text-align:center">11</td>
-<td style="text-align:left">緩步回補、漲停家數累積；台勝科自 −3.8% 翻紅</td>
-</tr>
+<td class="txt id">中盤<small>11:00</small></td>
+<td class="txt m">11:00</td>
+<td class="num">27.7</td>
+<td class="num l">0.42</td>
+<td class="num down">−1.30</td>
+<td class="num m down">−0.79</td>
+<td class="num">11</td>
+<td class="long m"><div class="cl">緩步回補、漲停家數累積；台勝科自 <span class="down">−3.8%</span> 翻紅</div></td>
+<td class="go"><button type="button" aria-label="中盤 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:left">續攻</td>
-<td style="text-align:center">12:00</td>
-<td style="text-align:center">34.5</td>
-<td style="text-align:center">0.60</td>
-<td style="text-align:center">−0.91</td>
-<td style="text-align:center">−0.44</td>
-<td style="text-align:center">14</td>
-<td style="text-align:left">上漲比過半改善，權值＋避風港帶動</td>
-</tr>
+<td class="txt id">續攻<small>12:00</small></td>
+<td class="txt m">12:00</td>
+<td class="num">34.5</td>
+<td class="num l">0.60</td>
+<td class="num down">−0.91</td>
+<td class="num m down">−0.44</td>
+<td class="num">14</td>
+<td class="long m"><div class="cl">上漲比過半改善，權值＋避風港帶動</div></td>
+<td class="go"><button type="button" aria-label="續攻 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:left">盤中高點</td>
-<td style="text-align:center">13:00</td>
-<td style="text-align:center"><strong>38.3</strong></td>
-<td style="text-align:center">0.72</td>
-<td style="text-align:center">−0.62</td>
-<td style="text-align:center">−0.28</td>
-<td style="text-align:center">16</td>
-<td style="text-align:left">廣度全日峰值，中位數逼近平盤</td>
-</tr>
+<td class="txt id">盤中高點<small>13:00</small></td>
+<td class="txt m">13:00</td>
+<td class="num"><strong>38.3</strong></td>
+<td class="num l">0.72</td>
+<td class="num down">−0.62</td>
+<td class="num m down">−0.28</td>
+<td class="num">16</td>
+<td class="long m"><div class="cl">廣度全日峰值，中位數逼近平盤</div></td>
+<td class="go"><button type="button" aria-label="盤中高點 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:left">收盤</td>
-<td style="text-align:center">13:30</td>
-<td style="text-align:center">31.9</td>
-<td style="text-align:center">0.53</td>
-<td style="text-align:center">−1.07</td>
-<td style="text-align:center">−0.62</td>
-<td style="text-align:center">18</td>
-<td style="text-align:left"><strong>尾盤競價回吐</strong>：上漲比自 38%→32%，收盤集合競價再壓</td>
-</tr>
+<td class="txt id">收盤<small>13:30</small></td>
+<td class="txt m">13:30</td>
+<td class="num">31.9</td>
+<td class="num l">0.53</td>
+<td class="num down">−1.07</td>
+<td class="num m down">−0.62</td>
+<td class="num">18</td>
+<td class="long m"><div class="cl"><strong>尾盤競價回吐</strong>：上漲比自 38%→32%，收盤集合競價再壓</div></td>
+<td class="go"><button type="button" aria-label="收盤 完整資料"></button></td></tr>
 </tbody>
-</table></div></div><ul>
+</table></div><ul>
 <li><strong>盤型命名</strong>：<strong>開低探底→中盤緩 V 回升→尾盤競價回吐的震盪弱盤</strong>。全程上漲比在 19~38% 區間、<strong>未站上 40%</strong>，多數個股整天在水面下；權值（台積電）撐住指數，故加權（−0.52%）遠優於櫃買（−2.62%）與個股廣度。</li>
 <li><strong>轉折催化</strong>：早盤 09:30 探底同步事件＝被動元件（國巨/禾伸堂/華新科）＋晶圓代工（聯電/世界先進/合晶）集體鎖跌停 ✅(WebSearch)，是拖累廣度的主因；中盤回補由台積電（09:15 即 +1.3%、全日站穩）與避風港族群（航運/金控）帶動。今日<strong>無跨族群同步 V 轉窗</strong>——僅台勝科、亞電等個別股走出獨立 V（見精選個股），非全市場齊揚。</li>
 <li><strong>近 3 日廣度對照</strong>：07-16、07-17、07-20 連 3 個交易日為半導體/被動元件殺盤日，今日中位數 −0.62%、上漲比 32%，與前兩日同屬「多數股水下」型態；本波修正已進入第 3 個交易日。</li>
@@ -126,84 +126,84 @@
 <hr>
 <h2 id="s5">🇺🇸 美股對讀</h2>
 <p>前晚美股 session＝<strong>2026-07-17（週五）</strong>：S&amp;P −1.01%、Nasdaq −1.40%、SOX 當週跌破熊市門檻（−20%），SMH −2.18%（最弱）。</p>
-<div class="tw"><div class="ts"><table><thead>
+<div class="tw hs hm"><table class="tb"><thead>
 <tr>
-<th style="text-align:left">美股訊號</th>
-<th style="text-align:left">美股報告預期</th>
-<th style="text-align:left">台股今日實際</th>
-<th style="text-align:left">對讀</th>
-</tr>
+<th class="long id" aria-sort="none"><button type="button">美股訊號</button></th>
+<th class="txt wrap m" aria-sort="none"><button type="button">美股報告預期</button></th>
+<th class="long" aria-sort="none"><button type="button">台股今日實際</button></th>
+<th class="long l" aria-sort="none"><button type="button">對讀</button></th>
+<th class="go"></th></tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align:left">TSM ADR −2.81%（capex 上修 sell-news）</td>
-<td style="text-align:left">2330 補跌壓力</td>
-<td style="text-align:left">2330 <strong>+1.31%</strong></td>
-<td style="text-align:left"><strong>反向</strong> ⚠️ 龍頭錯殺反彈、扛指數</td>
-</tr>
+<td class="long id"><div class="cl">TSM ADR <span class="down">−2.81%</span>（capex 上修 sell-news）</div></td>
+<td class="txt wrap m">2330 補跌壓力</td>
+<td class="long"><div class="cl">2330 <strong>+1.31%</strong></div></td>
+<td class="long l"><div class="cl"><strong>反向</strong> ⚠️ 龍頭錯殺反彈、扛指數</div></td>
+<td class="go"><button type="button" aria-label="TSM ADR −2.81%（capex 上修 sell-news） 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:left">SMH −2.18%、AMAT −5.57%、KLAC −3.02%</td>
-<td style="text-align:left">設備鏈補跌</td>
-<td style="text-align:left">半導體設備族群均 −3.46%</td>
-<td style="text-align:left">兌現（capex 上修下屬錯殺）</td>
-</tr>
+<td class="long id"><div class="cl">SMH <span class="down">−2.18%</span>、AMAT <span class="down">−5.57%</span>、KLAC <span class="down">−3.02%</span></div></td>
+<td class="txt wrap m">設備鏈補跌</td>
+<td class="long"><div class="cl">半導體設備族群均 <span class="down">−3.46%</span></div></td>
+<td class="long l"><div class="cl">兌現（capex 上修下屬錯殺）</div></td>
+<td class="go"><button type="button" aria-label="SMH −2.18%、AMAT −5.57%、KLAC −3.02% 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:left">EDA 顛覆（CDNS −9.47%、SNPS −7.85%）</td>
-<td style="text-align:left">ASIC 設計/矽智財承壓</td>
-<td style="text-align:left">力旺 −2.13%、智原 −0.82%</td>
-<td style="text-align:left">部分兌現（跌幅溫和）</td>
-</tr>
+<td class="long id"><div class="cl">EDA 顛覆（CDNS <span class="down">−9.47%</span>、SNPS <span class="down">−7.85%</span>）</div></td>
+<td class="txt wrap m">ASIC 設計/矽智財承壓</td>
+<td class="long"><div class="cl">力旺 <span class="down">−2.13%</span>、智原 <span class="down">−0.82%</span></div></td>
+<td class="long l"><div class="cl">部分兌現（跌幅溫和）</div></td>
+<td class="go"><button type="button" aria-label="EDA 顛覆（CDNS −9.47%、SNPS −7.85%） 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:left">MU −0.5% 相對抗跌</td>
-<td style="text-align:left">記憶體相對穩</td>
-<td style="text-align:left">南亞科 −3.67%（自 07-17 −9.91% 收斂）</td>
-<td style="text-align:left">兌現（記憶體跌勢收斂）</td>
-</tr>
+<td class="long id"><div class="cl">MU <span class="down">−0.5%</span> 相對抗跌</div></td>
+<td class="txt wrap m">記憶體相對穩</td>
+<td class="long"><div class="cl">南亞科 <span class="down">−3.67%</span>（自 07-17 <span class="down">−9.91%</span> 收斂）</div></td>
+<td class="long l"><div class="cl">兌現（記憶體跌勢收斂）</div></td>
+<td class="go"><button type="button" aria-label="MU −0.5% 相對抗跌 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:left">AAPL +0.14% 逆勢</td>
-<td style="text-align:left">蘋鏈相對穩</td>
-<td style="text-align:left">鴻海 +0.21%、可成 +1.88%</td>
-<td style="text-align:left">兌現（蘋鏈/EMS 抗跌）</td>
-</tr>
+<td class="long id"><div class="cl">AAPL <span class="up">+0.14%</span> 逆勢</div></td>
+<td class="txt wrap m">蘋鏈相對穩</td>
+<td class="long"><div class="cl">鴻海 <span class="up">+0.21%</span>、可成 <span class="up">+1.88%</span></div></td>
+<td class="long l"><div class="cl">兌現（蘋鏈/EMS 抗跌）</div></td>
+<td class="go"><button type="button" aria-label="AAPL +0.14% 逆勢 完整資料"></button></td></tr>
 </tbody>
-</table></div></div><div class="callout c-note"><div class="callout-title"><span class="callout-label">備註</span> <span>背離解讀</span></div><p>台積電「美股殺估值、台股不跟殺」的背離資訊量最大 ✅(自家美股報告)：美股是 capex 上修的估值面 sell-news，台股龍頭在連日重挫後由買進承接錯殺；但外資近 5 日仍累計賣超台積電 −65,916 張（籌碼細項段），反彈的持續性待觀察。今日台股的主跌力量不是美股點名的 TSM/設備，而是<strong>台股本地的被動元件擁擠交易解散</strong>——這是台股走自己邏輯的部分。</p>
+</table></div><div class="callout c-note"><div class="callout-title"><span class="callout-label">備註</span> <span>背離解讀</span></div><p>台積電「美股殺估值、台股不跟殺」的背離資訊量最大 ✅(自家美股報告)：美股是 capex 上修的估值面 sell-news，台股龍頭在連日重挫後由買進承接錯殺；但外資近 5 日仍累計賣超台積電 −65,916 張（籌碼細項段），反彈的持續性待觀察。今日台股的主跌力量不是美股點名的 TSM/設備，而是<strong>台股本地的被動元件擁擠交易解散</strong>——這是台股走自己邏輯的部分。</p>
 </div><hr>
 <h2 id="s6">🌡️ 大盤脈絡</h2>
-<div class="tw"><div class="ts"><table><thead>
+<div class="tw flips hs hm"><table class="tb"><thead>
 <tr>
-<th style="text-align:left">指數</th>
-<th style="text-align:center">開</th>
-<th style="text-align:center">高</th>
-<th style="text-align:center">低</th>
-<th style="text-align:center">收</th>
-<th style="text-align:center">漲跌</th>
-<th style="text-align:center">幅度</th>
-<th style="text-align:center">成交(億)</th>
-</tr>
+<th class="txt id" aria-sort="none"><button type="button">指數</button></th>
+<th class="num m" aria-sort="none"><button type="button">開</button></th>
+<th class="num m" aria-sort="none"><button type="button">高</button></th>
+<th class="num l" aria-sort="none"><button type="button">低</button></th>
+<th class="num l" aria-sort="none"><button type="button">收</button></th>
+<th class="num" aria-sort="none"><button type="button">漲跌</button></th>
+<th class="num" aria-sort="none"><button type="button">幅度</button></th>
+<th class="num" aria-sort="none"><button type="button">成交<wbr>(億)</button></th>
+<th class="go"></th></tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align:left">加權 TAIEX</td>
-<td style="text-align:center">42,793.15</td>
-<td style="text-align:center">43,084.51</td>
-<td style="text-align:center">41,967.75</td>
-<td style="text-align:center">42,449.70</td>
-<td style="text-align:center">−221.57</td>
-<td style="text-align:center">−0.52%</td>
-<td style="text-align:center">9,838.6</td>
-</tr>
+<td class="txt id">加權 TAIEX</td>
+<td class="num m">42,793.15</td>
+<td class="num m">43,084.51</td>
+<td class="num l">41,967.75</td>
+<td class="num l">42,449.70</td>
+<td class="num down">−221.57</td>
+<td class="num down">−0.52%</td>
+<td class="num">9,838.6</td>
+<td class="go"><button type="button" aria-label="加權 TAIEX 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:left">櫃買 OTC</td>
-<td style="text-align:center">378.15</td>
-<td style="text-align:center">378.15</td>
-<td style="text-align:center">357.22</td>
-<td style="text-align:center">368.53</td>
-<td style="text-align:center">−9.91</td>
-<td style="text-align:center"><strong>−2.62%</strong></td>
-<td style="text-align:center">1,903.5</td>
-</tr>
+<td class="txt id">櫃買 OTC</td>
+<td class="num m">378.15</td>
+<td class="num m">378.15</td>
+<td class="num l">357.22</td>
+<td class="num l">368.53</td>
+<td class="num down">−9.91</td>
+<td class="num down"><strong>−2.62%</strong></td>
+<td class="num">1,903.5</td>
+<td class="go"><button type="button" aria-label="櫃買 OTC 完整資料"></button></td></tr>
 </tbody>
-</table></div></div><ul>
+</table><table class="flip"><tbody><tr><th>指數</th><td class="txt">加權 TAIEX</td><td class="txt">櫃買 OTC</td></tr><tr><th>開</th><td class="num">42,793.15</td><td class="num">378.15</td></tr><tr><th>高</th><td class="num">43,084.51</td><td class="num">378.15</td></tr><tr><th>低</th><td class="num">41,967.75</td><td class="num">357.22</td></tr><tr><th>收</th><td class="num">42,449.70</td><td class="num">368.53</td></tr><tr><th>漲跌</th><td class="num down">−221.57</td><td class="num down">−9.91</td></tr><tr><th>幅度</th><td class="num down">−0.52%</td><td class="num down"><strong>−2.62%</strong></td></tr><tr><th>成交(億)</th><td class="num">9,838.6</td><td class="num">1,903.5</td></tr></tbody></table></div><ul>
 <li><strong>強弱差</strong>：加權 −0.52% vs 櫃買 −2.62%，差 2.1pp——<strong>權值 vs 中小型的極端分化</strong>，中小型半導體是重災核心。</li>
 <li><strong>量能</strong>：全市場成交 11,463 億，較 07-17 的 13,595 億量縮約 16%、低於近 5 日均量（約 12,400 億）；鎖跌停量能凍結是縮量主因，非賣單宣洩完畢。</li>
 <li><strong>廣度</strong>（個股，已濾殘值）：上漲 <strong>619</strong>／下跌 <strong>1,175</strong>／平盤 144；漲停 <strong>18</strong>／跌停 <strong>38</strong>。跌停家數為漲停 2 倍餘，是紅盤指數下的黑盤廣度。</li>
@@ -214,920 +214,920 @@
 <h2 id="s8">🔀 排名軌跡</h2>
 <p>四象限＝開盤 rank vs 收盤 rank（成交額排名，改善＝相對量增）× 漲跌方向。成交 &gt; 10 億、開盤基準用 ≥09:15 real_start。分布：<strong>量增跌 60｜量縮跌 63｜量增漲 19｜量縮漲 14</strong>——量縮跌最多，反映鎖跌停量能凍結。</p>
 <h3 id="s9">📈 量增漲</h3>
-<div class="tw"><div class="ts"><table><thead>
+<div class="tw hs hm"><table class="tb"><thead>
 <tr>
-<th style="text-align:center">代碼</th>
-<th style="text-align:left">名稱</th>
-<th style="text-align:center">族群</th>
-<th style="text-align:center">開rank</th>
-<th style="text-align:center">收rank</th>
-<th style="text-align:center">Δrank</th>
-<th style="text-align:center">開%</th>
-<th style="text-align:center">收%</th>
-<th style="text-align:center">億</th>
-<th style="text-align:center">振幅%</th>
-</tr>
+<th class="txt m" aria-sort="none"><button type="button">代碼</button></th>
+<th class="txt id" aria-sort="none"><button type="button">名稱</button></th>
+<th class="txt m" aria-sort="none"><button type="button">族群</button></th>
+<th class="num" aria-sort="none"><button type="button">開rank</button></th>
+<th class="num" aria-sort="none"><button type="button">收rank</button></th>
+<th class="num" aria-sort="none"><button type="button">Δrank</button></th>
+<th class="num m" aria-sort="none"><button type="button">開%</button></th>
+<th class="num m" aria-sort="none"><button type="button">收%</button></th>
+<th class="num l" aria-sort="none"><button type="button">億</button></th>
+<th class="num l" aria-sort="none"><button type="button">振幅%</button></th>
+<th class="go"></th></tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align:center">2474</td>
-<td style="text-align:left">可成</td>
-<td style="text-align:center">EMS/組裝</td>
-<td style="text-align:center">297</td>
-<td style="text-align:center">171</td>
-<td style="text-align:center">+126</td>
-<td style="text-align:center">−0.27</td>
-<td style="text-align:center">+1.88</td>
-<td style="text-align:center">10.5</td>
-<td style="text-align:center">3.8</td>
-</tr>
+<td class="txt m">2474</td>
+<td class="txt id">可成<small>2474</small></td>
+<td class="txt m">EMS/組裝</td>
+<td class="num">297</td>
+<td class="num">171</td>
+<td class="num">+126</td>
+<td class="num m down">−0.27</td>
+<td class="num m up">+1.88</td>
+<td class="num l">10.5</td>
+<td class="num l">3.8</td>
+<td class="go"><button type="button" aria-label="可成 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:center">5269</td>
-<td style="text-align:left">祥碩</td>
-<td style="text-align:center">IC設計</td>
-<td style="text-align:center">249</td>
-<td style="text-align:center">132</td>
-<td style="text-align:center">+117</td>
-<td style="text-align:center">−1.74</td>
-<td style="text-align:center">+2.44</td>
-<td style="text-align:center">17.4</td>
-<td style="text-align:center">11.3</td>
-</tr>
+<td class="txt m">5269</td>
+<td class="txt id">祥碩<small>5269</small></td>
+<td class="txt m">IC設計</td>
+<td class="num">249</td>
+<td class="num">132</td>
+<td class="num">+117</td>
+<td class="num m down">−1.74</td>
+<td class="num m up">+2.44</td>
+<td class="num l">17.4</td>
+<td class="num l">11.3</td>
+<td class="go"><button type="button" aria-label="祥碩 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:center">1590</td>
-<td style="text-align:left">亞德客-KY</td>
-<td style="text-align:center">電機機械</td>
-<td style="text-align:center">246</td>
-<td style="text-align:center">130</td>
-<td style="text-align:center">+116</td>
-<td style="text-align:center">+1.19</td>
-<td style="text-align:center">+5.53</td>
-<td style="text-align:center">17.6</td>
-<td style="text-align:center">10.2</td>
-</tr>
+<td class="txt m">1590</td>
+<td class="txt id">亞德客-KY<small>1590</small></td>
+<td class="txt m">電機機械</td>
+<td class="num">246</td>
+<td class="num">130</td>
+<td class="num">+116</td>
+<td class="num m up">+1.19</td>
+<td class="num m up">+5.53</td>
+<td class="num l">17.6</td>
+<td class="num l">10.2</td>
+<td class="go"><button type="button" aria-label="亞德客-KY 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:center">3533</td>
-<td style="text-align:left">嘉澤</td>
-<td style="text-align:center">連接器/線材</td>
-<td style="text-align:center">190</td>
-<td style="text-align:center">109</td>
-<td style="text-align:center">+81</td>
-<td style="text-align:center">−2.41</td>
-<td style="text-align:center">+2.14</td>
-<td style="text-align:center">20.6</td>
-<td style="text-align:center">10.7</td>
-</tr>
+<td class="txt m">3533</td>
+<td class="txt id">嘉澤<small>3533</small></td>
+<td class="txt m">連接器/線材</td>
+<td class="num">190</td>
+<td class="num">109</td>
+<td class="num">+81</td>
+<td class="num m down">−2.41</td>
+<td class="num m up">+2.14</td>
+<td class="num l">20.6</td>
+<td class="num l">10.7</td>
+<td class="go"><button type="button" aria-label="嘉澤 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:center">4904</td>
-<td style="text-align:left">遠傳</td>
-<td style="text-align:center">電信</td>
-<td style="text-align:center">187</td>
-<td style="text-align:center">113</td>
-<td style="text-align:center">+74</td>
-<td style="text-align:center">+1.46</td>
-<td style="text-align:center">+1.46</td>
-<td style="text-align:center">20.0</td>
-<td style="text-align:center">1.9</td>
-</tr>
+<td class="txt m">4904</td>
+<td class="txt id">遠傳<small>4904</small></td>
+<td class="txt m">電信</td>
+<td class="num">187</td>
+<td class="num">113</td>
+<td class="num">+74</td>
+<td class="num m up">+1.46</td>
+<td class="num m up">+1.46</td>
+<td class="num l">20.0</td>
+<td class="num l">1.9</td>
+<td class="go"><button type="button" aria-label="遠傳 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:center">2376</td>
-<td style="text-align:left">技嘉</td>
-<td style="text-align:center">品牌/組裝</td>
-<td style="text-align:center">155</td>
-<td style="text-align:center">95</td>
-<td style="text-align:center">+60</td>
-<td style="text-align:center">−0.31</td>
-<td style="text-align:center">+1.85</td>
-<td style="text-align:center">23.9</td>
-<td style="text-align:center">5.7</td>
-</tr>
+<td class="txt m">2376</td>
+<td class="txt id">技嘉<small>2376</small></td>
+<td class="txt m">品牌/組裝</td>
+<td class="num">155</td>
+<td class="num">95</td>
+<td class="num">+60</td>
+<td class="num m down">−0.31</td>
+<td class="num m up">+1.85</td>
+<td class="num l">23.9</td>
+<td class="num l">5.7</td>
+<td class="go"><button type="button" aria-label="技嘉 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:center">5871</td>
-<td style="text-align:left">中租-KY</td>
-<td style="text-align:center">其他(租賃)</td>
-<td style="text-align:center">170</td>
-<td style="text-align:center">114</td>
-<td style="text-align:center">+56</td>
-<td style="text-align:center">0.00</td>
-<td style="text-align:center">+2.51</td>
-<td style="text-align:center">19.9</td>
-<td style="text-align:center">3.8</td>
-</tr>
+<td class="txt m">5871</td>
+<td class="txt id">中租-KY<small>5871</small></td>
+<td class="txt m">其他(租賃)</td>
+<td class="num">170</td>
+<td class="num">114</td>
+<td class="num">+56</td>
+<td class="num m">0.00</td>
+<td class="num m up">+2.51</td>
+<td class="num l">19.9</td>
+<td class="num l">3.8</td>
+<td class="go"><button type="button" aria-label="中租-KY 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:center">6414</td>
-<td style="text-align:left">樺漢</td>
-<td style="text-align:center">工業電腦</td>
-<td style="text-align:center">195</td>
-<td style="text-align:center">146</td>
-<td style="text-align:center">+49</td>
-<td style="text-align:center">+0.76</td>
-<td style="text-align:center">+2.53</td>
-<td style="text-align:center">14.0</td>
-<td style="text-align:center">5.4</td>
-</tr>
+<td class="txt m">6414</td>
+<td class="txt id">樺漢<small>6414</small></td>
+<td class="txt m">工業電腦</td>
+<td class="num">195</td>
+<td class="num">146</td>
+<td class="num">+49</td>
+<td class="num m up">+0.76</td>
+<td class="num m up">+2.53</td>
+<td class="num l">14.0</td>
+<td class="num l">5.4</td>
+<td class="go"><button type="button" aria-label="樺漢 完整資料"></button></td></tr>
 </tbody>
-</table></div></div><div class="callout c-note"><div class="callout-title"><span class="callout-label">備註</span> <span>逆勢收紅＝避風港＋錯殺回補</span></div><p>這一象限清一色是<strong>非核心半導體</strong>：工業電腦（樺漢/研華）、EMS（可成/技嘉，蘋鏈抗跌 ✅ 對應 AAPL 逆勢）、電機自動化（亞德客 +5.53%，最強一行）、電信（遠傳）、租賃（中租）。祥碩（IC 設計）rank +117、振幅 11.3% 是象限內最反常一行——IC 設計內部分化（vs 力旺 −2.13%），資金挑非記憶體/非被動的設計股。成因見今日判讀「資金輪動」。</p>
+</table></div><div class="callout c-note"><div class="callout-title"><span class="callout-label">備註</span> <span>逆勢收紅＝避風港＋錯殺回補</span></div><p>這一象限清一色是<strong>非核心半導體</strong>：工業電腦（樺漢/研華）、EMS（可成/技嘉，蘋鏈抗跌 ✅ 對應 AAPL 逆勢）、電機自動化（亞德客 +5.53%，最強一行）、電信（遠傳）、租賃（中租）。祥碩（IC 設計）rank +117、振幅 11.3% 是象限內最反常一行——IC 設計內部分化（vs 力旺 −2.13%），資金挑非記憶體/非被動的設計股。成因見今日判讀「資金輪動」。</p>
 </div><h3 id="s10">🔻 量增跌</h3>
-<div class="tw"><div class="ts"><table><thead>
+<div class="tw hs hm"><table class="tb"><thead>
 <tr>
-<th style="text-align:center">代碼</th>
-<th style="text-align:left">名稱</th>
-<th style="text-align:center">族群</th>
-<th style="text-align:center">開rank</th>
-<th style="text-align:center">收rank</th>
-<th style="text-align:center">Δrank</th>
-<th style="text-align:center">開%</th>
-<th style="text-align:center">收%</th>
-<th style="text-align:center">億</th>
-<th style="text-align:center">振幅%</th>
-</tr>
+<th class="txt m" aria-sort="none"><button type="button">代碼</button></th>
+<th class="txt id" aria-sort="none"><button type="button">名稱</button></th>
+<th class="txt m" aria-sort="none"><button type="button">族群</button></th>
+<th class="num" aria-sort="none"><button type="button">開rank</button></th>
+<th class="num" aria-sort="none"><button type="button">收rank</button></th>
+<th class="num" aria-sort="none"><button type="button">Δrank</button></th>
+<th class="num m" aria-sort="none"><button type="button">開%</button></th>
+<th class="num m" aria-sort="none"><button type="button">收%</button></th>
+<th class="num m" aria-sort="none"><button type="button">億</button></th>
+<th class="num l" aria-sort="none"><button type="button">振幅%</button></th>
+<th class="go"></th></tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align:center">3702</td>
-<td style="text-align:left">大聯大</td>
-<td style="text-align:center">電子通路</td>
-<td style="text-align:center">255</td>
-<td style="text-align:center">158</td>
-<td style="text-align:center">+97</td>
-<td style="text-align:center">−1.37</td>
-<td style="text-align:center">−2.74</td>
-<td style="text-align:center">12.1</td>
-<td style="text-align:center">4.6</td>
-</tr>
+<td class="txt m">3702</td>
+<td class="txt id">大聯大<small>3702</small></td>
+<td class="txt m">電子通路</td>
+<td class="num">255</td>
+<td class="num">158</td>
+<td class="num">+97</td>
+<td class="num m down">−1.37</td>
+<td class="num m down">−2.74</td>
+<td class="num m">12.1</td>
+<td class="num l">4.6</td>
+<td class="go"><button type="button" aria-label="大聯大 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:center">8069</td>
-<td style="text-align:left">元太</td>
-<td style="text-align:center">面板/顯示</td>
-<td style="text-align:center">262</td>
-<td style="text-align:center">167</td>
-<td style="text-align:center">+95</td>
-<td style="text-align:center">+0.85</td>
-<td style="text-align:center">0.00</td>
-<td style="text-align:center">10.8</td>
-<td style="text-align:center">3.1</td>
-</tr>
+<td class="txt m">8069</td>
+<td class="txt id">元太<small>8069</small></td>
+<td class="txt m">面板/顯示</td>
+<td class="num">262</td>
+<td class="num">167</td>
+<td class="num">+95</td>
+<td class="num m up">+0.85</td>
+<td class="num m">0.00</td>
+<td class="num m">10.8</td>
+<td class="num l">3.1</td>
+<td class="go"><button type="button" aria-label="元太 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:center">4966</td>
-<td style="text-align:left">譜瑞-KY</td>
-<td style="text-align:center">IC設計</td>
-<td style="text-align:center">251</td>
-<td style="text-align:center">163</td>
-<td style="text-align:center">+88</td>
-<td style="text-align:center">−1.37</td>
-<td style="text-align:center">−3.08</td>
-<td style="text-align:center">11.2</td>
-<td style="text-align:center">7.5</td>
-</tr>
+<td class="txt m">4966</td>
+<td class="txt id">譜瑞-KY<small>4966</small></td>
+<td class="txt m">IC設計</td>
+<td class="num">251</td>
+<td class="num">163</td>
+<td class="num">+88</td>
+<td class="num m down">−1.37</td>
+<td class="num m down">−3.08</td>
+<td class="num m">11.2</td>
+<td class="num l">7.5</td>
+<td class="go"><button type="button" aria-label="譜瑞-KY 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:center">3036</td>
-<td style="text-align:left">文曄</td>
-<td style="text-align:center">電子通路</td>
-<td style="text-align:center">208</td>
-<td style="text-align:center">128</td>
-<td style="text-align:center">+80</td>
-<td style="text-align:center">−0.53</td>
-<td style="text-align:center">−0.80</td>
-<td style="text-align:center">17.7</td>
-<td style="text-align:center">5.1</td>
-</tr>
+<td class="txt m">3036</td>
+<td class="txt id">文曄<small>3036</small></td>
+<td class="txt m">電子通路</td>
+<td class="num">208</td>
+<td class="num">128</td>
+<td class="num">+80</td>
+<td class="num m down">−0.53</td>
+<td class="num m down">−0.80</td>
+<td class="num m">17.7</td>
+<td class="num l">5.1</td>
+<td class="go"><button type="button" aria-label="文曄 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:center">3529</td>
-<td style="text-align:left">力旺</td>
-<td style="text-align:center">矽智財</td>
-<td style="text-align:center">172</td>
-<td style="text-align:center">112</td>
-<td style="text-align:center">+60</td>
-<td style="text-align:center">−2.55</td>
-<td style="text-align:center">−2.13</td>
-<td style="text-align:center">20.0</td>
-<td style="text-align:center">7.2</td>
-</tr>
+<td class="txt m">3529</td>
+<td class="txt id">力旺<small>3529</small></td>
+<td class="txt m">矽智財</td>
+<td class="num">172</td>
+<td class="num">112</td>
+<td class="num">+60</td>
+<td class="num m down">−2.55</td>
+<td class="num m down">−2.13</td>
+<td class="num m">20.0</td>
+<td class="num l">7.2</td>
+<td class="go"><button type="button" aria-label="力旺 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:center">2618</td>
-<td style="text-align:left">長榮航</td>
-<td style="text-align:center">航運</td>
-<td style="text-align:center">189</td>
-<td style="text-align:center">141</td>
-<td style="text-align:center">+48</td>
-<td style="text-align:center">+0.36</td>
-<td style="text-align:center">0.00</td>
-<td style="text-align:center">15.2</td>
-<td style="text-align:center">2.8</td>
-</tr>
+<td class="txt m">2618</td>
+<td class="txt id">長榮航<small>2618</small></td>
+<td class="txt m">航運</td>
+<td class="num">189</td>
+<td class="num">141</td>
+<td class="num">+48</td>
+<td class="num m up">+0.36</td>
+<td class="num m">0.00</td>
+<td class="num m">15.2</td>
+<td class="num l">2.8</td>
+<td class="go"><button type="button" aria-label="長榮航 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:center">5536</td>
-<td style="text-align:left">聖暉*</td>
-<td style="text-align:center">EMS/組裝</td>
-<td style="text-align:center">212</td>
-<td style="text-align:center">164</td>
-<td style="text-align:center">+48</td>
-<td style="text-align:center">−3.07</td>
-<td style="text-align:center">0.00</td>
-<td style="text-align:center">11.2</td>
-<td style="text-align:center">6.8</td>
-</tr>
+<td class="txt m">5536</td>
+<td class="txt id">聖暉*<small>5536</small></td>
+<td class="txt m">EMS/組裝</td>
+<td class="num">212</td>
+<td class="num">164</td>
+<td class="num">+48</td>
+<td class="num m down">−3.07</td>
+<td class="num m">0.00</td>
+<td class="num m">11.2</td>
+<td class="num l">6.8</td>
+<td class="go"><button type="button" aria-label="聖暉* 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:center">2892</td>
-<td style="text-align:left">第一金</td>
-<td style="text-align:center">金控/銀行</td>
-<td style="text-align:center">201</td>
-<td style="text-align:center">156</td>
-<td style="text-align:center">+45</td>
-<td style="text-align:center">−1.03</td>
-<td style="text-align:center">−0.44</td>
-<td style="text-align:center">12.8</td>
-<td style="text-align:center">2.2</td>
-</tr>
+<td class="txt m">2892</td>
+<td class="txt id">第一金<small>2892</small></td>
+<td class="txt m">金控/銀行</td>
+<td class="num">201</td>
+<td class="num">156</td>
+<td class="num">+45</td>
+<td class="num m down">−1.03</td>
+<td class="num m down">−0.44</td>
+<td class="num m">12.8</td>
+<td class="num l">2.2</td>
+<td class="go"><button type="button" aria-label="第一金 完整資料"></button></td></tr>
 </tbody>
-</table></div></div><div class="callout c-note"><div class="callout-title"><span class="callout-label">備註</span> <span>量增但收黑＝有量承接、跌幅有限</span></div><p>力旺（矽智財）是 EDA 顛覆敘事的 read-through 對象 ✅(自家美股報告)，但收 −2.13%、量增，跌幅遠小於被動元件；電子通路（大聯大/文曄）量增收小黑，屬中游庫存股的溫和調節。</p>
+</table></div><div class="callout c-note"><div class="callout-title"><span class="callout-label">備註</span> <span>量增但收黑＝有量承接、跌幅有限</span></div><p>力旺（矽智財）是 EDA 顛覆敘事的 read-through 對象 ✅(自家美股報告)，但收 −2.13%、量增，跌幅遠小於被動元件；電子通路（大聯大/文曄）量增收小黑，屬中游庫存股的溫和調節。</p>
 </div><h3 id="s11">📉 量縮跌</h3>
-<div class="tw"><div class="ts"><table><thead>
+<div class="tw hs hm"><table class="tb"><thead>
 <tr>
-<th style="text-align:center">代碼</th>
-<th style="text-align:left">名稱</th>
-<th style="text-align:center">族群</th>
-<th style="text-align:center">開rank</th>
-<th style="text-align:center">收rank</th>
-<th style="text-align:center">Δrank</th>
-<th style="text-align:center">開%</th>
-<th style="text-align:center">收%</th>
-<th style="text-align:center">億</th>
-<th style="text-align:center">振幅%</th>
-</tr>
+<th class="txt m" aria-sort="none"><button type="button">代碼</button></th>
+<th class="txt id" aria-sort="none"><button type="button">名稱</button></th>
+<th class="txt m" aria-sort="none"><button type="button">族群</button></th>
+<th class="num" aria-sort="none"><button type="button">開rank</button></th>
+<th class="num" aria-sort="none"><button type="button">收rank</button></th>
+<th class="num" aria-sort="none"><button type="button">Δrank</button></th>
+<th class="num m" aria-sort="none"><button type="button">開%</button></th>
+<th class="num m" aria-sort="none"><button type="button">收%</button></th>
+<th class="num l" aria-sort="none"><button type="button">億</button></th>
+<th class="num l" aria-sort="none"><button type="button">振幅%</button></th>
+<th class="go"></th></tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align:center">3026</td>
-<td style="text-align:left">禾伸堂</td>
-<td style="text-align:center">被動元件</td>
-<td style="text-align:center">32</td>
-<td style="text-align:center">80</td>
-<td style="text-align:center">−48</td>
-<td style="text-align:center">−10.00</td>
-<td style="text-align:center">−10.00</td>
-<td style="text-align:center">29.3</td>
-<td style="text-align:center">7.4</td>
-</tr>
+<td class="txt m">3026</td>
+<td class="txt id">禾伸堂<small>3026</small></td>
+<td class="txt m">被動元件</td>
+<td class="num">32</td>
+<td class="num">80</td>
+<td class="num">−48</td>
+<td class="num m down">−10.00</td>
+<td class="num m down">−10.00</td>
+<td class="num l">29.3</td>
+<td class="num l">7.4</td>
+<td class="go"><button type="button" aria-label="禾伸堂 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:center">2327</td>
-<td style="text-align:left">國巨*</td>
-<td style="text-align:center">被動元件</td>
-<td style="text-align:center">4</td>
-<td style="text-align:center">11</td>
-<td style="text-align:center">−7</td>
-<td style="text-align:center">−9.87</td>
-<td style="text-align:center">−9.87</td>
-<td style="text-align:center">197.2</td>
-<td style="text-align:center">5.7</td>
-</tr>
+<td class="txt m">2327</td>
+<td class="txt id">國巨*<small>2327</small></td>
+<td class="txt m">被動元件</td>
+<td class="num">4</td>
+<td class="num">11</td>
+<td class="num">−7</td>
+<td class="num m down">−9.87</td>
+<td class="num m down">−9.87</td>
+<td class="num l">197.2</td>
+<td class="num l">5.7</td>
+<td class="go"><button type="button" aria-label="國巨* 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:center">5347</td>
-<td style="text-align:left">世界先進</td>
-<td style="text-align:center">晶圓代工</td>
-<td style="text-align:center">46</td>
-<td style="text-align:center">50</td>
-<td style="text-align:center">−4</td>
-<td style="text-align:center">−7.99</td>
-<td style="text-align:center">−9.76</td>
-<td style="text-align:center">54.3</td>
-<td style="text-align:center">7.4</td>
-</tr>
+<td class="txt m">5347</td>
+<td class="txt id">世界先進<small>5347</small></td>
+<td class="txt m">晶圓代工</td>
+<td class="num">46</td>
+<td class="num">50</td>
+<td class="num">−4</td>
+<td class="num m down">−7.99</td>
+<td class="num m down">−9.76</td>
+<td class="num l">54.3</td>
+<td class="num l">7.4</td>
+<td class="go"><button type="button" aria-label="世界先進 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:center">6182</td>
-<td style="text-align:left">合晶</td>
-<td style="text-align:center">矽晶圓</td>
-<td style="text-align:center">16</td>
-<td style="text-align:center">20</td>
-<td style="text-align:center">−4</td>
-<td style="text-align:center">−9.70</td>
-<td style="text-align:center">−9.70</td>
-<td style="text-align:center">131.1</td>
-<td style="text-align:center">5.9</td>
-</tr>
+<td class="txt m">6182</td>
+<td class="txt id">合晶<small>6182</small></td>
+<td class="txt m">矽晶圓</td>
+<td class="num">16</td>
+<td class="num">20</td>
+<td class="num">−4</td>
+<td class="num m down">−9.70</td>
+<td class="num m down">−9.70</td>
+<td class="num l">131.1</td>
+<td class="num l">5.9</td>
+<td class="go"><button type="button" aria-label="合晶 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:center">3491</td>
-<td style="text-align:left">昇達科</td>
-<td style="text-align:center">聲學/RF</td>
-<td style="text-align:center">51</td>
-<td style="text-align:center">74</td>
-<td style="text-align:center">−23</td>
-<td style="text-align:center">−7.38</td>
-<td style="text-align:center">−9.96</td>
-<td style="text-align:center">32.1</td>
-<td style="text-align:center">14.7</td>
-</tr>
+<td class="txt m">3491</td>
+<td class="txt id">昇達科<small>3491</small></td>
+<td class="txt m">聲學/RF</td>
+<td class="num">51</td>
+<td class="num">74</td>
+<td class="num">−23</td>
+<td class="num m down">−7.38</td>
+<td class="num m down">−9.96</td>
+<td class="num l">32.1</td>
+<td class="num l">14.7</td>
+<td class="go"><button type="button" aria-label="昇達科 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:center">3450</td>
-<td style="text-align:left">聯鈞</td>
-<td style="text-align:center">封測</td>
-<td style="text-align:center">49</td>
-<td style="text-align:center">148</td>
-<td style="text-align:center">−99</td>
-<td style="text-align:center">−9.95</td>
-<td style="text-align:center">−9.95</td>
-<td style="text-align:center">13.8</td>
-<td style="text-align:center">7.8</td>
-</tr>
+<td class="txt m">3450</td>
+<td class="txt id">聯鈞<small>3450</small></td>
+<td class="txt m">封測</td>
+<td class="num">49</td>
+<td class="num">148</td>
+<td class="num">−99</td>
+<td class="num m down">−9.95</td>
+<td class="num m down">−9.95</td>
+<td class="num l">13.8</td>
+<td class="num l">7.8</td>
+<td class="go"><button type="button" aria-label="聯鈞 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:center">8021</td>
-<td style="text-align:left">尖點</td>
-<td style="text-align:center">其他電子</td>
-<td style="text-align:center">69</td>
-<td style="text-align:center">142</td>
-<td style="text-align:center">−73</td>
-<td style="text-align:center">−9.90</td>
-<td style="text-align:center">−9.90</td>
-<td style="text-align:center">15.0</td>
-<td style="text-align:center">3.1</td>
-</tr>
+<td class="txt m">8021</td>
+<td class="txt id">尖點<small>8021</small></td>
+<td class="txt m">其他電子</td>
+<td class="num">69</td>
+<td class="num">142</td>
+<td class="num">−73</td>
+<td class="num m down">−9.90</td>
+<td class="num m down">−9.90</td>
+<td class="num l">15.0</td>
+<td class="num l">3.1</td>
+<td class="go"><button type="button" aria-label="尖點 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:center">4764</td>
-<td style="text-align:left">雙鍵</td>
-<td style="text-align:center">化學</td>
-<td style="text-align:center">156</td>
-<td style="text-align:center">174</td>
-<td style="text-align:center">−18</td>
-<td style="text-align:center">−9.63</td>
-<td style="text-align:center">−9.97</td>
-<td style="text-align:center">10.4</td>
-<td style="text-align:center">7.9</td>
-</tr>
+<td class="txt m">4764</td>
+<td class="txt id">雙鍵<small>4764</small></td>
+<td class="txt m">化學</td>
+<td class="num">156</td>
+<td class="num">174</td>
+<td class="num">−18</td>
+<td class="num m down">−9.63</td>
+<td class="num m down">−9.97</td>
+<td class="num l">10.4</td>
+<td class="num l">7.9</td>
+<td class="go"><button type="button" aria-label="雙鍵 完整資料"></button></td></tr>
 </tbody>
-</table></div></div><div class="callout c-warning"><div class="callout-title"><span class="callout-label">注意</span> <span>鎖跌停量能凍結＝rank 相對衰退</span></div><p>這一象限是當日主線的核心：被動元件（國巨/禾伸堂）、晶圓代工（世界先進/合晶）、封測（聯鈞）鎖跌停，量能凍結使 rank 相對後退（聯鈞 rank 49→148 最劇）。國巨 197 億是全場排隊委賣最重的一行，成因見今日判讀。昇達科（開 −7.38→收 −9.96）是唯一盤前試撮還開高、盤中翻空鎖死的異數，見精選個股。</p>
+</table></div><div class="callout c-warning"><div class="callout-title"><span class="callout-label">注意</span> <span>鎖跌停量能凍結＝rank 相對衰退</span></div><p>這一象限是當日主線的核心：被動元件（國巨/禾伸堂）、晶圓代工（世界先進/合晶）、封測（聯鈞）鎖跌停，量能凍結使 rank 相對後退（聯鈞 rank 49→148 最劇）。國巨 197 億是全場排隊委賣最重的一行，成因見今日判讀。昇達科（開 −7.38→收 −9.96）是唯一盤前試撮還開高、盤中翻空鎖死的異數，見精選個股。</p>
 </div><h3 id="s12">🔇 量縮漲</h3>
-<div class="tw"><div class="ts"><table><thead>
+<div class="tw hs hm"><table class="tb"><thead>
 <tr>
-<th style="text-align:center">代碼</th>
-<th style="text-align:left">名稱</th>
-<th style="text-align:center">族群</th>
-<th style="text-align:center">開rank</th>
-<th style="text-align:center">收rank</th>
-<th style="text-align:center">Δrank</th>
-<th style="text-align:center">開%</th>
-<th style="text-align:center">收%</th>
-<th style="text-align:center">億</th>
-<th style="text-align:center">振幅%</th>
-</tr>
+<th class="txt m" aria-sort="none"><button type="button">代碼</button></th>
+<th class="txt id" aria-sort="none"><button type="button">名稱</button></th>
+<th class="txt m" aria-sort="none"><button type="button">族群</button></th>
+<th class="num" aria-sort="none"><button type="button">開rank</button></th>
+<th class="num" aria-sort="none"><button type="button">收rank</button></th>
+<th class="num" aria-sort="none"><button type="button">Δrank</button></th>
+<th class="num m" aria-sort="none"><button type="button">開%</button></th>
+<th class="num m" aria-sort="none"><button type="button">收%</button></th>
+<th class="num m" aria-sort="none"><button type="button">億</button></th>
+<th class="num l" aria-sort="none"><button type="button">振幅%</button></th>
+<th class="go"></th></tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align:center">4939</td>
-<td style="text-align:left">亞電</td>
-<td style="text-align:center">電子零組件</td>
-<td style="text-align:center">109</td>
-<td style="text-align:center">125</td>
-<td style="text-align:center">−16</td>
-<td style="text-align:center">+3.16</td>
-<td style="text-align:center">+9.97</td>
-<td style="text-align:center">18.5</td>
-<td style="text-align:center">10.3</td>
-</tr>
+<td class="txt m">4939</td>
+<td class="txt id">亞電<small>4939</small></td>
+<td class="txt m">電子零組件</td>
+<td class="num">109</td>
+<td class="num">125</td>
+<td class="num">−16</td>
+<td class="num m up">+3.16</td>
+<td class="num m up">+9.97</td>
+<td class="num m">18.5</td>
+<td class="num l">10.3</td>
+<td class="go"><button type="button" aria-label="亞電 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:center">2634</td>
-<td style="text-align:left">漢翔</td>
-<td style="text-align:center">航運(航太)</td>
-<td style="text-align:center">31</td>
-<td style="text-align:center">47</td>
-<td style="text-align:center">−16</td>
-<td style="text-align:center">+9.97</td>
-<td style="text-align:center">+6.21</td>
-<td style="text-align:center">56.6</td>
-<td style="text-align:center">8.2</td>
-</tr>
+<td class="txt m">2634</td>
+<td class="txt id">漢翔<small>2634</small></td>
+<td class="txt m">航運(航太)</td>
+<td class="num">31</td>
+<td class="num">47</td>
+<td class="num">−16</td>
+<td class="num m up">+9.97</td>
+<td class="num m up">+6.21</td>
+<td class="num m">56.6</td>
+<td class="num l">8.2</td>
+<td class="go"><button type="button" aria-label="漢翔 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:center">1810</td>
-<td style="text-align:left">和成</td>
-<td style="text-align:center">玻璃陶瓷</td>
-<td style="text-align:center">122</td>
-<td style="text-align:center">162</td>
-<td style="text-align:center">−40</td>
-<td style="text-align:center">+7.55</td>
-<td style="text-align:center">+4.05</td>
-<td style="text-align:center">11.2</td>
-<td style="text-align:center">11.5</td>
-</tr>
+<td class="txt m">1810</td>
+<td class="txt id">和成<small>1810</small></td>
+<td class="txt m">玻璃陶瓷</td>
+<td class="num">122</td>
+<td class="num">162</td>
+<td class="num">−40</td>
+<td class="num m up">+7.55</td>
+<td class="num m up">+4.05</td>
+<td class="num m">11.2</td>
+<td class="num l">11.5</td>
+<td class="go"><button type="button" aria-label="和成 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:center">3231</td>
-<td style="text-align:left">緯創</td>
-<td style="text-align:center">伺服器/AI</td>
-<td style="text-align:center">29</td>
-<td style="text-align:center">37</td>
-<td style="text-align:center">−8</td>
-<td style="text-align:center">+4.32</td>
-<td style="text-align:center">+3.24</td>
-<td style="text-align:center">73.2</td>
-<td style="text-align:center">3.8</td>
-</tr>
+<td class="txt m">3231</td>
+<td class="txt id">緯創<small>3231</small></td>
+<td class="txt m">伺服器/AI</td>
+<td class="num">29</td>
+<td class="num">37</td>
+<td class="num">−8</td>
+<td class="num m up">+4.32</td>
+<td class="num m up">+3.24</td>
+<td class="num m">73.2</td>
+<td class="num l">3.8</td>
+<td class="go"><button type="button" aria-label="緯創 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:center">5371</td>
-<td style="text-align:left">中光電</td>
-<td style="text-align:center">面板/顯示</td>
-<td style="text-align:center">56</td>
-<td style="text-align:center">73</td>
-<td style="text-align:center">−17</td>
-<td style="text-align:center">+6.99</td>
-<td style="text-align:center">+2.82</td>
-<td style="text-align:center">32.1</td>
-<td style="text-align:center">9.5</td>
-</tr>
+<td class="txt m">5371</td>
+<td class="txt id">中光電<small>5371</small></td>
+<td class="txt m">面板/顯示</td>
+<td class="num">56</td>
+<td class="num">73</td>
+<td class="num">−17</td>
+<td class="num m up">+6.99</td>
+<td class="num m up">+2.82</td>
+<td class="num m">32.1</td>
+<td class="num l">9.5</td>
+<td class="go"><button type="button" aria-label="中光電 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:center">6669</td>
-<td style="text-align:left">緯穎</td>
-<td style="text-align:center">伺服器/AI</td>
-<td style="text-align:center">37</td>
-<td style="text-align:center">40</td>
-<td style="text-align:center">−3</td>
-<td style="text-align:center">+3.25</td>
-<td style="text-align:center">+1.41</td>
-<td style="text-align:center">63.3</td>
-<td style="text-align:center">4.4</td>
-</tr>
+<td class="txt m">6669</td>
+<td class="txt id">緯穎<small>6669</small></td>
+<td class="txt m">伺服器/AI</td>
+<td class="num">37</td>
+<td class="num">40</td>
+<td class="num">−3</td>
+<td class="num m up">+3.25</td>
+<td class="num m up">+1.41</td>
+<td class="num m">63.3</td>
+<td class="num l">4.4</td>
+<td class="go"><button type="button" aria-label="緯穎 完整資料"></button></td></tr>
 </tbody>
-</table></div></div><div class="callout c-note"><div class="callout-title"><span class="callout-label">備註</span> <span>逆勢收紅、量縮＝早盤即攻、後段量能未跟</span></div><p>亞電（電子零組件、+9.97% 鎖漲停）與漢翔（航太、開漲停後收 +6.21%）是逆大盤的紅棒；伺服器/AI（緯創/緯穎）逆勢小紅，顯示 AI 硬體組裝端相對抗跌（對應題材熱度 AI 伺服器組裝 −0.58%，遠優於核心半導體）。</p>
+</table></div><div class="callout c-note"><div class="callout-title"><span class="callout-label">備註</span> <span>逆勢收紅、量縮＝早盤即攻、後段量能未跟</span></div><p>亞電（電子零組件、+9.97% 鎖漲停）與漢翔（航太、開漲停後收 +6.21%）是逆大盤的紅棒；伺服器/AI（緯創/緯穎）逆勢小紅，顯示 AI 硬體組裝端相對抗跌（對應題材熱度 AI 伺服器組裝 −0.58%，遠優於核心半導體）。</p>
 </div><p><strong>四象限彙總</strong>：量縮跌（63）＋量增跌（60）＝123 檔在跌方，遠多於漲方（33）；跌方核心是被動元件/晶圓代工/封測/矽晶圓的鎖跌停，漲方核心是航運/金控/電信/EMS/工業自動化的避風。</p>
 <blockquote><p>caption：當沖% 為 <strong>2026-07-17</strong>（T-1）資料；振幅%＝(當日高−低)/開盤價（≥09:15）。</p>
 </blockquote><hr>
 <h2 id="s13">🏭 族群流向</h2>
 <p>按 <code>COALESCE(sector_group, industry)</code> 分組。漲跌統計用全族群、排名流向用有量個股（tv&gt;5億），<code>n_active/n_total</code>。</p>
 <p><strong>流入 TOP（rank 改善）</strong></p>
-<div class="tw"><div class="ts"><table><thead>
+<div class="tw hs"><table class="tb"><thead>
 <tr>
-<th style="text-align:left">族群</th>
-<th style="text-align:center">n_active/n_total</th>
-<th style="text-align:center">成交(億)</th>
-<th style="text-align:center">Δrank</th>
-<th style="text-align:center">均漲跌%</th>
-<th style="text-align:center">上漲率%</th>
-</tr>
+<th class="txt wrap id" aria-sort="none"><button type="button">族群</button></th>
+<th class="num m" aria-sort="none"><button type="button">n_active/<wbr>n_total</button></th>
+<th class="num" aria-sort="none"><button type="button">成交<wbr>(億)</button></th>
+<th class="num m" aria-sort="none"><button type="button">Δrank</button></th>
+<th class="num" aria-sort="none"><button type="button">均漲跌%</button></th>
+<th class="num" aria-sort="none"><button type="button">上漲率%</button></th>
+<th class="go"></th></tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align:left">矽智財</td>
-<td style="text-align:center">5/6</td>
-<td style="text-align:center">163</td>
-<td style="text-align:center">+68.2</td>
-<td style="text-align:center">+1.89</td>
-<td style="text-align:center">33</td>
-</tr>
+<td class="txt wrap id">矽智財</td>
+<td class="num m">5/6</td>
+<td class="num">163</td>
+<td class="num m">+68.2</td>
+<td class="num up">+1.89</td>
+<td class="num">33</td>
+<td class="go"><button type="button" aria-label="矽智財 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:left">工業電腦 ⚠️</td>
-<td style="text-align:center">2/14</td>
-<td style="text-align:center">33</td>
-<td style="text-align:center">+67.5</td>
-<td style="text-align:center">−0.28</td>
-<td style="text-align:center">36</td>
-</tr>
+<td class="txt wrap id">工業電腦 ⚠️</td>
+<td class="num m">2/14</td>
+<td class="num">33</td>
+<td class="num m">+67.5</td>
+<td class="num down">−0.28</td>
+<td class="num">36</td>
+<td class="go"><button type="button" aria-label="工業電腦 ⚠️ 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:left">航運</td>
-<td style="text-align:center">9/33</td>
-<td style="text-align:center">156</td>
-<td style="text-align:center">+40.4</td>
-<td style="text-align:center">+0.52</td>
-<td style="text-align:center">67</td>
-</tr>
+<td class="txt wrap id">航運</td>
+<td class="num m">9/33</td>
+<td class="num">156</td>
+<td class="num m">+40.4</td>
+<td class="num up">+0.52</td>
+<td class="num">67</td>
+<td class="go"><button type="button" aria-label="航運 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:left">電機機械-其他</td>
-<td style="text-align:center">5/86 ⚠️</td>
-<td style="text-align:center">64</td>
-<td style="text-align:center">+43.8</td>
-<td style="text-align:center">−0.85</td>
-<td style="text-align:center">35</td>
-</tr>
+<td class="txt wrap id">電機機械-其他</td>
+<td class="num m">5/86 ⚠️</td>
+<td class="num">64</td>
+<td class="num m">+43.8</td>
+<td class="num down">−0.85</td>
+<td class="num">35</td>
+<td class="go"><button type="button" aria-label="電機機械-其他 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:left">金控/銀行</td>
-<td style="text-align:center">15/22</td>
-<td style="text-align:center">345</td>
-<td style="text-align:center">+24.1</td>
-<td style="text-align:center">−0.37</td>
-<td style="text-align:center">18</td>
-</tr>
+<td class="txt wrap id">金控/銀行</td>
+<td class="num m">15/22</td>
+<td class="num">345</td>
+<td class="num m">+24.1</td>
+<td class="num down">−0.37</td>
+<td class="num">18</td>
+<td class="go"><button type="button" aria-label="金控/銀行 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:left">IC設計</td>
-<td style="text-align:center">10/54 ⚠️</td>
-<td style="text-align:center">474</td>
-<td style="text-align:center">+23.3</td>
-<td style="text-align:center">−2.20</td>
-<td style="text-align:center">11</td>
-</tr>
+<td class="txt wrap id">IC設計</td>
+<td class="num m">10/54 ⚠️</td>
+<td class="num">474</td>
+<td class="num m">+23.3</td>
+<td class="num down">−2.20</td>
+<td class="num">11</td>
+<td class="go"><button type="button" aria-label="IC設計 完整資料"></button></td></tr>
 </tbody>
-</table></div></div><p><strong>流出 TOP（rank 衰退 / 均跌最深，n_active≥3）</strong></p>
-<div class="tw"><div class="ts"><table><thead>
+</table></div><p><strong>流出 TOP（rank 衰退 / 均跌最深，n_active≥3）</strong></p>
+<div class="tw hs"><table class="tb"><thead>
 <tr>
-<th style="text-align:left">族群</th>
-<th style="text-align:center">n_active/n_total</th>
-<th style="text-align:center">成交(億)</th>
-<th style="text-align:center">Δrank</th>
-<th style="text-align:center">均漲跌%</th>
-<th style="text-align:center">上漲率%</th>
-</tr>
+<th class="txt id" aria-sort="none"><button type="button">族群</button></th>
+<th class="num m" aria-sort="none"><button type="button">n_active/<wbr>n_total</button></th>
+<th class="num" aria-sort="none"><button type="button">成交<wbr>(億)</button></th>
+<th class="num m" aria-sort="none"><button type="button">Δrank</button></th>
+<th class="num" aria-sort="none"><button type="button">均漲跌%</button></th>
+<th class="num" aria-sort="none"><button type="button">上漲率%</button></th>
+<th class="go"></th></tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align:left">記憶體模組</td>
-<td style="text-align:center">4/6</td>
-<td style="text-align:center">50</td>
-<td style="text-align:center">−33.8</td>
-<td style="text-align:center">−3.43</td>
-<td style="text-align:center">0</td>
-</tr>
+<td class="txt id">記憶體模組</td>
+<td class="num m">4/6</td>
+<td class="num">50</td>
+<td class="num m">−33.8</td>
+<td class="num down">−3.43</td>
+<td class="num">0</td>
+<td class="go"><button type="button" aria-label="記憶體模組 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:left">品牌/組裝</td>
-<td style="text-align:center">7/11</td>
-<td style="text-align:center">135</td>
-<td style="text-align:center">−14.3</td>
-<td style="text-align:center">−0.53</td>
-<td style="text-align:center">36</td>
-</tr>
+<td class="txt id">品牌/組裝</td>
+<td class="num m">7/11</td>
+<td class="num">135</td>
+<td class="num m">−14.3</td>
+<td class="num down">−0.53</td>
+<td class="num">36</td>
+<td class="go"><button type="button" aria-label="品牌/組裝 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:left">電子通路</td>
-<td style="text-align:center">6/36</td>
-<td style="text-align:center">62</td>
-<td style="text-align:center">−13.2</td>
-<td style="text-align:center">−1.37</td>
-<td style="text-align:center">17</td>
-</tr>
+<td class="txt id">電子通路</td>
+<td class="num m">6/36</td>
+<td class="num">62</td>
+<td class="num m">−13.2</td>
+<td class="num down">−1.37</td>
+<td class="num">17</td>
+<td class="go"><button type="button" aria-label="電子通路 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:left">塑膠</td>
-<td style="text-align:center">3/24</td>
-<td style="text-align:center">271</td>
-<td style="text-align:center">−12.0</td>
-<td style="text-align:center">−1.67</td>
-<td style="text-align:center">17</td>
-</tr>
+<td class="txt id">塑膠</td>
+<td class="num m">3/24</td>
+<td class="num">271</td>
+<td class="num m">−12.0</td>
+<td class="num down">−1.67</td>
+<td class="num">17</td>
+<td class="go"><button type="button" aria-label="塑膠 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:left">封測</td>
-<td style="text-align:center">12/19</td>
-<td style="text-align:center">532</td>
-<td style="text-align:center">−4.9</td>
-<td style="text-align:center"><strong>−5.77</strong></td>
-<td style="text-align:center">0</td>
-</tr>
+<td class="txt id">封測</td>
+<td class="num m">12/19</td>
+<td class="num">532</td>
+<td class="num m">−4.9</td>
+<td class="num down"><strong>−5.77</strong></td>
+<td class="num">0</td>
+<td class="go"><button type="button" aria-label="封測 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:left">晶圓代工</td>
-<td style="text-align:center">4/5</td>
-<td style="text-align:center">1,599</td>
-<td style="text-align:center">+0.3</td>
-<td style="text-align:center"><strong>−6.24</strong></td>
-<td style="text-align:center">20</td>
-</tr>
+<td class="txt id">晶圓代工</td>
+<td class="num m">4/5</td>
+<td class="num">1,599</td>
+<td class="num m">+0.3</td>
+<td class="num down"><strong>−6.24</strong></td>
+<td class="num">20</td>
+<td class="go"><button type="button" aria-label="晶圓代工 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:left">功率半導體</td>
-<td style="text-align:center">6/18</td>
-<td style="text-align:center">106</td>
-<td style="text-align:center">0.0</td>
-<td style="text-align:center">−5.15</td>
-<td style="text-align:center">0</td>
-</tr>
+<td class="txt id">功率半導體</td>
+<td class="num m">6/18</td>
+<td class="num">106</td>
+<td class="num m">0.0</td>
+<td class="num down">−5.15</td>
+<td class="num">0</td>
+<td class="go"><button type="button" aria-label="功率半導體 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:left">半導體設備</td>
-<td style="text-align:center">11/26</td>
-<td style="text-align:center">215</td>
-<td style="text-align:center">+1.1</td>
-<td style="text-align:center">−3.46</td>
-<td style="text-align:center">4</td>
-</tr>
+<td class="txt id">半導體設備</td>
+<td class="num m">11/26</td>
+<td class="num">215</td>
+<td class="num m">+1.1</td>
+<td class="num down">−3.46</td>
+<td class="num">4</td>
+<td class="go"><button type="button" aria-label="半導體設備 完整資料"></button></td></tr>
 </tbody>
-</table></div></div><div class="callout c-note"><div class="callout-title"><span class="callout-label">備註</span> <span>流向的兩極</span></div><p>資金明顯往<strong>航運（up 67%、最健康）、金控（rank 全面改善、防禦）、矽智財、電機自動化</strong>避風；流出核心是<strong>晶圓代工（均跌 −6.24%、成交 1,599 億最大）、封測（−5.77%、上漲率 0%）、功率半導體（−5.15%、0%）、記憶體模組（−3.43%）</strong>。半導體設備族群均跌 −3.46%（AMAT/KLAC read-through ✅(自家美股報告)），但在台積電 capex 上修的中期利多下屬錯殺。</p>
+</table></div><div class="callout c-note"><div class="callout-title"><span class="callout-label">備註</span> <span>流向的兩極</span></div><p>資金明顯往<strong>航運（up 67%、最健康）、金控（rank 全面改善、防禦）、矽智財、電機自動化</strong>避風；流出核心是<strong>晶圓代工（均跌 −6.24%、成交 1,599 億最大）、封測（−5.77%、上漲率 0%）、功率半導體（−5.15%、0%）、記憶體模組（−3.43%）</strong>。半導體設備族群均跌 −3.46%（AMAT/KLAC read-through ✅(自家美股報告)），但在台積電 capex 上修的中期利多下屬錯殺。</p>
 </div><hr>
 <h2 id="s14">🎨 題材熱度（整合層）</h2>
 <p>整合層 stock_tags（aistockmap 策展，非全市場），題材內個股成交 ≥ 1 億、檔數 ≥ 3。</p>
 <p><strong>最冷 8（均跌）</strong></p>
-<div class="tw"><div class="ts"><table><thead>
+<div class="tw hs"><table class="tb"><thead>
 <tr>
-<th style="text-align:left">題材</th>
-<th style="text-align:center">檔數</th>
-<th style="text-align:center">均漲跌%</th>
-<th style="text-align:center">成交(億)</th>
-<th style="text-align:center">上漲率%</th>
-</tr>
+<th class="txt wrap id" aria-sort="none"><button type="button">題材</button></th>
+<th class="num m" aria-sort="none"><button type="button">檔數</button></th>
+<th class="num" aria-sort="none"><button type="button">均漲跌%</button></th>
+<th class="num" aria-sort="none"><button type="button">成交<wbr>(億)</button></th>
+<th class="num" aria-sort="none"><button type="button">上漲率%</button></th>
+<th class="go"></th></tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align:left">電容器</td>
-<td style="text-align:center">3</td>
-<td style="text-align:center"><strong>−9.23</strong></td>
-<td style="text-align:center">242.0</td>
-<td style="text-align:center">0</td>
-</tr>
+<td class="txt wrap id">電容器</td>
+<td class="num m">3</td>
+<td class="num down"><strong>−9.23</strong></td>
+<td class="num">242.0</td>
+<td class="num">0</td>
+<td class="go"><button type="button" aria-label="電容器 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:left">功率離散元件</td>
-<td style="text-align:center">3</td>
-<td style="text-align:center">−8.24</td>
-<td style="text-align:center">88.5</td>
-<td style="text-align:center">0</td>
-</tr>
+<td class="txt wrap id">功率離散元件</td>
+<td class="num m">3</td>
+<td class="num down">−8.24</td>
+<td class="num">88.5</td>
+<td class="num">0</td>
+<td class="go"><button type="button" aria-label="功率離散元件 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:left">顯示驅動 IC</td>
-<td style="text-align:center">6</td>
-<td style="text-align:center">−7.25</td>
-<td style="text-align:center">674.6</td>
-<td style="text-align:center">0</td>
-</tr>
+<td class="txt wrap id">顯示驅動 IC</td>
+<td class="num m">6</td>
+<td class="num down">−7.25</td>
+<td class="num">674.6</td>
+<td class="num">0</td>
+<td class="go"><button type="button" aria-label="顯示驅動 IC 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:left">晶圓代工</td>
-<td style="text-align:center">4</td>
-<td style="text-align:center">−6.68</td>
-<td style="text-align:center">1,598.8</td>
-<td style="text-align:center">25</td>
-</tr>
+<td class="txt wrap id">晶圓代工</td>
+<td class="num m">4</td>
+<td class="num down">−6.68</td>
+<td class="num">1,598.8</td>
+<td class="num">25</td>
+<td class="go"><button type="button" aria-label="晶圓代工 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:left">MCU 嵌入式 IC</td>
-<td style="text-align:center">4</td>
-<td style="text-align:center">−6.16</td>
-<td style="text-align:center">481.9</td>
-<td style="text-align:center">0</td>
-</tr>
+<td class="txt wrap id">MCU 嵌入式 IC</td>
+<td class="num m">4</td>
+<td class="num down">−6.16</td>
+<td class="num">481.9</td>
+<td class="num">0</td>
+<td class="go"><button type="button" aria-label="MCU 嵌入式 IC 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:left">導線架與化學品</td>
-<td style="text-align:center">3</td>
-<td style="text-align:center">−6.12</td>
-<td style="text-align:center">75.8</td>
-<td style="text-align:center">0</td>
-</tr>
+<td class="txt wrap id">導線架與化學品</td>
+<td class="num m">3</td>
+<td class="num down">−6.12</td>
+<td class="num">75.8</td>
+<td class="num">0</td>
+<td class="go"><button type="button" aria-label="導線架與化學品 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:left">第三代半導體</td>
-<td style="text-align:center">7</td>
-<td style="text-align:center">−5.91</td>
-<td style="text-align:center">544.8</td>
-<td style="text-align:center">14</td>
-</tr>
+<td class="txt wrap id">第三代半導體</td>
+<td class="num m">7</td>
+<td class="num down">−5.91</td>
+<td class="num">544.8</td>
+<td class="num">14</td>
+<td class="go"><button type="button" aria-label="第三代半導體 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:left">類比與功率 IC</td>
-<td style="text-align:center">4</td>
-<td style="text-align:center">−5.60</td>
-<td style="text-align:center">106.6</td>
-<td style="text-align:center">0</td>
-</tr>
+<td class="txt wrap id">類比與功率 IC</td>
+<td class="num m">4</td>
+<td class="num down">−5.60</td>
+<td class="num">106.6</td>
+<td class="num">0</td>
+<td class="go"><button type="button" aria-label="類比與功率 IC 完整資料"></button></td></tr>
 </tbody>
-</table></div></div><p><strong>最熱 6（相對強）</strong></p>
-<div class="tw"><div class="ts"><table><thead>
+</table></div><p><strong>最熱 6（相對強）</strong></p>
+<div class="tw hs"><table class="tb"><thead>
 <tr>
-<th style="text-align:left">題材</th>
-<th style="text-align:center">檔數</th>
-<th style="text-align:center">均漲跌%</th>
-<th style="text-align:center">成交(億)</th>
-<th style="text-align:center">上漲率%</th>
-</tr>
+<th class="txt wrap id" aria-sort="none"><button type="button">題材</button></th>
+<th class="num m" aria-sort="none"><button type="button">檔數</button></th>
+<th class="num" aria-sort="none"><button type="button">均漲跌%</button></th>
+<th class="num" aria-sort="none"><button type="button">成交<wbr>(億)</button></th>
+<th class="num" aria-sort="none"><button type="button">上漲率%</button></th>
+<th class="go"></th></tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align:left">工業自動化</td>
-<td style="text-align:center">4</td>
-<td style="text-align:center">+1.66</td>
-<td style="text-align:center">234.1</td>
-<td style="text-align:center">75</td>
-</tr>
+<td class="txt wrap id">工業自動化</td>
+<td class="num m">4</td>
+<td class="num up">+1.66</td>
+<td class="num">234.1</td>
+<td class="num">75</td>
+<td class="go"><button type="button" aria-label="工業自動化 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:left">精密機構件</td>
-<td style="text-align:center">4</td>
-<td style="text-align:center">+1.24</td>
-<td style="text-align:center">137.8</td>
-<td style="text-align:center">50</td>
-</tr>
+<td class="txt wrap id">精密機構件</td>
+<td class="num m">4</td>
+<td class="num up">+1.24</td>
+<td class="num">137.8</td>
+<td class="num">50</td>
+<td class="go"><button type="button" aria-label="精密機構件 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:left">電信與數位媒體</td>
-<td style="text-align:center">4</td>
-<td style="text-align:center">+0.82</td>
-<td style="text-align:center">97.3</td>
-<td style="text-align:center">100</td>
-</tr>
+<td class="txt wrap id">電信與數位媒體</td>
+<td class="num m">4</td>
+<td class="num up">+0.82</td>
+<td class="num">97.3</td>
+<td class="num">100</td>
+<td class="go"><button type="button" aria-label="電信與數位媒體 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:left">儲能系統整合</td>
-<td style="text-align:center">3</td>
-<td style="text-align:center">+0.42</td>
-<td style="text-align:center">207.2</td>
-<td style="text-align:center">67</td>
-</tr>
+<td class="txt wrap id">儲能系統整合</td>
+<td class="num m">3</td>
+<td class="num up">+0.42</td>
+<td class="num">207.2</td>
+<td class="num">67</td>
+<td class="go"><button type="button" aria-label="儲能系統整合 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:left">Edge AI</td>
-<td style="text-align:center">4</td>
-<td style="text-align:center">+0.24</td>
-<td style="text-align:center">348.5</td>
-<td style="text-align:center">50</td>
-</tr>
+<td class="txt wrap id">Edge AI</td>
+<td class="num m">4</td>
+<td class="num up">+0.24</td>
+<td class="num">348.5</td>
+<td class="num">50</td>
+<td class="go"><button type="button" aria-label="Edge AI 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:left">AI 伺服器組裝</td>
-<td style="text-align:center">10</td>
-<td style="text-align:center">−0.58</td>
-<td style="text-align:center">572.2</td>
-<td style="text-align:center">40</td>
-</tr>
+<td class="txt wrap id">AI 伺服器組裝</td>
+<td class="num m">10</td>
+<td class="num down">−0.58</td>
+<td class="num">572.2</td>
+<td class="num">40</td>
+<td class="go"><button type="button" aria-label="AI 伺服器組裝 完整資料"></button></td></tr>
 </tbody>
-</table></div></div><div class="callout c-note"><div class="callout-title"><span class="callout-label">備註</span> <span>題材的半導體 vs 非半導體切割</span></div><p>冷端全部是半導體/被動元件細鏈（電容器 −9.23% 是最反常一行，成因見主線）；熱端全部是非半導體內需/工控/電信。<strong>|均漲跌| &gt; 4% 的題材</strong>（電容器、功率離散、顯示驅動 IC、晶圓代工、MCU、第三代半導體、類比 IC）均已由今日判讀主線與美股對讀解釋（被動元件擁擠交易 ✅WebSearch ＋ 美股半導體殺盤 ✅自家美股報告）。AI 伺服器組裝 −0.58% 是半導體題材中最抗跌者。</p>
+</table></div><div class="callout c-note"><div class="callout-title"><span class="callout-label">備註</span> <span>題材的半導體 vs 非半導體切割</span></div><p>冷端全部是半導體/被動元件細鏈（電容器 −9.23% 是最反常一行，成因見主線）；熱端全部是非半導體內需/工控/電信。<strong>|均漲跌| &gt; 4% 的題材</strong>（電容器、功率離散、顯示驅動 IC、晶圓代工、MCU、第三代半導體、類比 IC）均已由今日判讀主線與美股對讀解釋（被動元件擁擠交易 ✅WebSearch ＋ 美股半導體殺盤 ✅自家美股報告）。AI 伺服器組裝 −0.58% 是半導體題材中最抗跌者。</p>
 </div><hr>
 <h2 id="s15">🚀 持續走強排行 TOP10</h2>
 <p>市值 ≥ 30 億、YTD &gt; 0 且近 20 日 &gt; 0，以 YTD% 排序。</p>
-<div class="tw"><div class="ts"><table><thead>
+<div class="tw hs"><table class="tb"><thead>
 <tr>
-<th style="text-align:center">代碼</th>
-<th style="text-align:left">名稱</th>
-<th style="text-align:center">族群</th>
-<th style="text-align:center">收盤</th>
-<th style="text-align:center">YTD%</th>
-<th style="text-align:center">20D%</th>
-<th style="text-align:center">5D%</th>
-<th style="text-align:center">市值(億)</th>
-</tr>
+<th class="txt m" aria-sort="none"><button type="button">代碼</button></th>
+<th class="txt id" aria-sort="none"><button type="button">名稱</button></th>
+<th class="txt" aria-sort="none"><button type="button">族群</button></th>
+<th class="num" aria-sort="none"><button type="button">收盤</button></th>
+<th class="num m" aria-sort="none"><button type="button">YTD%</button></th>
+<th class="num m" aria-sort="none"><button type="button">20D%</button></th>
+<th class="num m" aria-sort="none"><button type="button">5D%</button></th>
+<th class="num" aria-sort="none"><button type="button">市值<wbr>(億)</button></th>
+<th class="go"></th></tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align:center">3532</td>
-<td style="text-align:left">台勝科</td>
-<td style="text-align:center">矽晶圓</td>
-<td style="text-align:center">466.0</td>
-<td style="text-align:center">+390.0</td>
-<td style="text-align:center">+19.5</td>
-<td style="text-align:center">+0.1</td>
-<td style="text-align:center">1,807</td>
-</tr>
+<td class="txt m">3532</td>
+<td class="txt id">台勝科<small>3532</small></td>
+<td class="txt">矽晶圓</td>
+<td class="num">466.0</td>
+<td class="num m up">+390.0</td>
+<td class="num m up">+19.5</td>
+<td class="num m up">+0.1</td>
+<td class="num">1,807</td>
+<td class="go"><button type="button" aria-label="台勝科 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:center">4556</td>
-<td style="text-align:left">旭然</td>
-<td style="text-align:center">新藥研發</td>
-<td style="text-align:center">114.5</td>
-<td style="text-align:center">+383.1</td>
-<td style="text-align:center">+48.9</td>
-<td style="text-align:center">+3.2</td>
-<td style="text-align:center">48</td>
-</tr>
+<td class="txt m">4556</td>
+<td class="txt id">旭然<small>4556</small></td>
+<td class="txt">新藥研發</td>
+<td class="num">114.5</td>
+<td class="num m up">+383.1</td>
+<td class="num m up">+48.9</td>
+<td class="num m up">+3.2</td>
+<td class="num">48</td>
+<td class="go"><button type="button" aria-label="旭然 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:center">8046</td>
-<td style="text-align:left">南電</td>
-<td style="text-align:center">PCB/載板</td>
-<td style="text-align:center">1,105</td>
-<td style="text-align:center">+358.5</td>
-<td style="text-align:center">+26.4</td>
-<td style="text-align:center">−13.0</td>
-<td style="text-align:center">7,140</td>
-</tr>
+<td class="txt m">8046</td>
+<td class="txt id">南電<small>8046</small></td>
+<td class="txt">PCB/載板</td>
+<td class="num">1,105</td>
+<td class="num m up">+358.5</td>
+<td class="num m up">+26.4</td>
+<td class="num m down">−13.0</td>
+<td class="num">7,140</td>
+<td class="go"><button type="button" aria-label="南電 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:center">2243</td>
-<td style="text-align:left">宏旭-KY</td>
-<td style="text-align:center">汽車</td>
-<td style="text-align:center">51.8</td>
-<td style="text-align:center">+352.4</td>
-<td style="text-align:center">+0.2</td>
-<td style="text-align:center">+3.8</td>
-<td style="text-align:center">36</td>
-</tr>
+<td class="txt m">2243</td>
+<td class="txt id">宏旭-KY<small>2243</small></td>
+<td class="txt">汽車</td>
+<td class="num">51.8</td>
+<td class="num m up">+352.4</td>
+<td class="num m up">+0.2</td>
+<td class="num m up">+3.8</td>
+<td class="num">36</td>
+<td class="go"><button type="button" aria-label="宏旭-KY 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:center">6182</td>
-<td style="text-align:left">合晶</td>
-<td style="text-align:center">矽晶圓</td>
-<td style="text-align:center">135.0</td>
-<td style="text-align:center">+338.3</td>
-<td style="text-align:center">+12.5</td>
-<td style="text-align:center">−28.8</td>
-<td style="text-align:center">801</td>
-</tr>
+<td class="txt m">6182</td>
+<td class="txt id">合晶<small>6182</small></td>
+<td class="txt">矽晶圓</td>
+<td class="num">135.0</td>
+<td class="num m up">+338.3</td>
+<td class="num m up">+12.5</td>
+<td class="num m down">−28.8</td>
+<td class="num">801</td>
+<td class="go"><button type="button" aria-label="合晶 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:center">2380</td>
-<td style="text-align:left">虹光</td>
-<td style="text-align:center">電腦週邊</td>
-<td style="text-align:center">19.5</td>
-<td style="text-align:center">+316.7</td>
-<td style="text-align:center">+244.5</td>
-<td style="text-align:center">−1.0</td>
-<td style="text-align:center">42</td>
-</tr>
+<td class="txt m">2380</td>
+<td class="txt id">虹光<small>2380</small></td>
+<td class="txt">電腦週邊</td>
+<td class="num">19.5</td>
+<td class="num m up">+316.7</td>
+<td class="num m up">+244.5</td>
+<td class="num m down">−1.0</td>
+<td class="num">42</td>
+<td class="go"><button type="button" aria-label="虹光 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:center">2484</td>
-<td style="text-align:left">希華</td>
-<td style="text-align:center">被動元件</td>
-<td style="text-align:center">72.7</td>
-<td style="text-align:center">+259.0</td>
-<td style="text-align:center">+2.1</td>
-<td style="text-align:center">−13.8</td>
-<td style="text-align:center">116</td>
-</tr>
+<td class="txt m">2484</td>
+<td class="txt id">希華<small>2484</small></td>
+<td class="txt">被動元件</td>
+<td class="num">72.7</td>
+<td class="num m up">+259.0</td>
+<td class="num m up">+2.1</td>
+<td class="num m down">−13.8</td>
+<td class="num">116</td>
+<td class="go"><button type="button" aria-label="希華 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:center">6141</td>
-<td style="text-align:left">柏承</td>
-<td style="text-align:center">PCB/載板</td>
-<td style="text-align:center">37.7</td>
-<td style="text-align:center">+255.7</td>
-<td style="text-align:center">+8.2</td>
-<td style="text-align:center">−0.9</td>
-<td style="text-align:center">43</td>
-</tr>
+<td class="txt m">6141</td>
+<td class="txt id">柏承<small>6141</small></td>
+<td class="txt">PCB/載板</td>
+<td class="num">37.7</td>
+<td class="num m up">+255.7</td>
+<td class="num m up">+8.2</td>
+<td class="num m down">−0.9</td>
+<td class="num">43</td>
+<td class="go"><button type="button" aria-label="柏承 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:center">4707</td>
-<td style="text-align:left">🔒磐亞</td>
-<td style="text-align:center">化學</td>
-<td style="text-align:center">36.4</td>
-<td style="text-align:center">+255.6</td>
-<td style="text-align:center">+58.5</td>
-<td style="text-align:center">−5.1</td>
-<td style="text-align:center">147</td>
-</tr>
+<td class="txt m">4707</td>
+<td class="txt id">🔒磐亞<small>4707</small></td>
+<td class="txt">化學</td>
+<td class="num">36.4</td>
+<td class="num m up">+255.6</td>
+<td class="num m up">+58.5</td>
+<td class="num m down">−5.1</td>
+<td class="num">147</td>
+<td class="go"><button type="button" aria-label="🔒磐亞 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:center">5464</td>
-<td style="text-align:left">霖宏</td>
-<td style="text-align:center">電子零組件</td>
-<td style="text-align:center">77.5</td>
-<td style="text-align:center">+218.9</td>
-<td style="text-align:center">+5.2</td>
-<td style="text-align:center">−10.9</td>
-<td style="text-align:center">55</td>
-</tr>
+<td class="txt m">5464</td>
+<td class="txt id">霖宏<small>5464</small></td>
+<td class="txt">電子零組件</td>
+<td class="num">77.5</td>
+<td class="num m up">+218.9</td>
+<td class="num m up">+5.2</td>
+<td class="num m down">−10.9</td>
+<td class="num">55</td>
+<td class="go"><button type="button" aria-label="霖宏 完整資料"></button></td></tr>
 </tbody>
-</table></div></div><h3 id="s16">⚠️ 高位轉弱（YTD &gt; 100% 且近 5 日 &lt; −5%）</h3>
-<div class="tw"><div class="ts"><table><thead>
+</table></div><h3 id="s16">⚠️ 高位轉弱（YTD &gt; 100% 且近 5 日 &lt; −5%）</h3>
+<div class="tw hs"><table class="tb"><thead>
 <tr>
-<th style="text-align:center">代碼</th>
-<th style="text-align:left">名稱</th>
-<th style="text-align:center">族群</th>
-<th style="text-align:center">收盤</th>
-<th style="text-align:center">YTD%</th>
-<th style="text-align:center">5D%</th>
-<th style="text-align:center">市值(億)</th>
-</tr>
+<th class="txt m" aria-sort="none"><button type="button">代碼</button></th>
+<th class="txt id" aria-sort="none"><button type="button">名稱</button></th>
+<th class="txt" aria-sort="none"><button type="button">族群</button></th>
+<th class="num" aria-sort="none"><button type="button">收盤</button></th>
+<th class="num m" aria-sort="none"><button type="button">YTD%</button></th>
+<th class="num m" aria-sort="none"><button type="button">5D%</button></th>
+<th class="num" aria-sort="none"><button type="button">市值<wbr>(億)</button></th>
+<th class="go"></th></tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align:center">6683</td>
-<td style="text-align:left">雍智科技</td>
-<td style="text-align:center">半導體設備</td>
-<td style="text-align:center">1,105</td>
-<td style="text-align:center">+165.9</td>
-<td style="text-align:center"><strong>−34.0</strong></td>
-<td style="text-align:center">305</td>
-</tr>
+<td class="txt m">6683</td>
+<td class="txt id">雍智科技<small>6683</small></td>
+<td class="txt">半導體設備</td>
+<td class="num">1,105</td>
+<td class="num m up">+165.9</td>
+<td class="num m down"><strong>−34.0</strong></td>
+<td class="num">305</td>
+<td class="go"><button type="button" aria-label="雍智科技 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:center">2492</td>
-<td style="text-align:left">🔒華新科</td>
-<td style="text-align:center">被動元件</td>
-<td style="text-align:center">277.0</td>
-<td style="text-align:center">+136.8</td>
-<td style="text-align:center">−33.9</td>
-<td style="text-align:center">1,346</td>
-</tr>
+<td class="txt m">2492</td>
+<td class="txt id">🔒華新科<small>2492</small></td>
+<td class="txt">被動元件</td>
+<td class="num">277.0</td>
+<td class="num m up">+136.8</td>
+<td class="num m down">−33.9</td>
+<td class="num">1,346</td>
+<td class="go"><button type="button" aria-label="🔒華新科 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:center">5386</td>
-<td style="text-align:left">青雲</td>
-<td style="text-align:center">電腦週邊</td>
-<td style="text-align:center">235.0</td>
-<td style="text-align:center">+156.8</td>
-<td style="text-align:center">−33.0</td>
-<td style="text-align:center">85</td>
-</tr>
+<td class="txt m">5386</td>
+<td class="txt id">青雲<small>5386</small></td>
+<td class="txt">電腦週邊</td>
+<td class="num">235.0</td>
+<td class="num m up">+156.8</td>
+<td class="num m down">−33.0</td>
+<td class="num">85</td>
+<td class="go"><button type="button" aria-label="青雲 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:center">2483</td>
-<td style="text-align:left">百容</td>
-<td style="text-align:center">被動元件</td>
-<td style="text-align:center">41.9</td>
-<td style="text-align:center">+121.7</td>
-<td style="text-align:center">−31.5</td>
-<td style="text-align:center">45</td>
-</tr>
+<td class="txt m">2483</td>
+<td class="txt id">百容<small>2483</small></td>
+<td class="txt">被動元件</td>
+<td class="num">41.9</td>
+<td class="num m up">+121.7</td>
+<td class="num m down">−31.5</td>
+<td class="num">45</td>
+<td class="go"><button type="button" aria-label="百容 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:center">3026</td>
-<td style="text-align:left">禾伸堂</td>
-<td style="text-align:center">被動元件</td>
-<td style="text-align:center">621.0</td>
-<td style="text-align:center">+508.8</td>
-<td style="text-align:center">−31.4</td>
-<td style="text-align:center">1,030</td>
-</tr>
+<td class="txt m">3026</td>
+<td class="txt id">禾伸堂<small>3026</small></td>
+<td class="txt">被動元件</td>
+<td class="num">621.0</td>
+<td class="num m up">+508.8</td>
+<td class="num m down">−31.4</td>
+<td class="num">1,030</td>
+<td class="go"><button type="button" aria-label="禾伸堂 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:center">6173</td>
-<td style="text-align:left">🔒信昌電</td>
-<td style="text-align:center">被動元件</td>
-<td style="text-align:center">175.0</td>
-<td style="text-align:center">+159.6</td>
-<td style="text-align:center">−29.3</td>
-<td style="text-align:center">300</td>
-</tr>
+<td class="txt m">6173</td>
+<td class="txt id">🔒信昌電<small>6173</small></td>
+<td class="txt">被動元件</td>
+<td class="num">175.0</td>
+<td class="num m up">+159.6</td>
+<td class="num m down">−29.3</td>
+<td class="num">300</td>
+<td class="go"><button type="button" aria-label="🔒信昌電 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:center">6182</td>
-<td style="text-align:left">合晶</td>
-<td style="text-align:center">矽晶圓</td>
-<td style="text-align:center">135.0</td>
-<td style="text-align:center">+338.3</td>
-<td style="text-align:center">−28.8</td>
-<td style="text-align:center">801</td>
-</tr>
+<td class="txt m">6182</td>
+<td class="txt id">合晶<small>6182</small></td>
+<td class="txt">矽晶圓</td>
+<td class="num">135.0</td>
+<td class="num m up">+338.3</td>
+<td class="num m down">−28.8</td>
+<td class="num">801</td>
+<td class="go"><button type="button" aria-label="合晶 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:center">3081</td>
-<td style="text-align:left">聯亞</td>
-<td style="text-align:center">光通訊</td>
-<td style="text-align:center">1,435</td>
-<td style="text-align:center">+134.1</td>
-<td style="text-align:center">−27.9</td>
-<td style="text-align:center">1,328</td>
-</tr>
+<td class="txt m">3081</td>
+<td class="txt id">聯亞<small>3081</small></td>
+<td class="txt">光通訊</td>
+<td class="num">1,435</td>
+<td class="num m up">+134.1</td>
+<td class="num m down">−27.9</td>
+<td class="num">1,328</td>
+<td class="go"><button type="button" aria-label="聯亞 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:center">6274</td>
-<td style="text-align:left">台燿</td>
-<td style="text-align:center">PCB/載板</td>
-<td style="text-align:center">1,125</td>
-<td style="text-align:center">+127.7</td>
-<td style="text-align:center">−27.4</td>
-<td style="text-align:center">3,249</td>
-</tr>
+<td class="txt m">6274</td>
+<td class="txt id">台燿<small>6274</small></td>
+<td class="txt">PCB/載板</td>
+<td class="num">1,125</td>
+<td class="num m up">+127.7</td>
+<td class="num m down">−27.4</td>
+<td class="num">3,249</td>
+<td class="go"><button type="button" aria-label="台燿 完整資料"></button></td></tr>
 </tbody>
-</table></div></div><div class="callout c-warning"><div class="callout-title"><span class="callout-label">注意</span> <span>走強＝轉弱是同一批人</span></div><p>持續走強榜（台勝科/南電/合晶/華新科）與高位轉弱榜（華新科/禾伸堂/合晶/信昌電/台燿）高度重疊——<strong>2026 年 YTD +100~500% 的被動元件/矽晶圓/PCB 飆股，正在 5 日內 −27~34% 的急殺中做高基期去化</strong>。這與今日判讀「擁擠交易解散」是同一件事（去重：完整論證見今日判讀）。</p>
+</table></div><div class="callout c-warning"><div class="callout-title"><span class="callout-label">注意</span> <span>走強＝轉弱是同一批人</span></div><p>持續走強榜（台勝科/南電/合晶/華新科）與高位轉弱榜（華新科/禾伸堂/合晶/信昌電/台燿）高度重疊——<strong>2026 年 YTD +100~500% 的被動元件/矽晶圓/PCB 飆股，正在 5 日內 −27~34% 的急殺中做高基期去化</strong>。這與今日判讀「擁擠交易解散」是同一件事（去重：完整論證見今日判讀）。</p>
 </div><hr>
 <h2 id="s17">🏛️ 法人籌碼交叉比對</h2>
 <div class="callout c-note"><div class="callout-title"><span class="callout-label">備註</span> <span>3 行籌碼摘要</span></div><ul>
@@ -1137,915 +1137,915 @@
 </ul>
 </div><p><strong>資料日標注</strong>：三大法人 <strong>2026-07-20</strong>（T+0）｜融資融券 <strong>2026-07-17</strong>（T-1）｜當沖 <strong>2026-07-17</strong>（T-1）。</p>
 <h3 id="s18">14a. 外資買賣超 TOP10（T+0，張）</h3>
-<div class="tw"><div class="ts"><table><thead>
+<div class="tw"><table class="tb"><thead>
 <tr>
-<th style="text-align:center">代碼</th>
-<th style="text-align:left">名稱</th>
-<th style="text-align:center">外資</th>
-<th style="text-align:center">投信</th>
-<th style="text-align:center">今日%</th>
+<th class="txt" aria-sort="none"><button type="button">代碼</button></th>
+<th class="txt id" aria-sort="none"><button type="button">名稱</button></th>
+<th class="num" aria-sort="none"><button type="button">外資</button></th>
+<th class="num" aria-sort="none"><button type="button">投信</button></th>
+<th class="num" aria-sort="none"><button type="button">今日%</button></th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align:center">3481</td>
-<td style="text-align:left">群創</td>
-<td style="text-align:center">+34,661</td>
-<td style="text-align:center">+148</td>
-<td style="text-align:center">−4.18</td>
+<td class="txt">3481</td>
+<td class="txt id">群創</td>
+<td class="num up">+34,661</td>
+<td class="num up">+148</td>
+<td class="num down">−4.18</td>
 </tr>
 <tr>
-<td style="text-align:center">2884</td>
-<td style="text-align:left">玉山金</td>
-<td style="text-align:center">+24,102</td>
-<td style="text-align:center">+527</td>
-<td style="text-align:center">+2.14</td>
+<td class="txt">2884</td>
+<td class="txt id">玉山金</td>
+<td class="num up">+24,102</td>
+<td class="num up">+527</td>
+<td class="num up">+2.14</td>
 </tr>
 <tr>
-<td style="text-align:center">2409</td>
-<td style="text-align:left">友達</td>
-<td style="text-align:center">+16,469</td>
-<td style="text-align:center">+46</td>
-<td style="text-align:center">—</td>
+<td class="txt">2409</td>
+<td class="txt id">友達</td>
+<td class="num up">+16,469</td>
+<td class="num up">+46</td>
+<td class="num">—</td>
 </tr>
 <tr>
-<td style="text-align:center">2618</td>
-<td style="text-align:left">長榮航</td>
-<td style="text-align:center">+13,270</td>
-<td style="text-align:center">−6,458</td>
-<td style="text-align:center">0.00</td>
+<td class="txt">2618</td>
+<td class="txt id">長榮航</td>
+<td class="num up">+13,270</td>
+<td class="num down">−6,458</td>
+<td class="num">0.00</td>
 </tr>
 <tr>
-<td style="text-align:center">3231</td>
-<td style="text-align:left">緯創</td>
-<td style="text-align:center">+11,142</td>
-<td style="text-align:center">−1,381</td>
-<td style="text-align:center">+3.24</td>
+<td class="txt">3231</td>
+<td class="txt id">緯創</td>
+<td class="num up">+11,142</td>
+<td class="num down">−1,381</td>
+<td class="num up">+3.24</td>
 </tr>
 <tr>
-<td style="text-align:center">6505</td>
-<td style="text-align:left">台塑化</td>
-<td style="text-align:center">+11,002</td>
-<td style="text-align:center">+76</td>
-<td style="text-align:center">−4.43</td>
+<td class="txt">6505</td>
+<td class="txt id">台塑化</td>
+<td class="num up">+11,002</td>
+<td class="num up">+76</td>
+<td class="num down">−4.43</td>
 </tr>
 <tr>
-<td style="text-align:center">6147</td>
-<td style="text-align:left">頎邦</td>
-<td style="text-align:center">+9,307</td>
-<td style="text-align:center">−2,314</td>
-<td style="text-align:center">−8.12</td>
+<td class="txt">6147</td>
+<td class="txt id">頎邦</td>
+<td class="num up">+9,307</td>
+<td class="num down">−2,314</td>
+<td class="num down">−8.12</td>
 </tr>
 <tr>
-<td style="text-align:center">2412</td>
-<td style="text-align:left">中華電</td>
-<td style="text-align:center">+8,462</td>
-<td style="text-align:center">+987</td>
-<td style="text-align:center">+0.72</td>
+<td class="txt">2412</td>
+<td class="txt id">中華電</td>
+<td class="num up">+8,462</td>
+<td class="num up">+987</td>
+<td class="num up">+0.72</td>
 </tr>
 </tbody>
-</table></div></div><div class="tw"><div class="ts"><table><thead>
+</table></div><div class="tw hs"><table class="tb"><thead>
 <tr>
-<th style="text-align:center">代碼</th>
-<th style="text-align:left">名稱</th>
-<th style="text-align:center">外資</th>
-<th style="text-align:center">投信</th>
-<th style="text-align:center">今日%</th>
-</tr>
+<th class="txt m" aria-sort="none"><button type="button">代碼</button></th>
+<th class="txt id" aria-sort="none"><button type="button">名稱</button></th>
+<th class="num" aria-sort="none"><button type="button">外資</button></th>
+<th class="num" aria-sort="none"><button type="button">投信</button></th>
+<th class="num" aria-sort="none"><button type="button">今日%</button></th>
+<th class="go"></th></tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align:center">2887</td>
-<td style="text-align:left">台新新光金</td>
-<td style="text-align:center">−63,153</td>
-<td style="text-align:center">+54,328</td>
-<td style="text-align:center">—</td>
-</tr>
+<td class="txt m">2887</td>
+<td class="txt id">台新新光金<small>2887</small></td>
+<td class="num down">−63,153</td>
+<td class="num up">+54,328</td>
+<td class="num">—</td>
+<td class="go"><button type="button" aria-label="台新新光金 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:center">6770</td>
-<td style="text-align:left">力積電</td>
-<td style="text-align:center">−24,369</td>
-<td style="text-align:center">+290</td>
-<td style="text-align:center">−8.56</td>
-</tr>
+<td class="txt m">6770</td>
+<td class="txt id">力積電<small>6770</small></td>
+<td class="num down">−24,369</td>
+<td class="num up">+290</td>
+<td class="num down">−8.56</td>
+<td class="go"><button type="button" aria-label="力積電 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:center">2890</td>
-<td style="text-align:left">永豐金</td>
-<td style="text-align:center">−21,032</td>
-<td style="text-align:center">+12,086</td>
-<td style="text-align:center">—</td>
-</tr>
+<td class="txt m">2890</td>
+<td class="txt id">永豐金<small>2890</small></td>
+<td class="num down">−21,032</td>
+<td class="num up">+12,086</td>
+<td class="num">—</td>
+<td class="go"><button type="button" aria-label="永豐金 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:center">2880</td>
-<td style="text-align:left">華南金</td>
-<td style="text-align:center">−15,753</td>
-<td style="text-align:center">+12,696</td>
-<td style="text-align:center">—</td>
-</tr>
+<td class="txt m">2880</td>
+<td class="txt id">華南金<small>2880</small></td>
+<td class="num down">−15,753</td>
+<td class="num up">+12,696</td>
+<td class="num">—</td>
+<td class="go"><button type="button" aria-label="華南金 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:center">2834</td>
-<td style="text-align:left">臺企銀</td>
-<td style="text-align:center">−14,853</td>
-<td style="text-align:center">−9</td>
-<td style="text-align:center">—</td>
-</tr>
+<td class="txt m">2834</td>
+<td class="txt id">臺企銀<small>2834</small></td>
+<td class="num down">−14,853</td>
+<td class="num down">−9</td>
+<td class="num">—</td>
+<td class="go"><button type="button" aria-label="臺企銀 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:center">2885</td>
-<td style="text-align:left">元大金</td>
-<td style="text-align:center">−14,013</td>
-<td style="text-align:center">−2,112</td>
-<td style="text-align:center">—</td>
-</tr>
+<td class="txt m">2885</td>
+<td class="txt id">元大金<small>2885</small></td>
+<td class="num down">−14,013</td>
+<td class="num down">−2,112</td>
+<td class="num">—</td>
+<td class="go"><button type="button" aria-label="元大金 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:center">2324</td>
-<td style="text-align:left">仁寶</td>
-<td style="text-align:center">−11,581</td>
-<td style="text-align:center">−663</td>
-<td style="text-align:center">—</td>
-</tr>
+<td class="txt m">2324</td>
+<td class="txt id">仁寶<small>2324</small></td>
+<td class="num down">−11,581</td>
+<td class="num down">−663</td>
+<td class="num">—</td>
+<td class="go"><button type="button" aria-label="仁寶 完整資料"></button></td></tr>
 </tbody>
-</table></div></div><div class="callout c-note"><div class="callout-title"><span class="callout-label">備註</span> <span>金融股等量反向＝鉅額/調節，非對作</span></div><p>外資賣超前段（台新新光金 −63,153／投信 +54,328、永豐金 −21,032／投信 +12,086、華南金 −15,753／投信 +12,696）是<strong>外資賣、投信同量買的金融股</strong>——最簡約解釋是鉅額交易或成分股調節，不是兩大法人對作、也不做「誰對誰錯」判斷。外資實質買超落在面板（群創/友達）與金控（玉山金），賣超力積電（呼應晶圓代工殺盤）。</p>
+</table></div><div class="callout c-note"><div class="callout-title"><span class="callout-label">備註</span> <span>金融股等量反向＝鉅額/調節，非對作</span></div><p>外資賣超前段（台新新光金 −63,153／投信 +54,328、永豐金 −21,032／投信 +12,086、華南金 −15,753／投信 +12,696）是<strong>外資賣、投信同量買的金融股</strong>——最簡約解釋是鉅額交易或成分股調節，不是兩大法人對作、也不做「誰對誰錯」判斷。外資實質買超落在面板（群創/友達）與金控（玉山金），賣超力積電（呼應晶圓代工殺盤）。</p>
 </div><h3 id="s19">14b. 投信買賣超 TOP10（T+0，張）</h3>
-<div class="tw"><div class="ts"><table><thead>
+<div class="tw"><table class="tb"><thead>
 <tr>
-<th style="text-align:center">代碼</th>
-<th style="text-align:left">名稱</th>
-<th style="text-align:center">投信</th>
-<th style="text-align:center">外資</th>
+<th class="txt" aria-sort="none"><button type="button">代碼</button></th>
+<th class="txt id" aria-sort="none"><button type="button">名稱</button></th>
+<th class="num" aria-sort="none"><button type="button">投信</button></th>
+<th class="num" aria-sort="none"><button type="button">外資</button></th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align:center">2887</td>
-<td style="text-align:left">台新新光金</td>
-<td style="text-align:center">+54,328</td>
-<td style="text-align:center">−63,153</td>
+<td class="txt">2887</td>
+<td class="txt id">台新新光金</td>
+<td class="num up">+54,328</td>
+<td class="num down">−63,153</td>
 </tr>
 <tr>
-<td style="text-align:center">2880</td>
-<td style="text-align:left">華南金</td>
-<td style="text-align:center">+12,696</td>
-<td style="text-align:center">−15,753</td>
+<td class="txt">2880</td>
+<td class="txt id">華南金</td>
+<td class="num up">+12,696</td>
+<td class="num down">−15,753</td>
 </tr>
 <tr>
-<td style="text-align:center">2890</td>
-<td style="text-align:left">永豐金</td>
-<td style="text-align:center">+12,086</td>
-<td style="text-align:center">−21,032</td>
+<td class="txt">2890</td>
+<td class="txt id">永豐金</td>
+<td class="num up">+12,086</td>
+<td class="num down">−21,032</td>
 </tr>
 <tr>
-<td style="text-align:center">2892</td>
-<td style="text-align:left">第一金</td>
-<td style="text-align:center">+10,269</td>
-<td style="text-align:center">−13,241</td>
+<td class="txt">2892</td>
+<td class="txt id">第一金</td>
+<td class="num up">+10,269</td>
+<td class="num down">−13,241</td>
 </tr>
 <tr>
-<td style="text-align:center">2542</td>
-<td style="text-align:left">興富發</td>
-<td style="text-align:center">+7,357</td>
-<td style="text-align:center">−7,048</td>
+<td class="txt">2542</td>
+<td class="txt id">興富發</td>
+<td class="num up">+7,357</td>
+<td class="num down">−7,048</td>
 </tr>
 <tr>
-<td style="text-align:center">1216</td>
-<td style="text-align:left">統一</td>
-<td style="text-align:center">+6,533</td>
-<td style="text-align:center">−5,238</td>
+<td class="txt">1216</td>
+<td class="txt id">統一</td>
+<td class="num up">+6,533</td>
+<td class="num down">−5,238</td>
 </tr>
 <tr>
-<td style="text-align:center">2610</td>
-<td style="text-align:left">華航</td>
-<td style="text-align:center">+6,164</td>
-<td style="text-align:center">+1,436</td>
+<td class="txt">2610</td>
+<td class="txt id">華航</td>
+<td class="num up">+6,164</td>
+<td class="num up">+1,436</td>
 </tr>
 </tbody>
-</table></div></div><div class="tw"><div class="ts"><table><thead>
+</table></div><div class="tw"><table class="tb"><thead>
 <tr>
-<th style="text-align:center">代碼</th>
-<th style="text-align:left">名稱</th>
-<th style="text-align:center">投信</th>
-<th style="text-align:center">外資</th>
+<th class="txt" aria-sort="none"><button type="button">代碼</button></th>
+<th class="txt id" aria-sort="none"><button type="button">名稱</button></th>
+<th class="num" aria-sort="none"><button type="button">投信</button></th>
+<th class="num" aria-sort="none"><button type="button">外資</button></th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align:center">2303</td>
-<td style="text-align:left">聯電</td>
-<td style="text-align:center">−13,502</td>
-<td style="text-align:center">−9,126</td>
+<td class="txt">2303</td>
+<td class="txt id">聯電</td>
+<td class="num down">−13,502</td>
+<td class="num down">−9,126</td>
 </tr>
 <tr>
-<td style="text-align:center">2618</td>
-<td style="text-align:left">長榮航</td>
-<td style="text-align:center">−6,458</td>
-<td style="text-align:center">+13,270</td>
+<td class="txt">2618</td>
+<td class="txt id">長榮航</td>
+<td class="num down">−6,458</td>
+<td class="num up">+13,270</td>
 </tr>
 <tr>
-<td style="text-align:center">5347</td>
-<td style="text-align:left">世界先進</td>
-<td style="text-align:center">−5,514</td>
-<td style="text-align:center">−1,664</td>
+<td class="txt">5347</td>
+<td class="txt id">世界先進</td>
+<td class="num down">−5,514</td>
+<td class="num down">−1,664</td>
 </tr>
 <tr>
-<td style="text-align:center">2356</td>
-<td style="text-align:left">英業達</td>
-<td style="text-align:center">−3,993</td>
-<td style="text-align:center">+7,342</td>
+<td class="txt">2356</td>
+<td class="txt id">英業達</td>
+<td class="num down">−3,993</td>
+<td class="num up">+7,342</td>
 </tr>
 <tr>
-<td style="text-align:center">2353</td>
-<td style="text-align:left">宏碁</td>
-<td style="text-align:center">−3,817</td>
-<td style="text-align:center">+2,487</td>
+<td class="txt">2353</td>
+<td class="txt id">宏碁</td>
+<td class="num down">−3,817</td>
+<td class="num up">+2,487</td>
 </tr>
 </tbody>
-</table></div></div><div class="callout c-note"><div class="callout-title"><span class="callout-label">備註</span> <span>投信雙賣聯電</span></div><p>聯電（−13,502）與世界先進（−5,514）遭外資、投信雙賣，且鎖跌停——晶圓代工是今日法人共同減碼的核心（籌碼細項段：聯電投信近 5 日累計賣超 −15,619 張）。</p>
+</table></div><div class="callout c-note"><div class="callout-title"><span class="callout-label">備註</span> <span>投信雙賣聯電</span></div><p>聯電（−13,502）與世界先進（−5,514）遭外資、投信雙賣，且鎖跌停——晶圓代工是今日法人共同減碼的核心（籌碼細項段：聯電投信近 5 日累計賣超 −15,619 張）。</p>
 </div><h3 id="s20">14c. 融資變動 TOP10（T-1，2026-07-17，張）</h3>
-<div class="tw"><div class="ts"><table><thead>
+<div class="tw"><table class="tb"><thead>
 <tr>
-<th style="text-align:center">代碼</th>
-<th style="text-align:left">名稱</th>
-<th style="text-align:center">融資Δ</th>
-<th style="text-align:center">融券Δ</th>
-<th style="text-align:center">融資餘</th>
+<th class="txt" aria-sort="none"><button type="button">代碼</button></th>
+<th class="txt id" aria-sort="none"><button type="button">名稱</button></th>
+<th class="num" aria-sort="none"><button type="button">融資Δ</button></th>
+<th class="num" aria-sort="none"><button type="button">融券Δ</button></th>
+<th class="num" aria-sort="none"><button type="button">融資餘</button></th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align:center">1312</td>
-<td style="text-align:left">國喬</td>
-<td style="text-align:center">+2,848</td>
-<td style="text-align:center">−35</td>
-<td style="text-align:center">28,722</td>
+<td class="txt">1312</td>
+<td class="txt id">國喬</td>
+<td class="num up">+2,848</td>
+<td class="num down">−35</td>
+<td class="num">28,722</td>
 </tr>
 <tr>
-<td style="text-align:center">9904</td>
-<td style="text-align:left">寶成</td>
-<td style="text-align:center">+2,141</td>
-<td style="text-align:center">+17</td>
-<td style="text-align:center">26,447</td>
+<td class="txt">9904</td>
+<td class="txt id">寶成</td>
+<td class="num up">+2,141</td>
+<td class="num up">+17</td>
+<td class="num">26,447</td>
 </tr>
 <tr>
-<td style="text-align:center">6770</td>
-<td style="text-align:left">力積電</td>
-<td style="text-align:center">+1,707</td>
-<td style="text-align:center">−184</td>
-<td style="text-align:center">161,681</td>
+<td class="txt">6770</td>
+<td class="txt id">力積電</td>
+<td class="num up">+1,707</td>
+<td class="num down">−184</td>
+<td class="num">161,681</td>
 </tr>
 <tr>
-<td style="text-align:center">1434</td>
-<td style="text-align:left">福懋</td>
-<td style="text-align:center">+1,189</td>
-<td style="text-align:center">−6</td>
-<td style="text-align:center">8,583</td>
+<td class="txt">1434</td>
+<td class="txt id">福懋</td>
+<td class="num up">+1,189</td>
+<td class="num down">−6</td>
+<td class="num">8,583</td>
 </tr>
 <tr>
-<td style="text-align:center">2412</td>
-<td style="text-align:left">中華電</td>
-<td style="text-align:center">+1,001</td>
-<td style="text-align:center">+24</td>
-<td style="text-align:center">1,685</td>
+<td class="txt">2412</td>
+<td class="txt id">中華電</td>
+<td class="num up">+1,001</td>
+<td class="num up">+24</td>
+<td class="num">1,685</td>
 </tr>
 </tbody>
-</table></div></div><div class="tw"><div class="ts"><table><thead>
+</table></div><div class="tw hs"><table class="tb"><thead>
 <tr>
-<th style="text-align:center">代碼</th>
-<th style="text-align:left">名稱</th>
-<th style="text-align:center">融資Δ</th>
-<th style="text-align:center">融券Δ</th>
-<th style="text-align:center">融資餘</th>
-</tr>
+<th class="txt m" aria-sort="none"><button type="button">代碼</button></th>
+<th class="txt id" aria-sort="none"><button type="button">名稱</button></th>
+<th class="num" aria-sort="none"><button type="button">融資Δ</button></th>
+<th class="num" aria-sort="none"><button type="button">融券Δ</button></th>
+<th class="num" aria-sort="none"><button type="button">融資餘</button></th>
+<th class="go"></th></tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align:center">3481</td>
-<td style="text-align:left">群創</td>
-<td style="text-align:center">−21,578</td>
-<td style="text-align:center">+1,324</td>
-<td style="text-align:center">369,251</td>
-</tr>
+<td class="txt m">3481</td>
+<td class="txt id">群創<small>3481</small></td>
+<td class="num down">−21,578</td>
+<td class="num up">+1,324</td>
+<td class="num">369,251</td>
+<td class="go"><button type="button" aria-label="群創 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:center">2303</td>
-<td style="text-align:left">聯電</td>
-<td style="text-align:center">−11,283</td>
-<td style="text-align:center">+8,887</td>
-<td style="text-align:center">224,527</td>
-</tr>
+<td class="txt m">2303</td>
+<td class="txt id">聯電<small>2303</small></td>
+<td class="num down">−11,283</td>
+<td class="num up">+8,887</td>
+<td class="num">224,527</td>
+<td class="go"><button type="button" aria-label="聯電 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:center">2408</td>
-<td style="text-align:left">南亞科</td>
-<td style="text-align:center">−9,972</td>
-<td style="text-align:center">+147</td>
-<td style="text-align:center">84,694</td>
-</tr>
+<td class="txt m">2408</td>
+<td class="txt id">南亞科<small>2408</small></td>
+<td class="num down">−9,972</td>
+<td class="num up">+147</td>
+<td class="num">84,694</td>
+<td class="go"><button type="button" aria-label="南亞科 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:center">6182</td>
-<td style="text-align:left">合晶</td>
-<td style="text-align:center">−9,260</td>
-<td style="text-align:center">+653</td>
-<td style="text-align:center">64,010</td>
-</tr>
+<td class="txt m">6182</td>
+<td class="txt id">合晶<small>6182</small></td>
+<td class="num down">−9,260</td>
+<td class="num up">+653</td>
+<td class="num">64,010</td>
+<td class="go"><button type="button" aria-label="合晶 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:center">2409</td>
-<td style="text-align:left">友達</td>
-<td style="text-align:center">−6,735</td>
-<td style="text-align:center">+11,495</td>
-<td style="text-align:center">210,064</td>
-</tr>
+<td class="txt m">2409</td>
+<td class="txt id">友達<small>2409</small></td>
+<td class="num down">−6,735</td>
+<td class="num up">+11,495</td>
+<td class="num">210,064</td>
+<td class="go"><button type="button" aria-label="友達 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:center">2344</td>
-<td style="text-align:left">華邦電</td>
-<td style="text-align:center">−5,368</td>
-<td style="text-align:center">+4,266</td>
-<td style="text-align:center">141,088</td>
-</tr>
+<td class="txt m">2344</td>
+<td class="txt id">華邦電<small>2344</small></td>
+<td class="num down">−5,368</td>
+<td class="num up">+4,266</td>
+<td class="num">141,088</td>
+<td class="go"><button type="button" aria-label="華邦電 完整資料"></button></td></tr>
 </tbody>
-</table></div></div><div class="callout c-note"><div class="callout-title"><span class="callout-label">備註</span> <span>融資去槓桿（T-1）</span></div><p>07-17 全市場融資淨減 −297,780 張，集中在面板（群創/友達）與記憶體/晶圓（南亞科/合晶/華邦電）。力積電逆勢融資增 +1,707（融資逢低加碼）而今日再跌 −8.56%。此為 T-1 資料，今日（07-20）融資變動須待 20:00 後官方發布。</p>
+</table></div><div class="callout c-note"><div class="callout-title"><span class="callout-label">備註</span> <span>融資去槓桿（T-1）</span></div><p>07-17 全市場融資淨減 −297,780 張，集中在面板（群創/友達）與記憶體/晶圓（南亞科/合晶/華邦電）。力積電逆勢融資增 +1,707（融資逢低加碼）而今日再跌 −8.56%。此為 T-1 資料，今日（07-20）融資變動須待 20:00 後官方發布。</p>
 </div><h3 id="s21">14g. 當沖集中股（當沖% &gt; 40%，T-1）</h3>
 <blockquote><p>當沖 daytrade_daily 僅 T-1（2026-07-17）且僅涵蓋 TWSE，本日主線多為鎖跌停股（當日無法當沖），故不另列 T-1 當沖表以免時序錯位。</p>
 </blockquote><hr>
 <h2 id="s22">🔭 持續追蹤名單</h2>
 <p>挑今日出現較少見現象、明日值得續看者（非漲跌預測，觀察點為疑問句）。數據引用四象限 df / 法人 df。</p>
-<div class="tw"><div class="ts"><table><thead>
+<div class="tw hs hm"><table class="tb"><thead>
 <tr>
-<th style="text-align:center">代碼</th>
-<th style="text-align:left">名稱</th>
-<th style="text-align:center">族群</th>
-<th style="text-align:left">今日表現</th>
-<th style="text-align:left">追蹤理由</th>
-<th style="text-align:left">明日觀察點</th>
-</tr>
+<th class="txt m" aria-sort="none"><button type="button">代碼</button></th>
+<th class="txt id" aria-sort="none"><button type="button">名稱</button></th>
+<th class="txt" aria-sort="none"><button type="button">族群</button></th>
+<th class="long" aria-sort="none"><button type="button">今日表現</button></th>
+<th class="long l" aria-sort="none"><button type="button">追蹤理由</button></th>
+<th class="long l" aria-sort="none"><button type="button">明日觀察點</button></th>
+<th class="go"></th></tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align:center">2303</td>
-<td style="text-align:left">聯電</td>
-<td style="text-align:center">晶圓代工</td>
-<td style="text-align:left">rank 5→4, −9.72%, 384.7 億</td>
-<td style="text-align:left">全場最大量、連 2 日鎖跌停、外資投信雙賣 ✅(WebSearch)</td>
-<td style="text-align:left">鎖死解套拋售的量能如何消化？</td>
-</tr>
+<td class="txt m">2303</td>
+<td class="txt id">聯電<small>2303</small></td>
+<td class="txt">晶圓代工</td>
+<td class="long"><div class="cl">rank 5→4, <span class="down">−9.72%</span>, 384.7 億</div></td>
+<td class="long l"><div class="cl">全場最大量、連 2 日鎖跌停、外資投信雙賣 ✅(WebSearch)</div></td>
+<td class="long l"><div class="cl">鎖死解套拋售的量能如何消化？</div></td>
+<td class="go"><button type="button" aria-label="聯電 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:center">2327</td>
-<td style="text-align:left">國巨*</td>
-<td style="text-align:center">被動元件</td>
-<td style="text-align:left">rank 4→11, −9.87%, 197.2 億</td>
-<td style="text-align:left">連 2 根跌停、自高點腰斬 −48%、家族否認賣股 ✅(WebSearch)</td>
-<td style="text-align:left">被動元件融資去化壓力是否續壓？</td>
-</tr>
+<td class="txt m">2327</td>
+<td class="txt id">國巨*<small>2327</small></td>
+<td class="txt">被動元件</td>
+<td class="long"><div class="cl">rank 4→11, <span class="down">−9.87%</span>, 197.2 億</div></td>
+<td class="long l"><div class="cl">連 2 根跌停、自高點腰斬 <span class="down">−48%</span>、家族否認賣股 ✅(WebSearch)</div></td>
+<td class="long l"><div class="cl">被動元件融資去化壓力是否續壓？</div></td>
+<td class="go"><button type="button" aria-label="國巨* 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:center">2330</td>
-<td style="text-align:left">台積電</td>
-<td style="text-align:center">晶圓代工</td>
-<td style="text-align:left">rank 3→3, +1.31%, 1,045.7 億</td>
-<td style="text-align:left">逆美股 capex sell-news 收紅、扛指數，但外資近 5 日累計賣 −65,916 張 ✅(自家美股報告)</td>
-<td style="text-align:left">龍頭錯殺反彈是止穩還是一日情緒？</td>
-</tr>
+<td class="txt m">2330</td>
+<td class="txt id">台積電<small>2330</small></td>
+<td class="txt">晶圓代工</td>
+<td class="long"><div class="cl">rank 3→3, <span class="up">+1.31%</span>, 1,045.7 億</div></td>
+<td class="long l"><div class="cl">逆美股 capex sell-news 收紅、扛指數，但外資近 5 日累計賣 −65,916 張 ✅(自家美股報告)</div></td>
+<td class="long l"><div class="cl">龍頭錯殺反彈是止穩還是一日情緒？</div></td>
+<td class="go"><button type="button" aria-label="台積電 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:center">3532</td>
-<td style="text-align:left">台勝科</td>
-<td style="text-align:center">矽晶圓</td>
-<td style="text-align:left">rank 59→48, +9.91%, 55.6 億</td>
-<td style="text-align:left">開 −3.77% 走高鎖漲停、全場 swing 冠軍、YTD +390%</td>
-<td style="text-align:left">矽晶圓內部分化能否延續？</td>
-</tr>
+<td class="txt m">3532</td>
+<td class="txt id">台勝科<small>3532</small></td>
+<td class="txt">矽晶圓</td>
+<td class="long"><div class="cl">rank 59→48, <span class="up">+9.91%</span>, 55.6 億</div></td>
+<td class="long l"><div class="cl">開 <span class="down">−3.77%</span> 走高鎖漲停、全場 swing 冠軍、YTD <span class="up">+390%</span></div></td>
+<td class="long l"><div class="cl">矽晶圓內部分化能否延續？</div></td>
+<td class="go"><button type="button" aria-label="台勝科 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:center">4939</td>
-<td style="text-align:left">亞電</td>
-<td style="text-align:center">電子零組件</td>
-<td style="text-align:left">rank 109→125, +9.97%, 18.5 億</td>
-<td style="text-align:left">逆大盤開 +3.16 攻漲停、避險盤佔 88%</td>
-<td style="text-align:left">逆勢紅棒是題材特例還是輪動？</td>
-</tr>
+<td class="txt m">4939</td>
+<td class="txt id">亞電<small>4939</small></td>
+<td class="txt">電子零組件</td>
+<td class="long"><div class="cl">rank 109→125, <span class="up">+9.97%</span>, 18.5 億</div></td>
+<td class="long l"><div class="cl">逆大盤開 +3.16 攻漲停、避險盤佔 88%</div></td>
+<td class="long l"><div class="cl">逆勢紅棒是題材特例還是輪動？</div></td>
+<td class="go"><button type="button" aria-label="亞電 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:center">3491</td>
-<td style="text-align:left">昇達科</td>
-<td style="text-align:center">聲學/RF</td>
-<td style="text-align:left">rank 51→74, −9.96%, 32.1 億</td>
-<td style="text-align:left">盤前試撮開高、盤中翻空鎖死，前日（07-17）V 轉今日破功</td>
-<td style="text-align:left">低軌衛星題材資金退潮的續勢？</td>
-</tr>
+<td class="txt m">3491</td>
+<td class="txt id">昇達科<small>3491</small></td>
+<td class="txt">聲學/RF</td>
+<td class="long"><div class="cl">rank 51→74, <span class="down">−9.96%</span>, 32.1 億</div></td>
+<td class="long l"><div class="cl">盤前試撮開高、盤中翻空鎖死，前日（07-17）V 轉今日破功</div></td>
+<td class="long l"><div class="cl">低軌衛星題材資金退潮的續勢？</div></td>
+<td class="go"><button type="button" aria-label="昇達科 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:center">2884</td>
-<td style="text-align:left">玉山金</td>
-<td style="text-align:center">金控/銀行</td>
-<td style="text-align:left">rank 128→84, +2.14%, 28.3 億</td>
-<td style="text-align:left">外資買超第 2（+24,102 張）、避風收紅</td>
-<td style="text-align:left">金控避風是短線避險還是輪動延續？</td>
-</tr>
+<td class="txt m">2884</td>
+<td class="txt id">玉山金<small>2884</small></td>
+<td class="txt">金控/銀行</td>
+<td class="long"><div class="cl">rank 128→84, <span class="up">+2.14%</span>, 28.3 億</div></td>
+<td class="long l"><div class="cl">外資買超第 2（+24,102 張）、避風收紅</div></td>
+<td class="long l"><div class="cl">金控避風是短線避險還是輪動延續？</div></td>
+<td class="go"><button type="button" aria-label="玉山金 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:center">3481</td>
-<td style="text-align:left">群創</td>
-<td style="text-align:center">面板/顯示</td>
-<td style="text-align:left">rank 15→12, −4.18%, 183.6 億</td>
-<td style="text-align:left">外資買超最大（+34,661 張）但收 −4.18%</td>
-<td style="text-align:left">外資承接面板是量能錯位還是佈局？</td>
-</tr>
+<td class="txt m">3481</td>
+<td class="txt id">群創<small>3481</small></td>
+<td class="txt">面板/顯示</td>
+<td class="long"><div class="cl">rank 15→12, <span class="down">−4.18%</span>, 183.6 億</div></td>
+<td class="long l"><div class="cl">外資買超最大（+34,661 張）但收 <span class="down">−4.18%</span></div></td>
+<td class="long l"><div class="cl">外資承接面板是量能錯位還是佈局？</div></td>
+<td class="go"><button type="button" aria-label="群創 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:center">6147</td>
-<td style="text-align:left">頎邦</td>
-<td style="text-align:center">封測</td>
-<td style="text-align:left">rank —, −8.12%, 51.5 億</td>
-<td style="text-align:left">觸跌停後脫離（假跌停）、外資買超 +9,307 張</td>
-<td style="text-align:left">封測觸底承接的持續性？</td>
-</tr>
+<td class="txt m">6147</td>
+<td class="txt id">頎邦<small>6147</small></td>
+<td class="txt">封測</td>
+<td class="long"><div class="cl">rank —, <span class="down">−8.12%</span>, 51.5 億</div></td>
+<td class="long l"><div class="cl">觸跌停後脫離（假跌停）、外資買超 +9,307 張</div></td>
+<td class="long l"><div class="cl">封測觸底承接的持續性？</div></td>
+<td class="go"><button type="button" aria-label="頎邦 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:center">2634</td>
-<td style="text-align:left">漢翔</td>
-<td style="text-align:center">航運(航太)</td>
-<td style="text-align:left">rank 31→47, +6.21%, 56.6 億</td>
-<td style="text-align:left">逆勢開漲停收 +6.21%、國防軍工避風</td>
-<td style="text-align:left">非電子題材資金替代出口能否延續？</td>
-</tr>
+<td class="txt m">2634</td>
+<td class="txt id">漢翔<small>2634</small></td>
+<td class="txt">航運(航太)</td>
+<td class="long"><div class="cl">rank 31→47, <span class="up">+6.21%</span>, 56.6 億</div></td>
+<td class="long l"><div class="cl">逆勢開漲停收 <span class="up">+6.21%</span>、國防軍工避風</div></td>
+<td class="long l"><div class="cl">非電子題材資金替代出口能否延續？</div></td>
+<td class="go"><button type="button" aria-label="漢翔 完整資料"></button></td></tr>
 </tbody>
-</table></div></div><hr>
+</table></div><hr>
 <h2 id="s23">✅ 前日驗證</h2>
 <p>07-17 追蹤名單今日（07-20）表現（不做對錯判斷，只呈現結果）：</p>
-<div class="tw"><div class="ts"><table><thead>
+<div class="tw hs"><table class="tb"><thead>
 <tr>
-<th style="text-align:center">代碼</th>
-<th style="text-align:left">名稱</th>
-<th style="text-align:left">07-17 追蹤點</th>
-<th style="text-align:center">今日%</th>
-<th style="text-align:center">rank 開→收</th>
-</tr>
+<th class="txt m" aria-sort="none"><button type="button">代碼</button></th>
+<th class="txt id" aria-sort="none"><button type="button">名稱</button></th>
+<th class="txt wrap m" aria-sort="none"><button type="button">07-17 追蹤點</button></th>
+<th class="num" aria-sort="none"><button type="button">今日%</button></th>
+<th class="num" aria-sort="none"><button type="button">rank 開→<wbr>收</button></th>
+<th class="go"></th></tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align:center">3491</td>
-<td style="text-align:left">昇達科</td>
-<td style="text-align:left">觸跌停後最劇烈逆勢 V 轉</td>
-<td style="text-align:center">−9.96</td>
-<td style="text-align:center">51→74</td>
-</tr>
+<td class="txt m">3491</td>
+<td class="txt id">昇達科<small>3491</small></td>
+<td class="txt wrap m">觸跌停後最劇烈逆勢 V 轉</td>
+<td class="num down">−9.96</td>
+<td class="num">51→74</td>
+<td class="go"><button type="button" aria-label="昇達科 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:center">2330</td>
-<td style="text-align:left">台積電</td>
-<td style="text-align:left">法說利多不漲、單日最大跌額</td>
-<td style="text-align:center">+1.31</td>
-<td style="text-align:center">3→3</td>
-</tr>
+<td class="txt m">2330</td>
+<td class="txt id">台積電<small>2330</small></td>
+<td class="txt wrap m">法說利多不漲、單日最大跌額</td>
+<td class="num up">+1.31</td>
+<td class="num">3→3</td>
+<td class="go"><button type="button" aria-label="台積電 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:center">2303</td>
-<td style="text-align:left">聯電</td>
-<td style="text-align:left">全場最大量、鎖跌停</td>
-<td style="text-align:center">−9.72</td>
-<td style="text-align:center">5→4</td>
-</tr>
+<td class="txt m">2303</td>
+<td class="txt id">聯電<small>2303</small></td>
+<td class="txt wrap m">全場最大量、鎖跌停</td>
+<td class="num down">−9.72</td>
+<td class="num">5→4</td>
+<td class="go"><button type="button" aria-label="聯電 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:center">2408</td>
-<td style="text-align:left">南亞科</td>
-<td style="text-align:left">記憶體 epicenter</td>
-<td style="text-align:center">−3.67</td>
-<td style="text-align:center">6→7</td>
-</tr>
+<td class="txt m">2408</td>
+<td class="txt id">南亞科<small>2408</small></td>
+<td class="txt wrap m">記憶體 epicenter</td>
+<td class="num down">−3.67</td>
+<td class="num">6→7</td>
+<td class="go"><button type="button" aria-label="南亞科 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:center">2886</td>
-<td style="text-align:left">兆豐金</td>
-<td style="text-align:left">逆勢＋外資投信同買</td>
-<td style="text-align:center">+1.26</td>
-<td style="text-align:center">148→99</td>
-</tr>
+<td class="txt m">2886</td>
+<td class="txt id">兆豐金<small>2886</small></td>
+<td class="txt wrap m">逆勢＋外資投信同買</td>
+<td class="num up">+1.26</td>
+<td class="num">148→99</td>
+<td class="go"><button type="button" aria-label="兆豐金 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:center">6770</td>
-<td style="text-align:left">力積電</td>
-<td style="text-align:left">外資單日賣超最大、鎖跌停</td>
-<td style="text-align:center">−8.56</td>
-<td style="text-align:center">21→22</td>
-</tr>
+<td class="txt m">6770</td>
+<td class="txt id">力積電<small>6770</small></td>
+<td class="txt wrap m">外資單日賣超最大、鎖跌停</td>
+<td class="num down">−8.56</td>
+<td class="num">21→22</td>
+<td class="go"><button type="button" aria-label="力積電 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:center">2327</td>
-<td style="text-align:left">國巨*</td>
-<td style="text-align:left">被動元件龍頭鎖跌停</td>
-<td style="text-align:center">−9.87</td>
-<td style="text-align:center">4→11</td>
-</tr>
+<td class="txt m">2327</td>
+<td class="txt id">國巨*<small>2327</small></td>
+<td class="txt wrap m">被動元件龍頭鎖跌停</td>
+<td class="num down">−9.87</td>
+<td class="num">4→11</td>
+<td class="go"><button type="button" aria-label="國巨* 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:center">3481</td>
-<td style="text-align:left">群創</td>
-<td style="text-align:left">外資買超最大但收黑</td>
-<td style="text-align:center">−4.18</td>
-<td style="text-align:center">15→12</td>
-</tr>
+<td class="txt m">3481</td>
+<td class="txt id">群創<small>3481</small></td>
+<td class="txt wrap m">外資買超最大但收黑</td>
+<td class="num down">−4.18</td>
+<td class="num">15→12</td>
+<td class="go"><button type="button" aria-label="群創 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:center">2884</td>
-<td style="text-align:left">玉山金</td>
-<td style="text-align:left">外資買超、防禦收紅</td>
-<td style="text-align:center">+2.14</td>
-<td style="text-align:center">128→84</td>
-</tr>
+<td class="txt m">2884</td>
+<td class="txt id">玉山金<small>2884</small></td>
+<td class="txt wrap m">外資買超、防禦收紅</td>
+<td class="num up">+2.14</td>
+<td class="num">128→84</td>
+<td class="go"><button type="button" aria-label="玉山金 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:center">2379</td>
-<td style="text-align:left">瑞昱</td>
-<td style="text-align:left">IC 設計逆勢</td>
-<td style="text-align:center">−1.25</td>
-<td style="text-align:center">81→79</td>
-</tr>
+<td class="txt m">2379</td>
+<td class="txt id">瑞昱<small>2379</small></td>
+<td class="txt wrap m">IC 設計逆勢</td>
+<td class="num down">−1.25</td>
+<td class="num">81→79</td>
+<td class="go"><button type="button" aria-label="瑞昱 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:center">6505</td>
-<td style="text-align:left">台塑化</td>
-<td style="text-align:left">塑化漲價題材</td>
-<td style="text-align:center">−4.43</td>
-<td style="text-align:center">28→36</td>
-</tr>
+<td class="txt m">6505</td>
+<td class="txt id">台塑化<small>6505</small></td>
+<td class="txt wrap m">塑化漲價題材</td>
+<td class="num down">−4.43</td>
+<td class="num">28→36</td>
+<td class="go"><button type="button" aria-label="台塑化 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:center">2308</td>
-<td style="text-align:left">台達電</td>
-<td style="text-align:left">AI 電源評價修正</td>
-<td style="text-align:center">−2.01</td>
-<td style="text-align:center">11→13</td>
-</tr>
+<td class="txt m">2308</td>
+<td class="txt id">台達電<small>2308</small></td>
+<td class="txt wrap m">AI 電源評價修正</td>
+<td class="num down">−2.01</td>
+<td class="num">11→13</td>
+<td class="go"><button type="button" aria-label="台達電 完整資料"></button></td></tr>
 </tbody>
-</table></div></div><div class="callout c-note"><div class="callout-title"><span class="callout-label">備註</span> <span>觀察結果</span></div><p>昨日（07-17）的逆勢 V 轉股（昇達科）今日破功鎖跌停；台積電由 −7.29% 轉為 +1.31%（錯殺反彈兌現）；聯電、國巨連 2 日鎖跌停；防禦股（兆豐金/玉山金）連 2 日收紅、避風延續；記憶體（南亞科 −3.67% vs 07-17 −9.91%）跌勢收斂。</p>
+</table></div><div class="callout c-note"><div class="callout-title"><span class="callout-label">備註</span> <span>觀察結果</span></div><p>昨日（07-17）的逆勢 V 轉股（昇達科）今日破功鎖跌停；台積電由 −7.29% 轉為 +1.31%（錯殺反彈兌現）；聯電、國巨連 2 日鎖跌停；防禦股（兆豐金/玉山金）連 2 日收紅、避風延續；記憶體（南亞科 −3.67% vs 07-17 −9.91%）跌勢收斂。</p>
 </div><hr>
 <h2 id="s24" class="part">深讀附錄</h2>
 <h2 id="s25">🔍 精選個股盤中軌跡</h2>
 <blockquote><p>每檔附整合層 <code>位置/題材</code>。時間軸自 09:15 真實開盤起（09:01–09:14 為凍結試撮殘值，已略）。</p>
 </blockquote><h3 id="s26">台積電（2330）：開 +1.31% → 收 +1.31%，逆美股 sell-news 全日站穩、扛住指數</h3>
 <p>位置/題材：半導體/中游/IC/晶圓製造；晶圓代工、AI 先進封裝、HBM、矽光子與 CPO</p>
-<div class="tw"><div class="ts"><table><thead>
+<div class="tw"><table class="tb"><thead>
 <tr>
-<th style="text-align:center">時間</th>
-<th style="text-align:center">rank</th>
-<th style="text-align:center">漲跌%</th>
-<th style="text-align:center">成交(億)</th>
+<th class="txt id" aria-sort="none"><button type="button">時間</button></th>
+<th class="num" aria-sort="none"><button type="button">rank</button></th>
+<th class="num" aria-sort="none"><button type="button">漲跌%</button></th>
+<th class="num" aria-sort="none"><button type="button">成交<wbr>(億)</button></th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align:center">09:15</td>
-<td style="text-align:center">3</td>
-<td style="text-align:center">+1.31</td>
-<td style="text-align:center">229.8</td>
+<td class="txt id">09:15</td>
+<td class="num">3</td>
+<td class="num up">+1.31</td>
+<td class="num">229.8</td>
 </tr>
 <tr>
-<td style="text-align:center">09:45</td>
-<td style="text-align:center">3</td>
-<td style="text-align:center">+1.75</td>
-<td style="text-align:center">393.7</td>
+<td class="txt id">09:45</td>
+<td class="num">3</td>
+<td class="num up">+1.75</td>
+<td class="num">393.7</td>
 </tr>
 <tr>
-<td style="text-align:center">10:00</td>
-<td style="text-align:center">3</td>
-<td style="text-align:center">+1.97</td>
-<td style="text-align:center">457.8</td>
+<td class="txt id">10:00</td>
+<td class="num">3</td>
+<td class="num up">+1.97</td>
+<td class="num">457.8</td>
 </tr>
 <tr>
-<td style="text-align:center">11:00</td>
-<td style="text-align:center">3</td>
-<td style="text-align:center">+2.40</td>
-<td style="text-align:center">605.6</td>
+<td class="txt id">11:00</td>
+<td class="num">3</td>
+<td class="num up">+2.40</td>
+<td class="num">605.6</td>
 </tr>
 <tr>
-<td style="text-align:center">12:00</td>
-<td style="text-align:center">3</td>
-<td style="text-align:center">+2.18</td>
-<td style="text-align:center">688.7</td>
+<td class="txt id">12:00</td>
+<td class="num">3</td>
+<td class="num up">+2.18</td>
+<td class="num">688.7</td>
 </tr>
 <tr>
-<td style="text-align:center">13:00</td>
-<td style="text-align:center">3</td>
-<td style="text-align:center">+1.97</td>
-<td style="text-align:center">784.3</td>
+<td class="txt id">13:00</td>
+<td class="num">3</td>
+<td class="num up">+1.97</td>
+<td class="num">784.3</td>
 </tr>
 <tr>
-<td style="text-align:center">13:30</td>
-<td style="text-align:center">3</td>
-<td style="text-align:center">+1.31</td>
-<td style="text-align:center">1,045.7</td>
+<td class="txt id">13:30</td>
+<td class="num">3</td>
+<td class="num up">+1.31</td>
+<td class="num">1,045.7</td>
 </tr>
 </tbody>
-</table></div></div><p>真實開盤即 +1.31%（收盤價 2,320）、盤中最高 +2.40%，全日站穩紅盤、收盤競價回吐約 1pp。這是加權（−0.52%）遠優於櫃買（−2.62%）的關鍵單一力量。美股 TSM ADR −2.81%（capex sell-news ✅自家美股報告）但台股龍頭在連日重挫後獲承接——背離見美股對讀。</p>
+</table></div><p>真實開盤即 +1.31%（收盤價 2,320）、盤中最高 +2.40%，全日站穩紅盤、收盤競價回吐約 1pp。這是加權（−0.52%）遠優於櫃買（−2.62%）的關鍵單一力量。美股 TSM ADR −2.81%（capex sell-news ✅自家美股報告）但台股龍頭在連日重挫後獲承接——背離見美股對讀。</p>
 <h3 id="s27">聯電（2303）：開 −8.33% → 09:30 鎖 −9.72% 全日不解，384.7 億全場最大量</h3>
 <p>位置/題材：半導體/中游/IC/晶圓製造；晶圓代工</p>
-<div class="tw"><div class="ts"><table><thead>
+<div class="tw"><table class="tb"><thead>
 <tr>
-<th style="text-align:center">時間</th>
-<th style="text-align:center">rank</th>
-<th style="text-align:center">漲跌%</th>
-<th style="text-align:center">成交(億)</th>
+<th class="txt id" aria-sort="none"><button type="button">時間</button></th>
+<th class="num" aria-sort="none"><button type="button">rank</button></th>
+<th class="num" aria-sort="none"><button type="button">漲跌%</button></th>
+<th class="num" aria-sort="none"><button type="button">成交<wbr>(億)</button></th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align:center">09:15</td>
-<td style="text-align:center">5</td>
-<td style="text-align:center">−8.33</td>
-<td style="text-align:center">106.7</td>
+<td class="txt id">09:15</td>
+<td class="num">5</td>
+<td class="num down">−8.33</td>
+<td class="num">106.7</td>
 </tr>
 <tr>
-<td style="text-align:center">09:30</td>
-<td style="text-align:center">4</td>
-<td style="text-align:center">−9.72</td>
-<td style="text-align:center">202.5</td>
+<td class="txt id">09:30</td>
+<td class="num">4</td>
+<td class="num down">−9.72</td>
+<td class="num">202.5</td>
 </tr>
 <tr>
-<td style="text-align:center">10:30</td>
-<td style="text-align:center">4</td>
-<td style="text-align:center">−9.72</td>
-<td style="text-align:center">320.4</td>
+<td class="txt id">10:30</td>
+<td class="num">4</td>
+<td class="num down">−9.72</td>
+<td class="num">320.4</td>
 </tr>
 <tr>
-<td style="text-align:center">12:00</td>
-<td style="text-align:center">4</td>
-<td style="text-align:center">−9.72</td>
-<td style="text-align:center">364.9</td>
+<td class="txt id">12:00</td>
+<td class="num">4</td>
+<td class="num down">−9.72</td>
+<td class="num">364.9</td>
 </tr>
 <tr>
-<td style="text-align:center">13:30</td>
-<td style="text-align:center">4</td>
-<td style="text-align:center">−9.72</td>
-<td style="text-align:center">384.7</td>
+<td class="txt id">13:30</td>
+<td class="num">4</td>
+<td class="num down">−9.72</td>
+<td class="num">384.7</td>
 </tr>
 </tbody>
-</table></div></div><p>09:15 開 −8.33%，09:30 起鎖 −9.72% 至收盤不解；成交自 106 億一路灌到 384.7 億全場最大——鎖跌停下仍有巨量換手，是被動/晶圓擁擠交易解散的縮影 ✅(WebSearch)。籌碼細項：外資 −9,126（近 5 日 −61,977）、投信 −13,502（近 5 日 −15,619）、借券賣出餘 106,744 張。</p>
+</table></div><p>09:15 開 −8.33%，09:30 起鎖 −9.72% 至收盤不解；成交自 106 億一路灌到 384.7 億全場最大——鎖跌停下仍有巨量換手，是被動/晶圓擁擠交易解散的縮影 ✅(WebSearch)。籌碼細項：外資 −9,126（近 5 日 −61,977）、投信 −13,502（近 5 日 −15,619）、借券賣出餘 106,744 張。</p>
 <h3 id="s28">國巨*（2327）：開 −9.87% 鎖死至收，自高點腰斬 −48%</h3>
 <p>位置/題材：被動元件/中游/電容器・電阻器・電感器；電容器、功率電感</p>
-<div class="tw"><div class="ts"><table><thead>
+<div class="tw"><table class="tb"><thead>
 <tr>
-<th style="text-align:center">時間</th>
-<th style="text-align:center">rank</th>
-<th style="text-align:center">漲跌%</th>
-<th style="text-align:center">成交(億)</th>
+<th class="txt id" aria-sort="none"><button type="button">時間</button></th>
+<th class="num" aria-sort="none"><button type="button">rank</button></th>
+<th class="num" aria-sort="none"><button type="button">漲跌%</button></th>
+<th class="num" aria-sort="none"><button type="button">成交<wbr>(億)</button></th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align:center">09:15</td>
-<td style="text-align:center">4</td>
-<td style="text-align:center">−9.87</td>
-<td style="text-align:center">139.1</td>
+<td class="txt id">09:15</td>
+<td class="num">4</td>
+<td class="num down">−9.87</td>
+<td class="num">139.1</td>
 </tr>
 <tr>
-<td style="text-align:center">10:00</td>
-<td style="text-align:center">5</td>
-<td style="text-align:center">−9.87</td>
-<td style="text-align:center">174.4</td>
+<td class="txt id">10:00</td>
+<td class="num">5</td>
+<td class="num down">−9.87</td>
+<td class="num">174.4</td>
 </tr>
 <tr>
-<td style="text-align:center">11:30</td>
-<td style="text-align:center">8</td>
-<td style="text-align:center">−9.87</td>
-<td style="text-align:center">189.5</td>
+<td class="txt id">11:30</td>
+<td class="num">8</td>
+<td class="num down">−9.87</td>
+<td class="num">189.5</td>
 </tr>
 <tr>
-<td style="text-align:center">13:30</td>
-<td style="text-align:center">11</td>
-<td style="text-align:center">−9.87</td>
-<td style="text-align:center">197.2</td>
+<td class="txt id">13:30</td>
+<td class="num">11</td>
+<td class="num down">−9.87</td>
+<td class="num">197.2</td>
 </tr>
 </tbody>
-</table></div></div><p>真實開盤即 −9.87% 鎖死、全日一價到底，rank 因量能凍結由 4 退到 11。連 2 個交易日跌停、股價 630 元自高點 1,220 腰斬（−48%）；公司當日澄清陳泰銘家族未賣股 ✅(WebSearch)。是被動元件擁擠交易解散的族群龍頭代表。</p>
+</table></div><p>真實開盤即 −9.87% 鎖死、全日一價到底，rank 因量能凍結由 4 退到 11。連 2 個交易日跌停、股價 630 元自高點 1,220 腰斬（−48%）；公司當日澄清陳泰銘家族未賣股 ✅(WebSearch)。是被動元件擁擠交易解散的族群龍頭代表。</p>
 <h3 id="s29">台勝科（3532）：開 −3.77% → 12:00 攻上 +9.91% 鎖漲停，全場 swing 冠軍</h3>
 <p>位置/題材：半導體/中游/IC/晶圓製造；矽晶圓</p>
-<div class="tw"><div class="ts"><table><thead>
+<div class="tw"><table class="tb"><thead>
 <tr>
-<th style="text-align:center">時間</th>
-<th style="text-align:center">rank</th>
-<th style="text-align:center">漲跌%</th>
-<th style="text-align:center">成交(億)</th>
+<th class="txt id" aria-sort="none"><button type="button">時間</button></th>
+<th class="num" aria-sort="none"><button type="button">rank</button></th>
+<th class="num" aria-sort="none"><button type="button">漲跌%</button></th>
+<th class="num" aria-sort="none"><button type="button">成交<wbr>(億)</button></th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align:center">09:15</td>
-<td style="text-align:center">59</td>
-<td style="text-align:center">−3.77</td>
-<td style="text-align:center">7.7</td>
+<td class="txt id">09:15</td>
+<td class="num">59</td>
+<td class="num down">−3.77</td>
+<td class="num">7.7</td>
 </tr>
 <tr>
-<td style="text-align:center">10:00</td>
-<td style="text-align:center">56</td>
-<td style="text-align:center">+0.71</td>
-<td style="text-align:center">21.5</td>
+<td class="txt id">10:00</td>
+<td class="num">56</td>
+<td class="num up">+0.71</td>
+<td class="num">21.5</td>
 </tr>
 <tr>
-<td style="text-align:center">11:00</td>
-<td style="text-align:center">52</td>
-<td style="text-align:center">+4.01</td>
-<td style="text-align:center">35.0</td>
+<td class="txt id">11:00</td>
+<td class="num">52</td>
+<td class="num up">+4.01</td>
+<td class="num">35.0</td>
 </tr>
 <tr>
-<td style="text-align:center">11:30</td>
-<td style="text-align:center">46</td>
-<td style="text-align:center">+5.54</td>
-<td style="text-align:center">42.2</td>
+<td class="txt id">11:30</td>
+<td class="num">46</td>
+<td class="num up">+5.54</td>
+<td class="num">42.2</td>
 </tr>
 <tr>
-<td style="text-align:center">12:00</td>
-<td style="text-align:center">37</td>
-<td style="text-align:center">+9.91</td>
-<td style="text-align:center">53.9</td>
+<td class="txt id">12:00</td>
+<td class="num">37</td>
+<td class="num up">+9.91</td>
+<td class="num">53.9</td>
 </tr>
 <tr>
-<td style="text-align:center">13:30</td>
-<td style="text-align:center">48</td>
-<td style="text-align:center">+9.91</td>
-<td style="text-align:center">55.6</td>
+<td class="txt id">13:30</td>
+<td class="num">48</td>
+<td class="num up">+9.91</td>
+<td class="num">55.6</td>
 </tr>
 </tbody>
-</table></div></div><p>唯一一檔從實質開低（−3.77%）一路攻到漲停（+9.91%）的大量股，rank 59→37（12:00 峰值）。YTD +390%、與被動/矽晶圓同族群卻獨走 V——矽晶圓內部分化（vs 合晶鎖跌停 −9.70%）。籌碼：投信近 5 日累計買 +5,460 張，是族群內少數獲投信加碼者。</p>
+</table></div><p>唯一一檔從實質開低（−3.77%）一路攻到漲停（+9.91%）的大量股，rank 59→37（12:00 峰值）。YTD +390%、與被動/矽晶圓同族群卻獨走 V——矽晶圓內部分化（vs 合晶鎖跌停 −9.70%）。籌碼：投信近 5 日累計買 +5,460 張，是族群內少數獲投信加碼者。</p>
 <h3 id="s30">亞電（4939）：開 +3.16% → 11:00 攻漲停 +9.97%，逆大盤紅棒</h3>
 <p>位置/題材：印刷電路板/中游/銅箔基板</p>
-<div class="tw"><div class="ts"><table><thead>
+<div class="tw"><table class="tb"><thead>
 <tr>
-<th style="text-align:center">時間</th>
-<th style="text-align:center">rank</th>
-<th style="text-align:center">漲跌%</th>
-<th style="text-align:center">成交(億)</th>
+<th class="txt id" aria-sort="none"><button type="button">時間</button></th>
+<th class="num" aria-sort="none"><button type="button">rank</button></th>
+<th class="num" aria-sort="none"><button type="button">漲跌%</button></th>
+<th class="num" aria-sort="none"><button type="button">成交<wbr>(億)</button></th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align:center">09:15</td>
-<td style="text-align:center">109</td>
-<td style="text-align:center">+3.16</td>
-<td style="text-align:center">3.9</td>
+<td class="txt id">09:15</td>
+<td class="num">109</td>
+<td class="num up">+3.16</td>
+<td class="num">3.9</td>
 </tr>
 <tr>
-<td style="text-align:center">10:00</td>
-<td style="text-align:center">119</td>
-<td style="text-align:center">+4.32</td>
-<td style="text-align:center">9.1</td>
+<td class="txt id">10:00</td>
+<td class="num">119</td>
+<td class="num up">+4.32</td>
+<td class="num">9.1</td>
 </tr>
 <tr>
-<td style="text-align:center">11:00</td>
-<td style="text-align:center">93</td>
-<td style="text-align:center">+9.63</td>
-<td style="text-align:center">15.9</td>
+<td class="txt id">11:00</td>
+<td class="num">93</td>
+<td class="num up">+9.63</td>
+<td class="num">15.9</td>
 </tr>
 <tr>
-<td style="text-align:center">11:30</td>
-<td style="text-align:center">87</td>
-<td style="text-align:center">+9.97</td>
-<td style="text-align:center">18.0</td>
+<td class="txt id">11:30</td>
+<td class="num">87</td>
+<td class="num up">+9.97</td>
+<td class="num">18.0</td>
 </tr>
 <tr>
-<td style="text-align:center">13:30</td>
-<td style="text-align:center">125</td>
-<td style="text-align:center">+9.97</td>
-<td style="text-align:center">18.5</td>
+<td class="txt id">13:30</td>
+<td class="num">125</td>
+<td class="num up">+9.97</td>
+<td class="num">18.5</td>
 </tr>
 </tbody>
-</table></div></div><p>逆全場開高（+3.16%），11:30 前攻上漲停 +9.97% 鎖至收盤，rank 一度衝到 87 後量能凍結退到 125。籌碼細項：自營避險盤佔 88%（多為權證避險）、外資 +397——非典型主動買進，逆勢紅棒須留意題材特例性質。</p>
+</table></div><p>逆全場開高（+3.16%），11:30 前攻上漲停 +9.97% 鎖至收盤，rank 一度衝到 87 後量能凍結退到 125。籌碼細項：自營避險盤佔 88%（多為權證避險）、外資 +397——非典型主動買進，逆勢紅棒須留意題材特例性質。</p>
 <h3 id="s31">昇達科（3491）：盤前試撮開高 +3.44%，實質開盤 −7.38% → 鎖 −9.96%，V 轉破功</h3>
 <p>位置/題材：太空衛星科技/零組件；通信網路/主被動元件；低軌衛星、高速交換器</p>
-<div class="tw"><div class="ts"><table><thead>
+<div class="tw"><table class="tb"><thead>
 <tr>
-<th style="text-align:center">時間</th>
-<th style="text-align:center">rank</th>
-<th style="text-align:center">漲跌%</th>
-<th style="text-align:center">成交(億)</th>
+<th class="txt id" aria-sort="none"><button type="button">時間</button></th>
+<th class="num" aria-sort="none"><button type="button">rank</button></th>
+<th class="num" aria-sort="none"><button type="button">漲跌%</button></th>
+<th class="num" aria-sort="none"><button type="button">成交<wbr>(億)</button></th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align:center">09:15</td>
-<td style="text-align:center">51</td>
-<td style="text-align:center">−7.38</td>
-<td style="text-align:center">10.5</td>
+<td class="txt id">09:15</td>
+<td class="num">51</td>
+<td class="num down">−7.38</td>
+<td class="num">10.5</td>
 </tr>
 <tr>
-<td style="text-align:center">09:30</td>
-<td style="text-align:center">55</td>
-<td style="text-align:center">−9.96</td>
-<td style="text-align:center">14.8</td>
+<td class="txt id">09:30</td>
+<td class="num">55</td>
+<td class="num down">−9.96</td>
+<td class="num">14.8</td>
 </tr>
 <tr>
-<td style="text-align:center">10:30</td>
-<td style="text-align:center">60</td>
-<td style="text-align:center">−8.49</td>
-<td style="text-align:center">23.8</td>
+<td class="txt id">10:30</td>
+<td class="num">60</td>
+<td class="num down">−8.49</td>
+<td class="num">23.8</td>
 </tr>
 <tr>
-<td style="text-align:center">12:00</td>
-<td style="text-align:center">65</td>
-<td style="text-align:center">−9.96</td>
-<td style="text-align:center">27.0</td>
+<td class="txt id">12:00</td>
+<td class="num">65</td>
+<td class="num down">−9.96</td>
+<td class="num">27.0</td>
 </tr>
 <tr>
-<td style="text-align:center">13:30</td>
-<td style="text-align:center">74</td>
-<td style="text-align:center">−9.96</td>
-<td style="text-align:center">32.1</td>
+<td class="txt id">13:30</td>
+<td class="num">74</td>
+<td class="num down">−9.96</td>
+<td class="num">32.1</td>
 </tr>
 </tbody>
-</table></div></div><p>盤前試撮殘值顯示 +3.44%（凍結假象），實質開盤已 −7.38%，09:30 鎖 −9.96% 後盤中數度掙脫又壓回、收盤鎖死。前日（07-17）曾以低軌衛星題材逆勢 V 轉 +3.44%，今日題材避風失效、反轉鎖跌停——是「昨日避風港、今日補跌」的典型。</p>
+</table></div><p>盤前試撮殘值顯示 +3.44%（凍結假象），實質開盤已 −7.38%，09:30 鎖 −9.96% 後盤中數度掙脫又壓回、收盤鎖死。前日（07-17）曾以低軌衛星題材逆勢 V 轉 +3.44%，今日題材避風失效、反轉鎖跌停——是「昨日避風港、今日補跌」的典型。</p>
 <hr>
 <h2 id="s32">🛰️ 盤中排名路徑（30 分鐘取樣）</h2>
 <blockquote><p>大量權值股（台積電 rank 恆為 3、聯電恆為 4）名次凍結，對其解析度低，須看價格（見精選個股）。此段觀察 rank 路徑非單調的中型股。</p>
-</blockquote><div class="tw"><div class="ts"><table><thead>
+</blockquote><div class="tw hs"><table class="tb"><thead>
 <tr>
-<th style="text-align:center">代碼</th>
-<th style="text-align:left">名稱</th>
-<th style="text-align:center">開</th>
-<th style="text-align:center">09:30</th>
-<th style="text-align:center">10:30</th>
-<th style="text-align:center">11:30</th>
-<th style="text-align:center">12:30</th>
-<th style="text-align:center">13:30</th>
-<th style="text-align:center">收%</th>
-</tr>
+<th class="txt m" aria-sort="none"><button type="button">代碼</button></th>
+<th class="txt id" aria-sort="none"><button type="button">名稱</button></th>
+<th class="num" aria-sort="none"><button type="button">開</button></th>
+<th class="num m" aria-sort="none"><button type="button">09:30</button></th>
+<th class="num m" aria-sort="none"><button type="button">10:30</button></th>
+<th class="num m" aria-sort="none"><button type="button">11:30</button></th>
+<th class="num m" aria-sort="none"><button type="button">12:30</button></th>
+<th class="num" aria-sort="none"><button type="button">13:30</button></th>
+<th class="num" aria-sort="none"><button type="button">收%</button></th>
+<th class="go"></th></tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align:center">5269</td>
-<td style="text-align:left">祥碩</td>
-<td style="text-align:center">249</td>
-<td style="text-align:center">—</td>
-<td style="text-align:center">—</td>
-<td style="text-align:center">—</td>
-<td style="text-align:center">—</td>
-<td style="text-align:center">132</td>
-<td style="text-align:center">+2.44</td>
-</tr>
+<td class="txt m">5269</td>
+<td class="txt id">祥碩<small>5269</small></td>
+<td class="num">249</td>
+<td class="num m">—</td>
+<td class="num m">—</td>
+<td class="num m">—</td>
+<td class="num m">—</td>
+<td class="num">132</td>
+<td class="num up">+2.44</td>
+<td class="go"><button type="button" aria-label="祥碩 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:center">2474</td>
-<td style="text-align:left">可成</td>
-<td style="text-align:center">297</td>
-<td style="text-align:center">—</td>
-<td style="text-align:center">—</td>
-<td style="text-align:center">—</td>
-<td style="text-align:center">—</td>
-<td style="text-align:center">171</td>
-<td style="text-align:center">+1.88</td>
-</tr>
+<td class="txt m">2474</td>
+<td class="txt id">可成<small>2474</small></td>
+<td class="num">297</td>
+<td class="num m">—</td>
+<td class="num m">—</td>
+<td class="num m">—</td>
+<td class="num m">—</td>
+<td class="num">171</td>
+<td class="num up">+1.88</td>
+<td class="go"><button type="button" aria-label="可成 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:center">3532</td>
-<td style="text-align:left">台勝科</td>
-<td style="text-align:center">59</td>
-<td style="text-align:center">58</td>
-<td style="text-align:center">54</td>
-<td style="text-align:center">46</td>
-<td style="text-align:center">39</td>
-<td style="text-align:center">48</td>
-<td style="text-align:center">+9.91</td>
-</tr>
+<td class="txt m">3532</td>
+<td class="txt id">台勝科<small>3532</small></td>
+<td class="num">59</td>
+<td class="num m">58</td>
+<td class="num m">54</td>
+<td class="num m">46</td>
+<td class="num m">39</td>
+<td class="num">48</td>
+<td class="num up">+9.91</td>
+<td class="go"><button type="button" aria-label="台勝科 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:center">3450</td>
-<td style="text-align:left">聯鈞</td>
-<td style="text-align:center">49</td>
-<td style="text-align:center">—</td>
-<td style="text-align:center">—</td>
-<td style="text-align:center">—</td>
-<td style="text-align:center">—</td>
-<td style="text-align:center">148</td>
-<td style="text-align:center">−9.95</td>
-</tr>
+<td class="txt m">3450</td>
+<td class="txt id">聯鈞<small>3450</small></td>
+<td class="num">49</td>
+<td class="num m">—</td>
+<td class="num m">—</td>
+<td class="num m">—</td>
+<td class="num m">—</td>
+<td class="num">148</td>
+<td class="num down">−9.95</td>
+<td class="go"><button type="button" aria-label="聯鈞 完整資料"></button></td></tr>
 </tbody>
-</table></div></div><div class="callout c-note"><div class="callout-title"><span class="callout-label">備註</span> <span>rank 路徑兩型</span></div><p>祥碩、可成、台勝科屬「開低量小、盤中一路量增改善」型（rank 大幅前進）；聯鈞屬「鎖跌停量能凍結、rank 一路後退」型（49→148）。兩型都與大盤緩 V 一致——資金離開鎖死半導體、進入抗跌中型股。</p>
+</table></div><div class="callout c-note"><div class="callout-title"><span class="callout-label">備註</span> <span>rank 路徑兩型</span></div><p>祥碩、可成、台勝科屬「開低量小、盤中一路量增改善」型（rank 大幅前進）；聯鈞屬「鎖跌停量能凍結、rank 一路後退」型（49→148）。兩型都與大盤緩 V 一致——資金離開鎖死半導體、進入抗跌中型股。</p>
 </div><hr>
 <h2 id="s33">🔄 盤中漲跌方向翻轉</h2>
 <p>開盤（≥09:15）與收盤漲跌方向相反、成交 &gt; 10 億。今日符合門檻僅 4 檔（濾除盤前試撮殘值後，真實跨方向翻轉稀少）：</p>
-<div class="tw"><div class="ts"><table><thead>
+<div class="tw hs"><table class="tb"><thead>
 <tr>
-<th style="text-align:center">代碼</th>
-<th style="text-align:left">名稱</th>
-<th style="text-align:center">族群</th>
-<th style="text-align:center">開%</th>
-<th style="text-align:center">收%</th>
-<th style="text-align:center">swing(pp)</th>
-<th style="text-align:center">億</th>
-</tr>
+<th class="txt m" aria-sort="none"><button type="button">代碼</button></th>
+<th class="txt id" aria-sort="none"><button type="button">名稱</button></th>
+<th class="txt" aria-sort="none"><button type="button">族群</button></th>
+<th class="num" aria-sort="none"><button type="button">開%</button></th>
+<th class="num" aria-sort="none"><button type="button">收%</button></th>
+<th class="num m" aria-sort="none"><button type="button">swing<wbr>(pp)</button></th>
+<th class="num m" aria-sort="none"><button type="button">億</button></th>
+<th class="go"></th></tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align:center">3532</td>
-<td style="text-align:left">台勝科</td>
-<td style="text-align:center">矽晶圓</td>
-<td style="text-align:center">−3.77</td>
-<td style="text-align:center">+9.91</td>
-<td style="text-align:center">13.68</td>
-<td style="text-align:center">55.6</td>
-</tr>
+<td class="txt m">3532</td>
+<td class="txt id">台勝科<small>3532</small></td>
+<td class="txt">矽晶圓</td>
+<td class="num down">−3.77</td>
+<td class="num up">+9.91</td>
+<td class="num m">13.68</td>
+<td class="num m">55.6</td>
+<td class="go"><button type="button" aria-label="台勝科 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:center">8033</td>
-<td style="text-align:left">雷虎</td>
-<td style="text-align:center">其他(無人機)</td>
-<td style="text-align:center">+6.16</td>
-<td style="text-align:center">−6.62</td>
-<td style="text-align:center">12.78</td>
-<td style="text-align:center">58.4</td>
-</tr>
+<td class="txt m">8033</td>
+<td class="txt id">雷虎<small>8033</small></td>
+<td class="txt">其他(無人機)</td>
+<td class="num up">+6.16</td>
+<td class="num down">−6.62</td>
+<td class="num m">12.78</td>
+<td class="num m">58.4</td>
+<td class="go"><button type="button" aria-label="雷虎 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:center">4541</td>
-<td style="text-align:left">晟田</td>
-<td style="text-align:center">其他(航太)</td>
-<td style="text-align:center">+5.65</td>
-<td style="text-align:center">−5.10</td>
-<td style="text-align:center">10.75</td>
-<td style="text-align:center">20.9</td>
-</tr>
+<td class="txt m">4541</td>
+<td class="txt id">晟田<small>4541</small></td>
+<td class="txt">其他(航太)</td>
+<td class="num up">+5.65</td>
+<td class="num down">−5.10</td>
+<td class="num m">10.75</td>
+<td class="num m">20.9</td>
+<td class="go"><button type="button" aria-label="晟田 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:center">8039</td>
-<td style="text-align:left">台虹</td>
-<td style="text-align:center">PCB/載板</td>
-<td style="text-align:center">−3.64</td>
-<td style="text-align:center">+0.26</td>
-<td style="text-align:center">3.90</td>
-<td style="text-align:center">103.4</td>
-</tr>
+<td class="txt m">8039</td>
+<td class="txt id">台虹<small>8039</small></td>
+<td class="txt">PCB/載板</td>
+<td class="num down">−3.64</td>
+<td class="num up">+0.26</td>
+<td class="num m">3.90</td>
+<td class="num m">103.4</td>
+<td class="go"><button type="button" aria-label="台虹 完整資料"></button></td></tr>
 </tbody>
-</table></div></div><div class="callout c-note"><div class="callout-title"><span class="callout-label">備註</span> <span>翻轉稀少＝非全市場 V 轉</span></div><p>跌轉漲僅台勝科（見精選個股）、台虹；漲轉跌是雷虎、晟田（無人機/航太概念開高走低）。<strong>全市場並無族群級同步翻轉</strong>——今日是「多數股水下、少數個股獨走」，非齊揚 V 轉，呼應盤中劇本「未站上 40% 上漲比」。</p>
+</table></div><div class="callout c-note"><div class="callout-title"><span class="callout-label">備註</span> <span>翻轉稀少＝非全市場 V 轉</span></div><p>跌轉漲僅台勝科（見精選個股）、台虹；漲轉跌是雷虎、晟田（無人機/航太概念開高走低）。<strong>全市場並無族群級同步翻轉</strong>——今日是「多數股水下、少數個股獨走」，非齊揚 V 轉，呼應盤中劇本「未站上 40% 上漲比」。</p>
 </div><hr>
 <h2 id="s34">⏱️ 量能時段</h2>
 <blockquote><p>今日主線多為鎖跌停股（成交在撮合瞬間灌入、量能時段邊界取樣失效），依紀律<strong>排除處置股與鎖跌停股不列四段量能表</strong>；權值撐盤股台積電量能分佈如下作代表：台積電早盤（開–10:00）佔約 44%、中盤約 32%、尾盤約 14%、收盤競價約 10%（1,045.7 億），屬<strong>權值股常見的開盤＋收盤競價雙峰</strong>，非尾盤異常爆量。</p>
@@ -2054,312 +2054,312 @@
 <h2 id="s35">🔻 假跌停精確時間線</h2>
 <p>觸及 −9.5% 後脫離（假跌停）／收盤鎖死（真跌停）兩表；已濾除盤前試撮殘值、限 13:33 前、排除全日快照 &lt; 30 筆者。</p>
 <p><strong>真跌停（鎖死）— 依成交額</strong></p>
-<div class="tw"><div class="ts"><table><thead>
+<div class="tw hs"><table class="tb"><thead>
 <tr>
-<th style="text-align:center">代碼</th>
-<th style="text-align:left">名稱</th>
-<th style="text-align:center">鎖死%</th>
-<th style="text-align:center">首觸</th>
-<th style="text-align:center">收%</th>
-<th style="text-align:center">億</th>
-</tr>
+<th class="txt m" aria-sort="none"><button type="button">代碼</button></th>
+<th class="txt id" aria-sort="none"><button type="button">名稱</button></th>
+<th class="num" aria-sort="none"><button type="button">鎖死%</button></th>
+<th class="txt" aria-sort="none"><button type="button">首觸</button></th>
+<th class="num" aria-sort="none"><button type="button">收%</button></th>
+<th class="num m" aria-sort="none"><button type="button">億</button></th>
+<th class="go"></th></tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align:center">2303</td>
-<td style="text-align:left">聯電</td>
-<td style="text-align:center">91%</td>
-<td style="text-align:center">09:21</td>
-<td style="text-align:center">−9.72</td>
-<td style="text-align:center">384.7</td>
-</tr>
+<td class="txt m">2303</td>
+<td class="txt id">聯電<small>2303</small></td>
+<td class="num">91%</td>
+<td class="txt">09:21</td>
+<td class="num down">−9.72</td>
+<td class="num m">384.7</td>
+<td class="go"><button type="button" aria-label="聯電 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:center">2327</td>
-<td style="text-align:left">國巨*</td>
-<td style="text-align:center">100%</td>
-<td style="text-align:center">09:15</td>
-<td style="text-align:center">−9.87</td>
-<td style="text-align:center">197.2</td>
-</tr>
+<td class="txt m">2327</td>
+<td class="txt id">國巨*<small>2327</small></td>
+<td class="num">100%</td>
+<td class="txt">09:15</td>
+<td class="num down">−9.87</td>
+<td class="num m">197.2</td>
+<td class="go"><button type="button" aria-label="國巨* 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:center">6182</td>
-<td style="text-align:left">合晶</td>
-<td style="text-align:center">64%</td>
-<td style="text-align:center">09:15</td>
-<td style="text-align:center">−9.70</td>
-<td style="text-align:center">131.1</td>
-</tr>
+<td class="txt m">6182</td>
+<td class="txt id">合晶<small>6182</small></td>
+<td class="num">64%</td>
+<td class="txt">09:15</td>
+<td class="num down">−9.70</td>
+<td class="num m">131.1</td>
+<td class="go"><button type="button" aria-label="合晶 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:center">5347</td>
-<td style="text-align:left">世界先進</td>
-<td style="text-align:center">87%</td>
-<td style="text-align:center">09:22</td>
-<td style="text-align:center">−9.76</td>
-<td style="text-align:center">54.3</td>
-</tr>
+<td class="txt m">5347</td>
+<td class="txt id">世界先進<small>5347</small></td>
+<td class="num">87%</td>
+<td class="txt">09:22</td>
+<td class="num down">−9.76</td>
+<td class="num m">54.3</td>
+<td class="go"><button type="button" aria-label="世界先進 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:center">3491</td>
-<td style="text-align:left">昇達科</td>
-<td style="text-align:center">43%</td>
-<td style="text-align:center">09:21</td>
-<td style="text-align:center">−9.96</td>
-<td style="text-align:center">32.1</td>
-</tr>
+<td class="txt m">3491</td>
+<td class="txt id">昇達科<small>3491</small></td>
+<td class="num">43%</td>
+<td class="txt">09:21</td>
+<td class="num down">−9.96</td>
+<td class="num m">32.1</td>
+<td class="go"><button type="button" aria-label="昇達科 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:center">3026</td>
-<td style="text-align:left">禾伸堂</td>
-<td style="text-align:center">100%</td>
-<td style="text-align:center">09:16</td>
-<td style="text-align:center">−10.00</td>
-<td style="text-align:center">29.3</td>
-</tr>
+<td class="txt m">3026</td>
+<td class="txt id">禾伸堂<small>3026</small></td>
+<td class="num">100%</td>
+<td class="txt">09:16</td>
+<td class="num down">−10.00</td>
+<td class="num m">29.3</td>
+<td class="go"><button type="button" aria-label="禾伸堂 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:center">8021</td>
-<td style="text-align:left">尖點</td>
-<td style="text-align:center">100%</td>
-<td style="text-align:center">09:15</td>
-<td style="text-align:center">−9.90</td>
-<td style="text-align:center">15.0</td>
-</tr>
+<td class="txt m">8021</td>
+<td class="txt id">尖點<small>8021</small></td>
+<td class="num">100%</td>
+<td class="txt">09:15</td>
+<td class="num down">−9.90</td>
+<td class="num m">15.0</td>
+<td class="go"><button type="button" aria-label="尖點 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:center">3450</td>
-<td style="text-align:left">聯鈞</td>
-<td style="text-align:center">100%</td>
-<td style="text-align:center">09:15</td>
-<td style="text-align:center">−9.95</td>
-<td style="text-align:center">13.8</td>
-</tr>
+<td class="txt m">3450</td>
+<td class="txt id">聯鈞<small>3450</small></td>
+<td class="num">100%</td>
+<td class="txt">09:15</td>
+<td class="num down">−9.95</td>
+<td class="num m">13.8</td>
+<td class="go"><button type="button" aria-label="聯鈞 完整資料"></button></td></tr>
 </tbody>
-</table></div></div><p><strong>假跌停（盤中觸及後脫離）— 依觸停筆數</strong></p>
-<div class="tw"><div class="ts"><table><thead>
+</table></div><p><strong>假跌停（盤中觸及後脫離）— 依觸停筆數</strong></p>
+<div class="tw hs"><table class="tb"><thead>
 <tr>
-<th style="text-align:center">代碼</th>
-<th style="text-align:left">名稱</th>
-<th style="text-align:center">觸停%</th>
-<th style="text-align:center">首觸</th>
-<th style="text-align:center">末觸</th>
-<th style="text-align:center">最低%</th>
-<th style="text-align:center">收%</th>
-<th style="text-align:center">億</th>
-</tr>
+<th class="txt m" aria-sort="none"><button type="button">代碼</button></th>
+<th class="txt id" aria-sort="none"><button type="button">名稱</button></th>
+<th class="num" aria-sort="none"><button type="button">觸停%</button></th>
+<th class="txt" aria-sort="none"><button type="button">首觸</button></th>
+<th class="txt" aria-sort="none"><button type="button">末觸</button></th>
+<th class="num m" aria-sort="none"><button type="button">最低%</button></th>
+<th class="num m" aria-sort="none"><button type="button">收%</button></th>
+<th class="num m" aria-sort="none"><button type="button">億</button></th>
+<th class="go"></th></tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align:center">6147</td>
-<td style="text-align:left">頎邦</td>
-<td style="text-align:center">21%</td>
-<td style="text-align:center">09:21</td>
-<td style="text-align:center">10:30</td>
-<td style="text-align:center">−9.80</td>
-<td style="text-align:center">−8.12</td>
-<td style="text-align:center">51.5</td>
-</tr>
+<td class="txt m">6147</td>
+<td class="txt id">頎邦<small>6147</small></td>
+<td class="num">21%</td>
+<td class="txt">09:21</td>
+<td class="txt">10:30</td>
+<td class="num m down">−9.80</td>
+<td class="num m down">−8.12</td>
+<td class="num m">51.5</td>
+<td class="go"><button type="button" aria-label="頎邦 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:center">8996</td>
-<td style="text-align:left">高力</td>
-<td style="text-align:center">17%</td>
-<td style="text-align:center">09:22</td>
-<td style="text-align:center">10:10</td>
-<td style="text-align:center">−9.95</td>
-<td style="text-align:center">−4.33</td>
-<td style="text-align:center">34.8</td>
-</tr>
+<td class="txt m">8996</td>
+<td class="txt id">高力<small>8996</small></td>
+<td class="num">17%</td>
+<td class="txt">09:22</td>
+<td class="txt">10:10</td>
+<td class="num m down">−9.95</td>
+<td class="num m down">−4.33</td>
+<td class="num m">34.8</td>
+<td class="go"><button type="button" aria-label="高力 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:center">2313</td>
-<td style="text-align:left">華通</td>
-<td style="text-align:center">11%</td>
-<td style="text-align:center">09:21</td>
-<td style="text-align:center">10:00</td>
-<td style="text-align:center">−9.91</td>
-<td style="text-align:center">−6.13</td>
-<td style="text-align:center">81.0</td>
-</tr>
+<td class="txt m">2313</td>
+<td class="txt id">華通<small>2313</small></td>
+<td class="num">11%</td>
+<td class="txt">09:21</td>
+<td class="txt">10:00</td>
+<td class="num m down">−9.91</td>
+<td class="num m down">−6.13</td>
+<td class="num m">81.0</td>
+<td class="go"><button type="button" aria-label="華通 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:center">6451</td>
-<td style="text-align:left">訊芯-KY</td>
-<td style="text-align:center">14%</td>
-<td style="text-align:center">09:31</td>
-<td style="text-align:center">10:06</td>
-<td style="text-align:center">−9.90</td>
-<td style="text-align:center">−7.92</td>
-<td style="text-align:center">14.8</td>
-</tr>
+<td class="txt m">6451</td>
+<td class="txt id">訊芯-KY<small>6451</small></td>
+<td class="num">14%</td>
+<td class="txt">09:31</td>
+<td class="txt">10:06</td>
+<td class="num m down">−9.90</td>
+<td class="num m down">−7.92</td>
+<td class="num m">14.8</td>
+<td class="go"><button type="button" aria-label="訊芯-KY 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:center">3163</td>
-<td style="text-align:left">波若威</td>
-<td style="text-align:center">12%</td>
-<td style="text-align:center">09:31</td>
-<td style="text-align:center">10:01</td>
-<td style="text-align:center">−9.97</td>
-<td style="text-align:center">−4.60</td>
-<td style="text-align:center">21.4</td>
-</tr>
+<td class="txt m">3163</td>
+<td class="txt id">波若威<small>3163</small></td>
+<td class="num">12%</td>
+<td class="txt">09:31</td>
+<td class="txt">10:01</td>
+<td class="num m down">−9.97</td>
+<td class="num m down">−4.60</td>
+<td class="num m">21.4</td>
+<td class="go"><button type="button" aria-label="波若威 完整資料"></button></td></tr>
 </tbody>
-</table></div></div><div class="callout c-note"><div class="callout-title"><span class="callout-label">備註</span> <span>假跌停多在早盤 10 分鐘內脫離</span></div><p>高力（重電，−9.95%→−4.33%）、波若威（−9.97%→−4.60%）、華通（PCB 81 億，−9.91%→−6.13%）在 09:21–10:30 觸底後快速脫離，是早盤恐慌殺盤後被承接的個股。真跌停鎖死者集中在被動元件/晶圓代工/封測（成因見主線）。</p>
+</table></div><div class="callout c-note"><div class="callout-title"><span class="callout-label">備註</span> <span>假跌停多在早盤 10 分鐘內脫離</span></div><p>高力（重電，−9.95%→−4.33%）、波若威（−9.97%→−4.60%）、華通（PCB 81 億，−9.91%→−6.13%）在 09:21–10:30 觸底後快速脫離，是早盤恐慌殺盤後被承接的個股。真跌停鎖死者集中在被動元件/晶圓代工/封測（成因見主線）。</p>
 </div><hr>
 <h2 id="s36">📐 排名波動度</h2>
 <p>成交 &gt; 10 億、rank 標準差 &gt; 15，列前 12。台積電/聯電名次凍結、波動趨近 0 為對比基準。</p>
-<div class="tw"><div class="ts"><table><thead>
+<div class="tw hs"><table class="tb"><thead>
 <tr>
-<th style="text-align:center">代碼</th>
-<th style="text-align:left">名稱</th>
-<th style="text-align:center">排名標準差</th>
-<th style="text-align:center">排名區間</th>
-<th style="text-align:center">收%</th>
-<th style="text-align:center">億</th>
-</tr>
+<th class="txt m" aria-sort="none"><button type="button">代碼</button></th>
+<th class="txt id" aria-sort="none"><button type="button">名稱</button></th>
+<th class="num" aria-sort="none"><button type="button">排名標準差</button></th>
+<th class="num" aria-sort="none"><button type="button">排名區間</button></th>
+<th class="num" aria-sort="none"><button type="button">收%</button></th>
+<th class="num m" aria-sort="none"><button type="button">億</button></th>
+<th class="go"></th></tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align:center">5269</td>
-<td style="text-align:left">祥碩</td>
-<td style="text-align:center">66.2</td>
-<td style="text-align:center">117–276</td>
-<td style="text-align:center">+2.44</td>
-<td style="text-align:center">17.4</td>
-</tr>
+<td class="txt m">5269</td>
+<td class="txt id">祥碩<small>5269</small></td>
+<td class="num">66.2</td>
+<td class="num">117–276</td>
+<td class="num up">+2.44</td>
+<td class="num m">17.4</td>
+<td class="go"><button type="button" aria-label="祥碩 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:center">1590</td>
-<td style="text-align:left">亞德客-KY</td>
-<td style="text-align:center">42.8</td>
-<td style="text-align:center">130–288</td>
-<td style="text-align:center">+5.53</td>
-<td style="text-align:center">17.6</td>
-</tr>
+<td class="txt m">1590</td>
+<td class="txt id">亞德客-KY<small>1590</small></td>
+<td class="num">42.8</td>
+<td class="num">130–288</td>
+<td class="num up">+5.53</td>
+<td class="num m">17.6</td>
+<td class="go"><button type="button" aria-label="亞德客-KY 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:center">2474</td>
-<td style="text-align:left">可成</td>
-<td style="text-align:center">41.8</td>
-<td style="text-align:center">171–311</td>
-<td style="text-align:center">+1.88</td>
-<td style="text-align:center">10.5</td>
-</tr>
+<td class="txt m">2474</td>
+<td class="txt id">可成<small>2474</small></td>
+<td class="num">41.8</td>
+<td class="num">171–311</td>
+<td class="num up">+1.88</td>
+<td class="num m">10.5</td>
+<td class="go"><button type="button" aria-label="可成 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:center">3702</td>
-<td style="text-align:left">大聯大</td>
-<td style="text-align:center">33.0</td>
-<td style="text-align:center">158–274</td>
-<td style="text-align:center">−2.74</td>
-<td style="text-align:center">12.1</td>
-</tr>
+<td class="txt m">3702</td>
+<td class="txt id">大聯大<small>3702</small></td>
+<td class="num">33.0</td>
+<td class="num">158–274</td>
+<td class="num down">−2.74</td>
+<td class="num m">12.1</td>
+<td class="go"><button type="button" aria-label="大聯大 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:center">3036</td>
-<td style="text-align:left">文曄</td>
-<td style="text-align:center">28.6</td>
-<td style="text-align:center">126–230</td>
-<td style="text-align:center">−0.80</td>
-<td style="text-align:center">17.7</td>
-</tr>
+<td class="txt m">3036</td>
+<td class="txt id">文曄<small>3036</small></td>
+<td class="num">28.6</td>
+<td class="num">126–230</td>
+<td class="num down">−0.80</td>
+<td class="num m">17.7</td>
+<td class="go"><button type="button" aria-label="文曄 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:center">3450</td>
-<td style="text-align:left">聯鈞</td>
-<td style="text-align:center">22.3</td>
-<td style="text-align:center">49–151</td>
-<td style="text-align:center">−9.95</td>
-<td style="text-align:center">13.8</td>
-</tr>
+<td class="txt m">3450</td>
+<td class="txt id">聯鈞<small>3450</small></td>
+<td class="num">22.3</td>
+<td class="num">49–151</td>
+<td class="num down">−9.95</td>
+<td class="num m">13.8</td>
+<td class="go"><button type="button" aria-label="聯鈞 完整資料"></button></td></tr>
 </tbody>
-</table></div></div><div class="callout c-note"><div class="callout-title"><span class="callout-label">備註</span> <span>波動度冠軍＝早盤量小盤中放量</span></div><p>祥碩（rank_std 66、117→132 收 +2.44%）是全場排名最不穩的一行——開低量小、盤中資金回補放量使名次大幅前進；與亞德客、可成同屬「量增漲」的抗跌中型股。聯鈞相反，是鎖跌停後 rank 由 49 崩到 151 的量能凍結型。</p>
+</table></div><div class="callout c-note"><div class="callout-title"><span class="callout-label">備註</span> <span>波動度冠軍＝早盤量小盤中放量</span></div><p>祥碩（rank_std 66、117→132 收 +2.44%）是全場排名最不穩的一行——開低量小、盤中資金回補放量使名次大幅前進；與亞德客、可成同屬「量增漲」的抗跌中型股。聯鈞相反，是鎖跌停後 rank 由 49 崩到 151 的量能凍結型。</p>
 </div><hr>
 <h2 id="s37">🌙 尾盤異動（12:00 → 13:30）</h2>
 <p>湧入（Δrank &gt; 20）／退出（去噪後）：</p>
-<div class="tw"><div class="ts"><table><thead>
+<div class="tw hs"><table class="tb"><thead>
 <tr>
-<th style="text-align:center">湧入</th>
-<th style="text-align:left">名稱</th>
-<th style="text-align:center">rank 12:00→13:30</th>
-<th style="text-align:center">Δ</th>
-<th style="text-align:center">收%</th>
-<th style="text-align:center">億</th>
-</tr>
+<th class="num id" aria-sort="none"><button type="button">湧入</button></th>
+<th class="txt" aria-sort="none"><button type="button">名稱</button></th>
+<th class="num" aria-sort="none"><button type="button">rank 12:00→<wbr>13:30</button></th>
+<th class="num" aria-sort="none"><button type="button">Δ</button></th>
+<th class="num m" aria-sort="none"><button type="button">收%</button></th>
+<th class="num m" aria-sort="none"><button type="button">億</button></th>
+<th class="go"></th></tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align:center">2388</td>
-<td style="text-align:left">威盛</td>
-<td style="text-align:center">326→244</td>
-<td style="text-align:center">+82</td>
-<td style="text-align:center">+9.86</td>
-<td style="text-align:center">6.5</td>
-</tr>
+<td class="num id">2388</td>
+<td class="txt">威盛</td>
+<td class="num">326→244</td>
+<td class="num up">+82</td>
+<td class="num m up">+9.86</td>
+<td class="num m">6.5</td>
+<td class="go"><button type="button" aria-label="2388 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:center">5876</td>
-<td style="text-align:left">上海商銀</td>
-<td style="text-align:center">245→181</td>
-<td style="text-align:center">+64</td>
-<td style="text-align:center">+0.77</td>
-<td style="text-align:center">9.5</td>
-</tr>
+<td class="num id">5876</td>
+<td class="txt">上海商銀</td>
+<td class="num">245→181</td>
+<td class="num up">+64</td>
+<td class="num m up">+0.77</td>
+<td class="num m">9.5</td>
+<td class="go"><button type="button" aria-label="5876 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:center">3533</td>
-<td style="text-align:left">嘉澤</td>
-<td style="text-align:center">164→109</td>
-<td style="text-align:center">+55</td>
-<td style="text-align:center">+2.14</td>
-<td style="text-align:center">20.6</td>
-</tr>
+<td class="num id">3533</td>
+<td class="txt">嘉澤</td>
+<td class="num">164→109</td>
+<td class="num up">+55</td>
+<td class="num m up">+2.14</td>
+<td class="num m">20.6</td>
+<td class="go"><button type="button" aria-label="3533 完整資料"></button></td></tr>
 <tr>
-<td style="text-align:center">2890</td>
-<td style="text-align:left">永豐金</td>
-<td style="text-align:center">138→105</td>
-<td style="text-align:center">+33</td>
-<td style="text-align:center">−0.75</td>
-<td style="text-align:center">21.0</td>
-</tr>
+<td class="num id">2890</td>
+<td class="txt">永豐金</td>
+<td class="num">138→105</td>
+<td class="num up">+33</td>
+<td class="num m down">−0.75</td>
+<td class="num m">21.0</td>
+<td class="go"><button type="button" aria-label="2890 完整資料"></button></td></tr>
 </tbody>
-</table></div></div><div class="callout c-note"><div class="callout-title"><span class="callout-label">備註</span> <span>尾盤湧入＝零星個股、無族群性</span></div><p>威盛（+9.86% 尾盤攻漲停）、嘉澤（連接器）、永豐金（金控）尾盤 rank 大進，但彼此無族群關聯，屬個股行為。退出方去噪後（排除鎖漲跌停的量能凍結股）無顯著共同特徵，不硬解讀。</p>
+</table></div><div class="callout c-note"><div class="callout-title"><span class="callout-label">備註</span> <span>尾盤湧入＝零星個股、無族群性</span></div><p>威盛（+9.86% 尾盤攻漲停）、嘉澤（連接器）、永豐金（金控）尾盤 rank 大進，但彼此無族群關聯，屬個股行為。退出方去噪後（排除鎖漲跌停的量能凍結股）無顯著共同特徵，不硬解讀。</p>
 </div><hr>
 <h2 id="s38">🔄 族群盤中同步性</h2>
 <blockquote><p>今日族群級最大轉折時段多落在早盤 09:30 探底（被動元件/晶圓代工同步鎖跌停）與中盤回補，屬開盤正規化 ＋ 主線鎖跌停的機械性同步；核心同步事件（被動/晶圓集體跌停）已在今日判讀與盤中劇本完整敘述，此處不重複出表。</p>
 </blockquote><hr>
 <h2 id="s39">📊 成交集中度變化</h2>
-<div class="tw"><div class="ts"><table><thead>
+<div class="tw"><table class="tb"><thead>
 <tr>
-<th style="text-align:center">時段</th>
-<th style="text-align:center">TOP10%</th>
-<th style="text-align:center">TOP20%</th>
-<th style="text-align:center">檔數</th>
+<th class="txt id" aria-sort="none"><button type="button">時段</button></th>
+<th class="num" aria-sort="none"><button type="button">TOP10%</button></th>
+<th class="num" aria-sort="none"><button type="button">TOP20%</button></th>
+<th class="num" aria-sort="none"><button type="button">檔數</button></th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align:center">09:30</td>
-<td style="text-align:center">33.7</td>
-<td style="text-align:center">46.9</td>
-<td style="text-align:center">1,806</td>
+<td class="txt id">09:30</td>
+<td class="num">33.7</td>
+<td class="num">46.9</td>
+<td class="num">1,806</td>
 </tr>
 <tr>
-<td style="text-align:center">10:00</td>
-<td style="text-align:center">32.3</td>
-<td style="text-align:center">46.2</td>
-<td style="text-align:center">1,843</td>
+<td class="txt id">10:00</td>
+<td class="num">32.3</td>
+<td class="num">46.2</td>
+<td class="num">1,843</td>
 </tr>
 <tr>
-<td style="text-align:center">11:00</td>
-<td style="text-align:center">32.1</td>
-<td style="text-align:center">46.0</td>
-<td style="text-align:center">1,874</td>
+<td class="txt id">11:00</td>
+<td class="num">32.1</td>
+<td class="num">46.0</td>
+<td class="num">1,874</td>
 </tr>
 <tr>
-<td style="text-align:center">12:00</td>
-<td style="text-align:center">31.3</td>
-<td style="text-align:center">45.5</td>
-<td style="text-align:center">1,887</td>
+<td class="txt id">12:00</td>
+<td class="num">31.3</td>
+<td class="num">45.5</td>
+<td class="num">1,887</td>
 </tr>
 <tr>
-<td style="text-align:center">13:00</td>
-<td style="text-align:center">30.4</td>
-<td style="text-align:center">44.5</td>
-<td style="text-align:center">1,893</td>
+<td class="txt id">13:00</td>
+<td class="num">30.4</td>
+<td class="num">44.5</td>
+<td class="num">1,893</td>
 </tr>
 <tr>
-<td style="text-align:center">13:30</td>
-<td style="text-align:center">30.7</td>
-<td style="text-align:center">44.3</td>
-<td style="text-align:center">1,918</td>
+<td class="txt id">13:30</td>
+<td class="num">30.7</td>
+<td class="num">44.3</td>
+<td class="num">1,918</td>
 </tr>
 </tbody>
-</table></div></div><div class="callout c-note"><div class="callout-title"><span class="callout-label">備註</span> <span>集中度緩降＋上漲比回升＝資金擴散</span></div><p>TOP10 佔比由 33.7% 緩降至 30.7%，同時上漲比由 19% 回升至 32%——資金自早盤高度集中（權值＋鎖跌停量灌）向中小抗跌股擴散，屬相對健康的擴散型回補，非少數股拉指數的假普漲。集中度全程落在 20–60% 合理區間。</p>
+</table></div><div class="callout c-note"><div class="callout-title"><span class="callout-label">備註</span> <span>集中度緩降＋上漲比回升＝資金擴散</span></div><p>TOP10 佔比由 33.7% 緩降至 30.7%，同時上漲比由 19% 回升至 32%——資金自早盤高度集中（權值＋鎖跌停量灌）向中小抗跌股擴散，屬相對健康的擴散型回補，非少數股拉指數的假普漲。集中度全程落在 20–60% 合理區間。</p>
 </div><hr>
 <h2 id="s40">📑 留意股與精選個股籌碼細項深析</h2>
 <blockquote><p>⚠️ 紀律：<strong>數據為主，可推測不可猜測。借券賣出就是借券賣出，不代表主力放空。</strong> 本段補本報告其他段落沒有的細項籌碼：法人拆分（含外資自營/自營避險）+ 外資/投信近5日累計、融券 vs 借券賣出 SBL（含近5日趨勢）、借券費率、融資餘額 + 使用率（含近5日趨勢）。<strong>近5日趨勢/累計僅為歷史變化描述，不預測後續。</strong> 不做漲跌預測，不臆測資金背後身分。自營「避險盤佔比」僅在自行與避險同向且部位達門檻時呈現。<br>
