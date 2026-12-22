@@ -2,6 +2,9 @@
 import { describe, expect, it } from 'vitest'
 import { parse, direction, columnKind } from './client/values.js'
 import { render } from './markdown.js'
+import { lineChart, timeline } from './charts.js'
+import { chips, etfGrid, supplier } from './lines.js'
+import { setupFind } from './client/find.js'
 import { stocks, tone } from './crosswalk.js'
 import { setupTables } from './client/tables.js'
 
@@ -206,5 +209,68 @@ describe('說明收合', () => {
   it('條列裡的長口徑括號變成註', () => {
     const root = mount('- 量能 −4.1%（全市場加總口徑，與上表指數成交金額口徑不同，只用於比較）')
     expect(root.querySelector('li .pn').textContent).toContain('只用於比較')
+  })
+})
+
+describe('折線圖', () => {
+  it('依實際時間定位，跨午夜與帶日期都接得上', () => {
+    expect(timeline(['09:00', '09:15', '10:00'])).toEqual([0, 0.25, 1])
+    expect(timeline(['22:00', '12/19 00:00', '02:00'])).toEqual([0, 0.5, 1])
+  })
+  it('缺值斷線、不補點；少於四點不畫', () => {
+    const svg = lineChart({ title: 'x', labels: ['09:00', '09:30', '10:00', '10:30', '11:00'], texts: ['1', '2', '—', '4', '3'] })
+    expect(svg.match(/<path d="([^"]*)"/)[1].match(/M/g)).toHaveLength(2)
+    expect(lineChart({ title: 'x', labels: ['09:00', '09:30', '10:00'], texts: ['1', '2', '3'] })).toBe('')
+  })
+  const table = (head, rows) => `|${head}|\n|${'--|'.repeat(head.split('|').length)}\n${rows.map((r) => `|${r}|\n`).join('')}`
+  const path = table('代碼|名稱|open|09:30|10:00|10:30|11:00|13:30|收盤%|成交(億)', ['6669|緯穎|28|34|33|32|26|10|+4.69|136', '2330|台積電|1|1|1|1|1|1|+3.29|604'])
+  it('排名路徑：列內小圖，點開有大圖；別張表點同一檔也看得到', () => {
+    const root = mount(`${path}\n${table('代碼|名稱|外資約當金額(億)|外資(張)|投信(張)|自營(張)|合計(張)|族群', ['6669|緯穎|−67.24|−4,052|+4,896|+1|+2|伺服器'])}`)
+    const [a, b] = root.querySelectorAll('.tb')
+    expect(a.querySelector('.vz svg')).not.toBeNull()
+    expect(a.querySelector('.vz b').textContent).toBe('10')
+    b.tBodies[0].rows[0].cells[1].click()
+    const sheet = document.querySelector('.r-row')
+    expect(sheet.querySelector('.r-chart .ch').textContent).toContain('34 09:30')
+    expect([...sheet.querySelectorAll('dt')].map((d) => d.textContent)[0]).toBe('外資約當金額(億)')
+  })
+  it('個股軌跡畫圖並收合原表，資料仍在', () => {
+    const root = mount('### 研華（2395）\n\n' + table('時間|名次|漲跌%|收盤價', ['開盤|—|+7.22|832', '09:01|5|+8.38|841', '09:10|12|+6.70|828', '09:15|13|+7.73|836', '10:30|12|+9.92|853']))
+    expect(root.querySelectorAll('.chs[data-code="2395"] .ch')).toHaveLength(2)
+    expect(root.querySelectorAll('details.fold tbody tr')).toHaveLength(5)
+  })
+  it('官方收盤列口徑不同，不連進快照線', () => {
+    const root = mount(table('時段|時間(TW)|上漲比', ['a|22:30|19%', 'b|23:00|40%', 'c|00:00|60%', 'd|05:00|59%', '官方收盤|05:00|80%']))
+    expect(root.querySelector('.ch .e').textContent).toBe('59%')
+  })
+  it('波動度只有最佳與最差，畫區間不畫線', () => {
+    const root = mount(table('代碼|名稱|族群|名次標準差|最佳名次|最差名次|收盤%', ['3045|台灣大|電信|43.1|100|200|−0.78']))
+    expect(root.querySelector('.rg i').getAttribute('style')).toBe('left:50%;right:0%')
+    expect(root.querySelector('svg')).toBeNull()
+  })
+})
+
+describe('密集條列', () => {
+  it('供應鏈條列：摘要列與原文都在，取自己的漲跌', () => {
+    expect(supplier('🟢 **3680 家登**（tier1｜rank 2/27）｜EUV 獨家 | 今日 +2.0%')).toEqual({ code: '3680', name: '家登', about: 'EUV 獨家', when: '今日', move: '+2.0%' })
+    expect(supplier('本報告對應 **2026-12-21** session')).toBeNull()
+    const li = mount('- 🟢 **3680 家登**（tier1｜rank 2/27）｜EUV 獨家 | 今日 −2.0%').querySelector('li.sc')
+    expect(li.querySelector('summary .down').textContent).toBe('−2.0%')
+    expect(li.textContent).toContain('rank 2/27')
+  })
+  it('類股 ETF 單行與不符格式的退路', () => {
+    const line = '**類股 ETF**：' + ['XLC +1.0%', 'XLE +0.5%', 'XLI 0.00%', 'XLK −0.1%', 'IGV −0.2%', 'XLF −2.0%'].join('｜')
+    expect(etfGrid(line).html.match(/<i /g)).toHaveLength(6)
+    expect(etfGrid(line.replace('XLI 0.00%', 'XLI 持平'))).toBeNull()
+  })
+  it('籌碼摘要標資料日', () => expect(chips('**法人（2026-07-08，張）**：外資 -9,366（近5日 1）｜投信 +2,314')).toMatch(/07-08.*−9,366.*\+2,314/))
+  it('找股票', () => {
+    const root = mount('## 甲段\n\n| 代碼 | 名稱 | 收盤% |\n|--|--|--|\n| 2330 | 台積電 | +1 |')
+    const dialog = document.createElement('dialog')
+    dialog.innerHTML = '<input><div class="r-found"></div><ol class="r-toc"></ol>'
+    setupFind(root, dialog)
+    const ask = (v) => { dialog.querySelector('input').value = v; dialog.querySelector('input').dispatchEvent(new Event('input')); return dialog.querySelector('.r-found').textContent }
+    expect(ask('台積')).toContain('甲段')
+    expect(ask('9999')).toContain('沒有')
   })
 })

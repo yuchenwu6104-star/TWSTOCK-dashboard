@@ -69,8 +69,23 @@ function foldSection(blocks) {
   return out
 }
 
+// 美股開頭的長引用：第一行（指數收盤）留著，資料來源與口徑收起來
+function foldLead(blocks) {
+  const { tokens } = blocks[1]
+  const inline = tokens[2]
+  const length = tokens.reduce((n, t) => n + (t.type === 'inline' ? t.content.length : 0), 0)
+  const cut = inline?.content.indexOf('\n') ?? -1
+  if (length < 200 || tokens[1].type !== 'paragraph_open' || cut < 0) return blocks
+  const Token = inline.constructor
+  const first = [tokens[1], Object.assign(new Token('inline', '', 0), inline, { content: inline.content.slice(0, cut), children: [] }), tokens[3]]
+  inline.content = inline.content.slice(cut + 1)
+  const rest = { type: 'fold', tokens: [html(Token, '<details class="fold"><summary><b>資料來源與口徑</b></summary>'), ...tokens, html(Token, '</details>\n')] }
+  return [blocks[0], { type: 'lead', tokens: first }, rest, ...blocks.slice(2)]
+}
+
 // 報告開頭（第一個標題到分隔線或摘要之間）的快照筆數、資料日期，收進「資料新鮮度」
 function foldIntro(blocks) {
+  if (blocks[0]?.type === 'heading_open' && blocks[1]?.type === 'blockquote_open' && !blocks[1].tokens[0].meta) return foldLead(blocks)
   const end = blocks.findIndex((b, i) => i > 0 && (/^(?:hr|heading_open)$/.test(b.type) || b.tokens[0].meta?.type === 'tldr'))
   if (blocks[0]?.type !== 'heading_open' || end < 2) return blocks
   const intro = blocks.slice(1, end)

@@ -38,9 +38,9 @@ export function reportPage({ category, date, html, toc, older, newer, others, po
     body: `<nav class="r-bar">
 <a href="../../../" class="r-back">‹ 首頁</a>
 <span class="r-step">${step(older, '前一份', '‹')}<b>${SHORT[category]} ${dayLabel(date)}</b>${step(newer, '後一份', '›')}</span>
-<button type="button" class="r-tocbtn">目錄</button>
+<button type="button" class="r-tocbtn">🔍 目錄</button>
 </nav>
-<dialog class="r-sheet"><div><header><b>目錄</b><button type="button">關閉</button></header>${list}</div></dialog>
+<dialog class="r-sheet"><div><header><b>目錄</b><button type="button">關閉</button></header><input type="search" placeholder="找股票：代碼或名稱" aria-label="找股票" autocomplete="off"><div class="r-found"></div>${list}</div></dialog>
 <div class="r-layout"><aside>${list}</aside><main>
 <article class="r-doc" data-category="${category}" data-date="${date}">
 ${html}</article>

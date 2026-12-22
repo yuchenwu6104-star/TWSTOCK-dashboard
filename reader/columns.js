@@ -6,6 +6,8 @@ import { clean, isCodeHeader, isNameHeader } from './client/values.js'
 //   lead  手機上優先顯示的欄位，依重要性排列；放不下時從後面捨去
 //   id    每列的主體欄位，預設是第一欄
 //   sub   手機上以小字放在主體下方的欄位
+//   bars  要畫長條的欄位，依絕對值比長短
+//   hide  手機上不顯示的欄位（已經畫成圖）
 //   tail  放不進手機時，接在小字後面的欄位（取第一個放不下的）
 export const RULES = [
   { has: /美股訊號/, lead: [/台股今日實際/] },
@@ -16,6 +18,10 @@ export const RULES = [
   { has: /有量\//, lead: [/漲跌%/, /Δ名次/, /成交/] },
   { has: /YTD%.*近/, lead: [/近5日/, /近20日/, /YTD/] },
   { has: /融資Δ/, lead: [/融資Δ/, /漲跌%/, /融資餘/] },
+  { has: /外資約當金額.*投信約當金額/, lead: [/^外資約當/, /^投信約當/], bars: /約當金額/ },
+  { has: /(?:外資|投信)約當金額/, lead: [/約當金額/, /漲跌%/], bars: /約當金額/ },
+  { has: /融資增減約當/, lead: [/約當市值/, /融資Δ/, /融資餘/], bars: /約當市值/ },
+  { has: /佔全市場減少%/, bars: /佔全市場減少%/ },
   { has: /外資.*投信|投信.*外資/, lead: [/^外資(?!持股)/, /^投信/, /漲跌%/] },
   { has: /名次標準差/, lead: [/標準差/, /最佳/, /最差/] },
   { has: /最大轉折/, lead: [/最大轉折/, /名次變化/, /改善/] },
@@ -91,10 +97,10 @@ function measure(header, cells, kind) {
 }
 
 // headers、columns[c] = 該欄每格文字、kinds[c] = values.js 的欄位型別
-// special = quadrantRule() 的結果，優先於 RULES
-// 回傳 { id, sub, tail, bar, cols: [{ level: 's'|'m'|'l'|'x', long, wrap }], hidden: { s, m, l } }
+// special = 指定規則，優先於 RULES；reserve = 列內圖要佔的寬度
+// 回傳 { id, sub, tail, bars, cols: [{ level: 's'|'m'|'l'|'x', long, wrap }], hidden: { s, m, l } }
 // level 是「從哪個級距開始顯示」，x 只出現在點開的完整資料裡
-export function plan(headers, columns, kinds, special) {
+export function plan(headers, columns, kinds, special, reserve = 0) {
   const names = headers.map(clean)
   const rule = special || RULES.find((r) => r.has.test(names.join('|'))) || {}
   const find = (re) => (re ? names.findIndex((n) => re.test(n)) : -1)
@@ -116,18 +122,18 @@ export function plan(headers, columns, kinds, special) {
   const all = names.map((_, c) => c)
   const score = (c) => (SCORES.find(([, re]) => re.test(names[c])) || [OTHER])[0]
   const rest = all.filter((c) => c !== id && c !== sub)
-  const byScore = rest.filter((c) => !cols[c].long)
+  const byScore = rest.filter((c) => !cols[c].long && !rule.hide?.test(names[c]))
     .sort((a, b) => score(b) - score(a) || (score(a) === 10 ? b - a : a - b))
   const lead = (rule.lead || []).map((re) => rest.find((c) => re.test(names[c]))).filter((c) => c !== undefined)
 
   // 手機上主體欄可以折成兩行，讓位給數字欄
   const width = (c, tier) => (c === id && tier === 's' ? Math.min(cols[c].width(tier), 4.8 * EM + TIERS.s.pad) : cols[c].width(tier))
   const need = (list, tier) => list.reduce((sum, c) => sum + width(c, tier), 0)
-  const fits = (list, tier) => need(list, tier) + (list.length < all.length ? ARROW_WIDTH : 0) <= TIERS[tier].width
+  const fits = (list, tier) => need(list, tier) + (list.length < all.length ? ARROW_WIDTH : 0) <= TIERS[tier].width - reserve
 
   let shown = [id]
   const allWidth = cols.reduce((sum, c) => sum + c.width('s'), 0)
-  if (allWidth <= TIERS.s.width && (all.length <= 3 || !cols.some((c) => c.long))) {
+  if (!rule.hide && allWidth <= TIERS.s.width && (all.length <= 3 || !cols.some((c) => c.long))) {
     shown = all
     sub = -1
   } else {
@@ -135,7 +141,7 @@ export function plan(headers, columns, kinds, special) {
       if (shown.length <= MAX_VALUES && fits([...shown, c], 's')) shown.push(c)
     }
     // 全是長文字的表至少放一欄，否則只剩主體看不出內容
-    if (shown.length === 1 && rest.length) shown.push(lead[0] ?? rest[0])
+    if (shown.length === 1 && rest.length && !reserve) shown.push(lead[0] ?? rest[0])
   }
   for (const c of shown) cols[c].level = 's'
 
@@ -147,9 +153,10 @@ export function plan(headers, columns, kinds, special) {
       cols[c].level = tier
     }
   }
-  const bars = rest.filter((c) => kinds[c] === 'num' && BAR.test(names[c]))
-  const bar = columns[0].length > 2 ? bars.find((c) => cols[c].level === 's') ?? bars[0] ?? -1 : -1
+  const numeric = columns[0].length > 2 ? rest.filter((c) => kinds[c] === 'num') : []
+  const ratios = numeric.filter((c) => BAR.test(names[c]))
+  const bars = rule.bars ? numeric.filter((c) => rule.bars.test(names[c])) : [ratios.find((c) => cols[c].level === 's') ?? ratios[0]].filter((c) => c >= 0)
   const tail = (rule.tail || []).map(find).find((c) => c >= 0 && cols[c].level !== 's') ?? -1
   const hiddenAt = (levels) => cols.some((c) => !levels.includes(c.level))
-  return { id, sub, tail, bar, cols, hidden: { s: hiddenAt('s'), m: hiddenAt('sm'), l: hiddenAt('sml') } }
+  return { id, sub, tail, bars, cols, hidden: { s: hiddenAt('s'), m: hiddenAt('sm'), l: hiddenAt('sml') } }
 }

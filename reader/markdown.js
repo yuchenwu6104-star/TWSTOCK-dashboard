@@ -2,6 +2,8 @@ import MarkdownIt from 'markdown-it'
 import { columnKind, direction, isCodeHeader, isNameHeader, parse } from './client/values.js'
 import { plan, quadrantRule } from './columns.js'
 import { isCrosswalk, crosswalk } from './crosswalk.js'
+import { chips, etfGrid, supplier, supplierSummary } from './lines.js'
+import { rowVisual, tableChart } from './visuals.js'
 import { foldNotes } from './notes.js'
 
 // html:false → 報告裡的 <ticker>、<NA> 會照字面顯示，也不會執行任何內嵌 HTML
@@ -84,7 +86,7 @@ function readTable(tokens, start) {
   for (; tokens[i].type !== 'table_close'; i++) {
     if (tokens[i].type === 'tr_open') rows.push({ cells: [] })
     if (tokens[i].type === 'tr_close') rows.at(-1).close = tokens[i]
-    if (/^t[hd]_open$/.test(tokens[i].type)) rows.at(-1).cells.push({ open: tokens[i], inline: tokens[i + 1] })
+    if (/^t[hd]_open$/.test(tokens[i].type)) rows.at(-1).cells.push({ open: tokens[i], inline: tokens[i + 1], close: tokens[i + 2] })
   }
   return { head: rows[0], body: rows.slice(1), end: i }
 }
@@ -113,9 +115,11 @@ function layoutTable(tokens, start, { category, date, used }) {
   const parsed = headers.map((h, c) => texts[c].map((t) => parse(t, date, h)))
   const kinds = headers.map((h, c) => columnKind(h, parsed[c]))
   const { heading, note } = sectionOf(tokens, start)
-  const { id, sub, tail, bar, cols, hidden } = plan(headers, texts, kinds, quadrantRule(heading, note, headers, used))
-  // 滿格至少代表 1 倍，量縮的表才看得出離常態多遠
-  const full = bar < 0 ? 0 : Math.max(1, ...parsed[bar].map((p) => (p.kind === 'num' ? p.value : 0)))
+  const visual = rowVisual(headers, texts)
+  const { id, sub, tail, bars, cols, hidden } = plan(headers, texts, kinds, visual?.rule || quadrantRule(heading, note, headers, used), visual?.reserve)
+  // 倍數滿格至少代表 1 倍，量縮的表才看得出離常態多遠；金額類的幾欄共用同一把尺
+  const size = (c, r) => (parsed[c][r].kind === 'num' ? Math.abs(parsed[c][r].value) : 0)
+  const full = Math.max(bars.some((c) => /量比|相對市場/.test(headers[c])) ? 1 : 0, ...bars.flatMap((c) => body.map((_, r) => size(c, r))))
 
   const cls = cols.map((col, c) => [
     kinds[c] === 'num' ? 'num' : col.long ? 'long' : 'txt', col.wrap && 'wrap', col.level !== 's' && col.level, c === id && 'id',
@@ -133,22 +137,28 @@ function layoutTable(tokens, start, { category, date, used }) {
 
   // 只有一兩列又放不下的統計表（例：漲跌分布）在手機上直接轉成直式，不必點開
   const stock = isCodeHeader(headers[0]) || isNameHeader(headers[0])
-  const flip = hidden.s && body.length > 0 && body.length <= 2 && !stock && !cols.some((c) => c.long)
+  const flip = !visual && hidden.s && body.length > 0 && body.length <= 2 && !stock && !cols.some((c) => c.long)
   const extra = []
   if (flip) {
-    const line = (c) => `<tr><th>${esc(headers[c])}</th>${body.map((r) =>
-      `<td class="${r.cells[c].open.attrGet('class').replace(/\b(?:wrap|[mlx]|id)\b/g, '').trim()}">${md.renderer.render(r.cells[c].inline.children, md.options, {})}</td>`).join('')}</tr>`
+    // 漲跌分布：直式再加長條就是直方圖
+    const spread = /^分布/.test(headers[0]) ? body.map((_, r) => Math.max(...headers.map((_, c) => (c ? size(c, r) : 0)))) : []
+    const cell = (c, r) => {
+      const html = md.renderer.render(body[r].cells[c].inline.children, md.options, {})
+      return c && spread[r] && parsed[c][r].kind === 'num' ? `<span class="bar" style="--w:${Math.round((size(c, r) / spread[r]) * 100)}%">${html}</span>` : html
+    }
+    const line = (c) => `<tr><th>${esc(headers[c])}</th>${body.map((r, i) =>
+      `<td class="${r.cells[c].open.attrGet('class').replace(/\b(?:wrap|[mlx]|id)\b/g, '').trim()}">${cell(c, i)}</td>`).join('')}</tr>`
     extra.push(raw(`<table class="flip"><tbody>${headers.map((_, c) => line(c)).join('')}</tbody></table>`, 'html_block'))
   }
 
   body.forEach((row, r) => row.cells.forEach(({ inline }, c) => {
     if (cols[c].long && hidden.s) inline.children = [raw('<div class="cl">'), ...inline.children, raw('</div>')]
-    if (c === bar && parsed[c][r].kind === 'num') {
-      inline.children = [raw(`<span class="bar" style="--w:${Math.round((parsed[c][r].value / full) * 100)}%">`), ...inline.children, raw('</span>')]
+    if (full && bars.includes(c) && parsed[c][r].kind === 'num') {
+      inline.children = [raw(`<span class="bar" style="--w:${Math.round((size(c, r) / full) * 100)}%">`), ...inline.children, raw('</span>')]
     }
     if (c === id && sub >= 0 && texts[sub][r]) {
       const unit = tail < 0 ? '' : /[(（](.+)[)）]/.exec(headers[tail])?.[1] || ''
-      const more = tail < 0 || !texts[tail][r] ? '' : `<i> · ${esc(texts[tail][r])}${esc(unit)}</i>`
+      const more = tail < 0 || parsed[tail][r].kind === 'empty' ? '' : `<i> · ${esc(texts[tail][r])}${esc(unit)}</i>`
       inline.children.push(raw(`<small>${esc(texts[sub][r])}${more}</small>`))
     }
   }))
@@ -156,9 +166,23 @@ function layoutTable(tokens, start, { category, date, used }) {
     head.close.meta = '<th class="go"></th>'
     body.forEach((row, r) => { row.close.meta = `<td class="go"><button type="button" aria-label="${esc(texts[id][r])} 完整資料"></button></td>` })
   }
+  if (visual) {
+    head.cells[id].close.meta = `<th class="vz">${visual.head}</th>`
+    body.forEach((row, r) => {
+      const big = visual.big(r)
+      row.cells[id].close.meta = `<td class="vz">${visual.cell(r)}${big ? `<template>${big}</template>` : ''}</td>`
+    })
+  }
   const flags = ['s', 'm', 'l'].filter((t) => hidden[t]).map((t) => `h${t}`)
   tokens[start].meta = ['tw', ...(flip ? ['flips'] : []), ...flags].join(' ')
   tokens.splice(end, 1, tokens[end], ...extra, raw('</div>', 'html_block'))
+
+  const chart = body.length > 3 && tableChart(headers, texts)
+  if (!chart) return
+  if (chart.fold) tokens.splice(end + extra.length + 2, 0, raw('</details>', 'html_block'))
+  const code = /(?:^|\D)(\d{4,6}[A-Z]?)(?:\D|$)/.exec(heading)?.[1]
+  const figure = code ? chart.html.replace('<div', `<div data-code="${code}"`) : chart.html
+  tokens.splice(start, 0, raw(figure + (chart.fold ? `<details class="fold"><summary><b>逐時數字</b> ${body.length} 列</summary>` : ''), 'html_block'))
 }
 
 md.core.ruler.after('inline', 'parens', ({ tokens }) => {
@@ -166,8 +190,31 @@ md.core.ruler.after('inline', 'parens', ({ tokens }) => {
     if (t.type === 'inline' && t.meta?.paren) t.children.push(raw(`<details class="pn"><summary>註</summary>${esc(t.meta.paren)}</details>`))
   }
 })
-md.core.ruler.after('parens', 'tables', ({ tokens, env }) => {
-  for (let i = 0; i < tokens.length; i++) if (tokens[i].type === 'table_open') layoutTable(tokens, i, env)
+md.core.ruler.after('parens', 'lines', ({ tokens }) => {
+  tokens.forEach((t, i) => {
+    if (t.type !== 'inline') return
+    const grid = /類股 ETF/.test(t.content) && etfGrid(t.content)
+    if (grid) t.children = [raw(`<strong>${esc(grid.title)}</strong>${grid.html}`)]
+    // hidden = 緊密條列，外層沒有 <p>，才能放 <details>
+    const s = tokens[i - 1]?.hidden && tokens[i - 2]?.type === 'list_item_open' && supplier(t.content)
+    if (!s) return
+    tokens[i - 2].attrSet('class', 'sc')
+    t.children = [raw(`<details>${supplierSummary(s)}`), ...tint(t.children), raw('</details>')]
+  })
+  // 籌碼細項：一檔一行，點開看原文
+  for (let i = tokens.length - 4; i >= 0; i--) {
+    if (tokens[i].type !== 'heading_open' || tokens[i].level || tokens[i + 3].type !== 'bullet_list_open') continue
+    const brief = chips(tokens.slice(i + 4).find((t) => t.type === 'inline')?.content || '')
+    if (!brief) continue
+    let end = i + 3
+    while (tokens[end].type !== 'bullet_list_close' || tokens[end].level !== 0) end++
+    tokens.splice(end + 1, 0, raw('</details>', 'html_block'))
+    tokens.splice(i + 3, 0, raw(`${brief}</summary>`, 'html_block'))
+    tokens.splice(i, 0, raw('<details class="cr"><summary>', 'html_block'))
+  }
+})
+md.core.ruler.after('lines', 'tables', ({ tokens, env }) => {
+  for (let i = 0; i < tokens.length; i++) if (tokens[i].type === 'table_open' && !tokens[i].meta) layoutTable(tokens, i, env)
 })
 
 const R = md.renderer.rules
@@ -183,6 +230,8 @@ R.blockquote_open = (t, i) => {
 }
 R.blockquote_close = (t, i) => (t[i].meta ? (t[i].meta.fold ? '</details>' : '</div>') : '</blockquote>')
 R.table_open = (t, i) => `<div class="${t[i].meta}"><table class="tb">`
+R.td_close = (t, i) => `</td>${t[i].meta || ''}`
+R.th_close = (t, i) => `</th>${t[i].meta || ''}`
 R.table_close = () => '</table>'
 R.tr_close = (t, i) => `${t[i].meta || ''}</tr>\n`
 R.link_open = (t, i, opts, env, self) => {
