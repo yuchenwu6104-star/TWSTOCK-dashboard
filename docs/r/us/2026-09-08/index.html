@@ -138,7 +138,6 @@
 <p><strong>尾盤翻轉偵測</strong>：市值 &gt;5B、尾兩輪 vs 盤中主體反向且差幅 &gt;1.5pp 的個股 <strong>0 檔</strong>。數據顯示今日沒有尾盤方向翻轉，收盤姿態與盤中一致。</p>
 <hr>
 <h2 id="s4">🌡️ 市場體溫</h2>
-<p><strong>收盤輪全樣本 6,909 檔</strong>：上漲 2,240 ／ 下跌 3,830 ／ 平盤 839；均漲跌 <strong>−0.492%</strong>、中位數 <strong>−0.268%</strong>。</p>
 <blockquote><p>⚠️ 口徑註：上方盤中劇本的「上漲比 35.4%」是<strong>有量樣本</strong>（分母 6,312 檔，排除 volume=0），本節 2,240/6,909 = 32.4% 是<strong>全樣本</strong>（含零量與平盤），兩者天然不同，並列時請以此註為準。</p>
 </blockquote><div class="tw flips hs"><table class="tb"><thead>
 <tr>
@@ -164,7 +163,9 @@
 <td class="num m">479</td>
 <td class="go"><button type="button" aria-label="檔數 完整資料"></button></td></tr>
 </tbody>
-</table><table class="flip"><tbody><tr><th>分布</th><td class="txt">檔數</td></tr><tr><th>&gt;+5%</th><td class="num">327</td></tr><tr><th>+2~5%</th><td class="num">517</td></tr><tr><th>0~+2%</th><td class="num">1,396</td></tr><tr><th>平盤</th><td class="num">839</td></tr><tr><th>−2~0%</th><td class="num">2,148</td></tr><tr><th>−5~−2%</th><td class="num">1,203</td></tr><tr><th>&lt;−5%</th><td class="num">479</td></tr></tbody></table></div><p>（七桶加總 6,909 = 全樣本。跌逾 5% 的 479 檔對上漲逾 5% 的 327 檔，右尾比左尾厚。）</p>
+</table><table class="flip"><tbody><tr><th>分布</th><td class="txt">檔數</td></tr><tr><th>&gt;+5%</th><td class="num">327</td></tr><tr><th>+2~5%</th><td class="num">517</td></tr><tr><th>0~+2%</th><td class="num">1,396</td></tr><tr><th>平盤</th><td class="num">839</td></tr><tr><th>−2~0%</th><td class="num">2,148</td></tr><tr><th>−5~−2%</th><td class="num">1,203</td></tr><tr><th>&lt;−5%</th><td class="num">479</td></tr></tbody></table></div><details class="fold"><summary><b>說明</b></summary><p><strong>收盤輪全樣本 6,909 檔</strong>：上漲 2,240 ／ 下跌 3,830 ／ 平盤 839；均漲跌 <strong>−0.492%</strong>、中位數 <strong>−0.268%</strong>。</p>
+<p>（七桶加總 6,909 = 全樣本。跌逾 5% 的 479 檔對上漲逾 5% 的 327 檔，右尾比左尾厚。）</p>
+</details>
 <h3 id="s5">市值分層</h3>
 <div class="tw hs"><table class="tb"><thead>
 <tr>
@@ -205,7 +206,8 @@
 <td class="num">34.1%</td>
 <td class="go"><button type="button" aria-label="Small &lt;2B 完整資料"></button></td></tr>
 </tbody>
-</table></div><p>另有 1,222 檔無市值資料未分層。四層方向一致（全部收黑、上漲比 31%~36%），沒有大小型股分化；<strong>Large 10-100B 是最弱的一層</strong>（中位數 −0.95%），對應醫療器材/藥廠/區域銀行/軟體集中在這一層。Mega 層 171 檔中位數 −0.67% 但均值只有 −0.50%，觀察到少數超大權值（INTC、AMD、TSLA、TSM、AVGO）把均值拉回。</p>
+</table></div><details class="fold"><summary><b>說明</b></summary><p>另有 1,222 檔無市值資料未分層。四層方向一致（全部收黑、上漲比 31%~36%），沒有大小型股分化；<strong>Large 10-100B 是最弱的一層</strong>（中位數 −0.95%），對應醫療器材/藥廠/區域銀行/軟體集中在這一層。Mega 層 171 檔中位數 −0.67% 但均值只有 −0.50%，觀察到少數超大權值（INTC、AMD、TSLA、TSM、AVGO）把均值拉回。</p>
+</details>
 <hr>
 <h2 id="s6">🏭 族群 Heatmap</h2>
 <blockquote><p>分組來源：<code>ticker_gics.industry</code>（細分產業），族群分析覆蓋 <strong>650 檔</strong>（≥10 檔的產業，以細分產業為樣本）。「均漲跌」為樣本<strong>等權</strong>＝廣度；族群<strong>方向</strong>以類股 ETF（cap-weighted，DB 收盤輪）為準。</p>
@@ -428,7 +430,7 @@
 <td class="num m">766.00</td>
 <td class="num down">−0.54</td>
 <td class="num">27.33</td>
-<td class="num">0.95</td>
+<td class="num"><span class="bar" style="--w:43%">0.95</span></td>
 <td class="num l">—</td>
 <td class="num l">0.59</td>
 <td class="long m"><div class="cl"></div></td>
@@ -439,7 +441,7 @@
 <td class="num m">225.73</td>
 <td class="num down">−2.01</td>
 <td class="num">26.75</td>
-<td class="num">0.89</td>
+<td class="num"><span class="bar" style="--w:40%">0.89</span></td>
 <td class="num l">5,440.1</td>
 <td class="num l">3.85</td>
 <td class="long m"><div class="cl"></div></td>
@@ -450,7 +452,7 @@
 <td class="num m">1,000.26</td>
 <td class="num down">−1.61</td>
 <td class="num">26.62</td>
-<td class="num">0.98</td>
+<td class="num"><span class="bar" style="--w:45%">0.98</span></td>
 <td class="num l">1,129.7</td>
 <td class="num l">4.27</td>
 <td class="long m"><div class="cl"></div></td>
@@ -461,7 +463,7 @@
 <td class="num m">1,737.99</td>
 <td class="num down">−0.12</td>
 <td class="num">19.50</td>
-<td class="num">0.79</td>
+<td class="num"><span class="bar" style="--w:36%">0.79</span></td>
 <td class="num l">254.5</td>
 <td class="num l">4.23</td>
 <td class="long m"><div class="cl">⚡成交額/市值 7.66%</div></td>
@@ -472,7 +474,7 @@
 <td class="num m">718.36</td>
 <td class="num down">−0.08</td>
 <td class="num">19.05</td>
-<td class="num">0.86</td>
+<td class="num"><span class="bar" style="--w:39%">0.86</span></td>
 <td class="num l">—</td>
 <td class="num l">0.88</td>
 <td class="long m"><div class="cl"></div></td>
@@ -483,7 +485,7 @@
 <td class="num m">368.16</td>
 <td class="num up">+3.98</td>
 <td class="num">18.40</td>
-<td class="num">0.97</td>
+<td class="num"><span class="bar" style="--w:44%">0.97</span></td>
 <td class="num l">1,454.1</td>
 <td class="num l">4.01</td>
 <td class="long m"><div class="cl"></div></td>
@@ -494,7 +496,7 @@
 <td class="num m">104.47</td>
 <td class="num up">+9.05</td>
 <td class="num">14.31</td>
-<td class="num">1.82</td>
+<td class="num"><span class="bar" style="--w:83%">1.82</span></td>
 <td class="num l">548.8</td>
 <td class="num l">5.99</td>
 <td class="long m"><div class="cl"></div></td>
@@ -505,7 +507,7 @@
 <td class="num m">505.74</td>
 <td class="num up">+5.90</td>
 <td class="num">13.81</td>
-<td class="num">1.82</td>
+<td class="num"><span class="bar" style="--w:83%">1.82</span></td>
 <td class="num l">825.6</td>
 <td class="num l">5.40</td>
 <td class="long m"><div class="cl"></div></td>
@@ -516,7 +518,7 @@
 <td class="num m">153.47</td>
 <td class="num up">+3.73</td>
 <td class="num">12.76</td>
-<td class="num">1.25</td>
+<td class="num"><span class="bar" style="--w:57%">1.25</span></td>
 <td class="num l">2,023.0</td>
 <td class="num l">6.57</td>
 <td class="long m"><div class="cl"></div></td>
@@ -527,7 +529,7 @@
 <td class="num m">613.48</td>
 <td class="num down">−0.53</td>
 <td class="num">11.19</td>
-<td class="num">1.08</td>
+<td class="num"><span class="bar" style="--w:49%">1.08</span></td>
 <td class="num l">1,562.8</td>
 <td class="num l">2.44</td>
 <td class="long m"><div class="cl"></div></td>
@@ -538,7 +540,7 @@
 <td class="num m">316.22</td>
 <td class="num down">−1.17</td>
 <td class="num">11.01</td>
-<td class="num">0.85</td>
+<td class="num"><span class="bar" style="--w:39%">0.85</span></td>
 <td class="num l">4,615.0</td>
 <td class="num l">1.81</td>
 <td class="long m"><div class="cl"></div></td>
@@ -549,7 +551,7 @@
 <td class="num m">368.56</td>
 <td class="num up">+2.98</td>
 <td class="num">10.97</td>
-<td class="num">0.86</td>
+<td class="num"><span class="bar" style="--w:39%">0.86</span></td>
 <td class="num l">1,753.5</td>
 <td class="num l">2.78</td>
 <td class="long m"><div class="cl"></div></td>
@@ -560,7 +562,7 @@
 <td class="num m">493.95</td>
 <td class="num down">−1.15</td>
 <td class="num">9.09</td>
-<td class="num">0.87</td>
+<td class="num"><span class="bar" style="--w:40%">0.87</span></td>
 <td class="num l">3,667.8</td>
 <td class="num l">1.01</td>
 <td class="long m"><div class="cl"></div></td>
@@ -571,7 +573,7 @@
 <td class="num m">277.17</td>
 <td class="num up">+9.61</td>
 <td class="num">7.57</td>
-<td class="num"><strong>2.20</strong></td>
+<td class="num"><span class="bar" style="--w:100%"><strong>2.20</strong></span></td>
 <td class="num l">81.6</td>
 <td class="num l">9.51</td>
 <td class="long m"><div class="cl">⚡量能異常放大、⚡成交額/市值 9.27%</div></td>
@@ -582,7 +584,7 @@
 <td class="num m">338.36</td>
 <td class="num down">−0.03</td>
 <td class="num">7.48</td>
-<td class="num">0.90</td>
+<td class="num"><span class="bar" style="--w:41%">0.90</span></td>
 <td class="num l">4,138.1</td>
 <td class="num l">1.90</td>
 <td class="long m"><div class="cl"></div></td>
@@ -1307,7 +1309,8 @@
 <td class="txt wrap m">開低走高 ✅</td>
 <td class="go"><button type="button" aria-label="GOOGL 完整資料"></button></td></tr>
 </tbody>
-</table></div><p>（開盤 chg 取 RTH 首輪 21:30 的 last_price vs 前收；末輪 chg 為 04:00 RTH 末輪，AMD 04:00 為 +5.85%、收盤集合競價後 +5.90%，其餘 23 檔與收盤表一致。）</p>
+</table></div><details class="fold"><summary><b>說明</b></summary><p>（開盤 chg 取 RTH 首輪 21:30 的 last_price vs 前收；末輪 chg 為 04:00 RTH 末輪，AMD 04:00 為 +5.85%、收盤集合競價後 +5.90%，其餘 23 檔與收盤表一致。）</p>
+</details>
 <p><strong>分類統計（24 檔）</strong>：開高走低 6（QCOM、NVDA、KLAC、MU、MRVL、SNDK）／開低走高 1（GOOGL）／持續走強 5（LRCX、TSLA、AMAT、ASML、MSFT）／持續走弱 4（COIN、PLTR、AAPL、META）／區間震盪 8。</p>
 <p><strong>台股連動差異</strong>：開高走低的 6 檔裡有 4 檔是記憶體/GPU/ASIC（NVDA、MU、SNDK、MRVL）——這些是台股 AI 伺服器鏈與記憶體鏈最直接的 driver，<strong>開高走低對隔日台股的含義是「開盤追高後可能被賣」</strong>，與 LRCX/AMAT 持續走強（設備鏈可預期較穩的開盤）不同。</p>
 <hr>
@@ -1329,7 +1332,7 @@
 <td class="num m">368.16</td>
 <td class="num up"><strong>+3.98</strong></td>
 <td class="num">18.40</td>
-<td class="num">0.97</td>
+<td class="num"><span class="bar" style="--w:80%">0.97</span></td>
 <td class="txt m">↑</td>
 <td class="go"><button type="button" aria-label="TSLA 完整資料"></button></td></tr>
 <tr>
@@ -1337,7 +1340,7 @@
 <td class="num m">613.48</td>
 <td class="num down">−0.53</td>
 <td class="num">11.19</td>
-<td class="num">1.08</td>
+<td class="num"><span class="bar" style="--w:89%">1.08</span></td>
 <td class="txt m">↓</td>
 <td class="go"><button type="button" aria-label="META 完整資料"></button></td></tr>
 <tr>
@@ -1345,7 +1348,7 @@
 <td class="num m">316.22</td>
 <td class="num down">−1.17</td>
 <td class="num">11.01</td>
-<td class="num">0.85</td>
+<td class="num"><span class="bar" style="--w:70%">0.85</span></td>
 <td class="txt m">↓</td>
 <td class="go"><button type="button" aria-label="AAPL 完整資料"></button></td></tr>
 <tr>
@@ -1353,7 +1356,7 @@
 <td class="num m">493.95</td>
 <td class="num down">−1.15</td>
 <td class="num">9.09</td>
-<td class="num">0.87</td>
+<td class="num"><span class="bar" style="--w:72%">0.87</span></td>
 <td class="txt m">↑</td>
 <td class="go"><button type="button" aria-label="MSFT 完整資料"></button></td></tr>
 <tr>
@@ -1361,7 +1364,7 @@
 <td class="num m">338.36</td>
 <td class="num down">−0.03</td>
 <td class="num">7.48</td>
-<td class="num">0.90</td>
+<td class="num"><span class="bar" style="--w:74%">0.90</span></td>
 <td class="txt m">↑</td>
 <td class="go"><button type="button" aria-label="GOOGL 完整資料"></button></td></tr>
 <tr>
@@ -1369,7 +1372,7 @@
 <td class="num m">256.97</td>
 <td class="num down">−0.60</td>
 <td class="num">7.27</td>
-<td class="num">0.89</td>
+<td class="num"><span class="bar" style="--w:74%">0.89</span></td>
 <td class="txt m">↑</td>
 <td class="go"><button type="button" aria-label="AMZN 完整資料"></button></td></tr>
 <tr>
@@ -1377,7 +1380,7 @@
 <td class="num m">170.30</td>
 <td class="num down">−2.31</td>
 <td class="num">4.12</td>
-<td class="num">0.77</td>
+<td class="num"><span class="bar" style="--w:64%">0.77</span></td>
 <td class="txt m">↓</td>
 <td class="go"><button type="button" aria-label="PLTR 完整資料"></button></td></tr>
 <tr>
@@ -1385,7 +1388,7 @@
 <td class="num m">76.77</td>
 <td class="num down">−1.89</td>
 <td class="num">2.57</td>
-<td class="num">1.21</td>
+<td class="num"><span class="bar" style="--w:100%">1.21</span></td>
 <td class="txt m">↓</td>
 <td class="go"><button type="button" aria-label="NFLX 完整資料"></button></td></tr>
 <tr>
@@ -1393,7 +1396,7 @@
 <td class="num m">210.02</td>
 <td class="num down">−1.45</td>
 <td class="num">1.53</td>
-<td class="num">0.57</td>
+<td class="num"><span class="bar" style="--w:47%">0.57</span></td>
 <td class="txt m">↑</td>
 <td class="go"><button type="button" aria-label="CRWD 完整資料"></button></td></tr>
 <tr>
@@ -1401,7 +1404,7 @@
 <td class="num m">178.94</td>
 <td class="num down"><strong>−3.09</strong></td>
 <td class="num">1.07</td>
-<td class="num">0.64</td>
+<td class="num"><span class="bar" style="--w:53%">0.64</span></td>
 <td class="txt m">↓</td>
 <td class="go"><button type="button" aria-label="COIN 完整資料"></button></td></tr>
 </tbody>
@@ -1435,7 +1438,7 @@
 <td class="num up">+18.75</td>
 <td class="num">1.01</td>
 <td class="num m">30.0</td>
-<td class="num">1.90</td>
+<td class="num"><span class="bar" style="--w:63%">1.90</span></td>
 <td class="long m"><div class="cl">✅ 臨床：mosliciguat PH-ILD Phase 2 PHocus 數據 9/8 於 ERS 發表，同日 Wells Fargo 醫療會議</div></td>
 <td class="go"><button type="button" aria-label="ROIV 完整資料"></button></td></tr>
 <tr>
@@ -1444,7 +1447,7 @@
 <td class="num up">+12.62</td>
 <td class="num">0.54</td>
 <td class="num m">14.9</td>
-<td class="num"><strong>2.32</strong> ⚡</td>
+<td class="num"><span class="bar" style="--w:77%"><strong>2.32</strong> ⚡</span></td>
 <td class="long m"><div class="cl">⚠️ 板塊聯動：AI 雲端基礎設施同步噴出（CRWV/NBIS/HPE），已跑中性 query 無個別頭條</div></td>
 <td class="go"><button type="button" aria-label="DOCN 完整資料"></button></td></tr>
 <tr>
@@ -1453,7 +1456,7 @@
 <td class="num up">+11.72</td>
 <td class="num">5.06</td>
 <td class="num m">55.1</td>
-<td class="num"><strong>3.01</strong> ⚡</td>
+<td class="num"><span class="bar" style="--w:100%"><strong>3.01</strong> ⚡</span></td>
 <td class="long m"><div class="cl">⚠️ 板塊聯動：AI 基礎設施交易重燃（8/11 財報 backlog $104B 為背景），9/8 無新公告</div></td>
 <td class="go"><button type="button" aria-label="CRWV 完整資料"></button></td></tr>
 <tr>
@@ -1462,7 +1465,7 @@
 <td class="num up">+11.16</td>
 <td class="num">0.27</td>
 <td class="num m">9.6</td>
-<td class="num">1.84</td>
+<td class="num"><span class="bar" style="--w:61%">1.84</span></td>
 <td class="long m"><div class="cl">⚠️ 板塊聯動：光通訊/測試（LITE/COHR/CIEN 同日 <span class="up">+6%</span>~+11%，QCOM–AWS 1.6T 光連接協議為一階事件）</div></td>
 <td class="go"><button type="button" aria-label="VIAV 完整資料"></button></td></tr>
 <tr>
@@ -1471,7 +1474,7 @@
 <td class="num up">+11.04</td>
 <td class="num">7.11</td>
 <td class="num m">87.8</td>
-<td class="num"><strong>2.20</strong> ⚡</td>
+<td class="num"><span class="bar" style="--w:73%"><strong>2.20</strong> ⚡</span></td>
 <td class="long m"><div class="cl">⚠️ 板塊聯動：同上；8/12 財報（FQ4 營收 $1.01B 翻倍、泵浦雷射售罄）為背景，賣空比例 8.2%（8/14 數據）有回補成分</div></td>
 <td class="go"><button type="button" aria-label="LITE 完整資料"></button></td></tr>
 <tr>
@@ -1480,7 +1483,7 @@
 <td class="num up">+9.96</td>
 <td class="num">0.78</td>
 <td class="num m">15.2</td>
-<td class="num"><strong>2.22</strong> ⚡</td>
+<td class="num"><span class="bar" style="--w:74%"><strong>2.22</strong> ⚡</span></td>
 <td class="long m"><div class="cl">✅ 財報後續漲：9/3 公布 FQ2 FY27 營收 $341.9M（YoY <span class="up">+33%</span>）、指引資料中心 <span class="up">+120%</span>——<strong>9/3 公布後第 2 個交易日</strong></div></td>
 <td class="go"><button type="button" aria-label="SMTC 完整資料"></button></td></tr>
 <tr>
@@ -1489,7 +1492,7 @@
 <td class="num up">+9.61</td>
 <td class="num">7.57</td>
 <td class="num m">81.6</td>
-<td class="num"><strong>2.20</strong> ⚡</td>
+<td class="num"><span class="bar" style="--w:73%"><strong>2.20</strong> ⚡</span></td>
 <td class="long m"><div class="cl">✅ 指數納入：獲選加入 S&amp;P 500，<strong>9/21 生效</strong>；AI 電力題材</div></td>
 <td class="go"><button type="button" aria-label="BE 完整資料"></button></td></tr>
 <tr>
@@ -1498,7 +1501,7 @@
 <td class="num up">+9.05</td>
 <td class="num">14.31</td>
 <td class="num m">548.8</td>
-<td class="num">1.82</td>
+<td class="num"><span class="bar" style="--w:60%">1.82</span></td>
 <td class="long m"><div class="cl">✅ 三重催化：DigiTimes 傳 10 月 CPU 再漲價約 10%（年內第三次）；Northland 升評 Outperform、目標 $120；Intel Foundry + ASML High-NA EUV 累計處理逾 100 萬片晶圓</div></td>
 <td class="go"><button type="button" aria-label="INTC 完整資料"></button></td></tr>
 <tr>
@@ -1507,7 +1510,7 @@
 <td class="num up">+8.82</td>
 <td class="num">0.19</td>
 <td class="num m">5.5</td>
-<td class="num">1.52</td>
+<td class="num"><span class="bar" style="--w:50%">1.52</span></td>
 <td class="long m"><div class="cl">❓ 已查無 9/8 個別催化（鎢礦；Q2 EPS $0.45 大幅超預期為背景，成交量僅為均量 36%）</div></td>
 <td class="go"><button type="button" aria-label="ALM 完整資料"></button></td></tr>
 <tr>
@@ -1516,7 +1519,7 @@
 <td class="num up">+8.39</td>
 <td class="num">0.02</td>
 <td class="num m">8.7</td>
-<td class="num">0.70</td>
+<td class="num"><span class="bar" style="--w:23%">0.70</span></td>
 <td class="long m"><div class="cl">⚠️ 板塊聯動：油價逼近 $100（南非合成燃料/化工 ADR；成交額/市值僅 0.21%，流動性低，幅度參考性弱）</div></td>
 <td class="go"><button type="button" aria-label="SSL 完整資料"></button></td></tr>
 </tbody>
@@ -1539,7 +1542,7 @@
 <td class="num down"><strong>−13.92</strong></td>
 <td class="num">1.42</td>
 <td class="num m">261.8</td>
-<td class="num"><strong>3.73</strong> ⚡</td>
+<td class="num"><span class="bar" style="--w:100%"><strong>3.73</strong> ⚡</span></td>
 <td class="long m"><div class="cl">✅ 臨床：pelacarsen（Lp(a)）Phase III 未達主要終點，<strong>9/4（週五）公布，9/7 美股休市，9/8 為公布後第 1 個交易日</strong></div></td>
 <td class="go"><button type="button" aria-label="NVS 完整資料"></button></td></tr>
 <tr>
@@ -1548,7 +1551,7 @@
 <td class="num down">−10.71</td>
 <td class="num">2.79</td>
 <td class="num m">92.3</td>
-<td class="num"><strong>2.34</strong> ⚡</td>
+<td class="num"><span class="bar" style="--w:63%"><strong>2.34</strong> ⚡</span></td>
 <td class="long m"><div class="cl">✅ 競爭/併購：SpaceX 宣布自製渦輪葉片/導片鑄件；GE Aerospace 以近 $120 億收購鑄件同業 CPP</div></td>
 <td class="go"><button type="button" aria-label="HWM 完整資料"></button></td></tr>
 <tr>
@@ -1557,7 +1560,7 @@
 <td class="num down">−10.08</td>
 <td class="num">2.59</td>
 <td class="num m">212.6</td>
-<td class="num"><strong>3.12</strong> ⚡</td>
+<td class="num"><span class="bar" style="--w:84%"><strong>3.12</strong> ⚡</span></td>
 <td class="long m"><div class="cl">✅ 臨床 read-through + 降評：Novartis Lp(a) 失敗牽連 Amgen olpasiran；BMO 同日降評至 Market Perform</div></td>
 <td class="go"><button type="button" aria-label="AMGN 完整資料"></button></td></tr>
 <tr>
@@ -1566,7 +1569,7 @@
 <td class="num down">−8.81</td>
 <td class="num">1.66</td>
 <td class="num m">106.0</td>
-<td class="num"><strong>2.57</strong> ⚡</td>
+<td class="num"><span class="bar" style="--w:69%"><strong>2.57</strong> ⚡</span></td>
 <td class="long m"><div class="cl">✅ 財測：CFO 於 Wells Fargo 醫療會議稱周邊血管製造/供應問題延續到 Q4（7/30 曾稱已解決）；Citizens 砍目標價</div></td>
 <td class="go"><button type="button" aria-label="SYK 完整資料"></button></td></tr>
 <tr>
@@ -1575,7 +1578,7 @@
 <td class="num down">−8.31</td>
 <td class="num">0.24</td>
 <td class="num m">11.8</td>
-<td class="num">1.45</td>
+<td class="num"><span class="bar" style="--w:39%">1.45</span></td>
 <td class="long m"><div class="cl">✅ 降評：Wells Fargo 降至 Underweight、目標 $76</div></td>
 <td class="go"><button type="button" aria-label="GDDY 完整資料"></button></td></tr>
 <tr>
@@ -1584,7 +1587,7 @@
 <td class="num down">−7.88</td>
 <td class="num">0.95</td>
 <td class="num m">33.0</td>
-<td class="num">1.97</td>
+<td class="num"><span class="bar" style="--w:53%">1.97</span></td>
 <td class="long m"><div class="cl">❓ 已跑中性 query，無明確個別催化；非必需消費/旅遊同日偏弱（CCL、LVS 接近 52 週低）</div></td>
 <td class="go"><button type="button" aria-label="EXPE 完整資料"></button></td></tr>
 <tr>
@@ -1593,7 +1596,7 @@
 <td class="num down">−7.80</td>
 <td class="num">0.87</td>
 <td class="num m">7.3</td>
-<td class="num">0.88</td>
+<td class="num"><span class="bar" style="--w:24%">0.88</span></td>
 <td class="long m"><div class="cl">✅ 財報後續跌：9/3 盤後公布 FQ2 營收 $410.3M 超預期但 FQ3 指引中值低於共識——<strong>9/3 公布後第 2 個交易日</strong>，成交額/市值 12.0% 為換手極高</div></td>
 <td class="go"><button type="button" aria-label="PATH 完整資料"></button></td></tr>
 <tr>
@@ -1602,7 +1605,7 @@
 <td class="num down">−7.78</td>
 <td class="num">0.43</td>
 <td class="num m">12.5</td>
-<td class="num">1.27</td>
+<td class="num"><span class="bar" style="--w:34%">1.27</span></td>
 <td class="long m"><div class="cl">✅ 財報後續跌：9/3 盤後 FQ1 指引與 ARR 展望低於預期（9/4 <span class="down">−19.98%</span>），9/8 續跌</div></td>
 <td class="go"><button type="button" aria-label="GWRE 完整資料"></button></td></tr>
 <tr>
@@ -1611,7 +1614,7 @@
 <td class="num down">−7.65</td>
 <td class="num">0.00</td>
 <td class="num m">6.7</td>
-<td class="num">1.43</td>
+<td class="num"><span class="bar" style="--w:38%">1.43</span></td>
 <td class="long m"><div class="cl">❓ <strong>資料 artifact 訊號</strong>：成交額/市值僅 0.03%，屬低流動性報價跳動，不視為真實異動</div></td>
 <td class="go"><button type="button" aria-label="MAAS 完整資料"></button></td></tr>
 <tr>
@@ -1620,7 +1623,7 @@
 <td class="num down">−7.57</td>
 <td class="num">1.88</td>
 <td class="num m">172.5</td>
-<td class="num">1.99</td>
+<td class="num"><span class="bar" style="--w:53%">1.99</span></td>
 <td class="long m"><div class="cl">⚠️ 板塊聯動：高本益比軟體/成長股殺盤（CRM <span class="down">−3.88%</span>、NOW <span class="down">−4.98%</span>、INTU <span class="down">−4.14%</span>、ADBE <span class="down">−3.47%</span>），無個別頭條</div></td>
 <td class="go"><button type="button" aria-label="SHOP 完整資料"></button></td></tr>
 </tbody>
@@ -2259,7 +2262,8 @@
 <td class="long l"><div class="cl"><strong>記憶體鏈最大單一事件</strong>：南亞科/華邦電/群聯/力成，公司 8/26 已公告日期</div></td>
 <td class="go"><button type="button" aria-label="9/30（週三，超出 10 天） 完整資料"></button></td></tr>
 </tbody>
-</table></div><p>（未來 10 天內 NDX 100 成分股僅 ADBE 一檔有財報；財報季已近尾聲。）</p>
+</table></div><details class="fold"><summary><b>說明</b></summary><p>（未來 10 天內 NDX 100 成分股僅 ADBE 一檔有財報；財報季已近尾聲。）</p>
+</details>
 <p><strong>🔭 前瞻催化框架</strong>：下一波最關鍵的是 <strong>ORCL 9/10 盤後（TW 9/11 清晨）</strong>——今日 AI 基礎設施（CRWV +11.72%、DOCN +12.62%、LITE +11.04%、BE +9.61%）與 INTC/AMD 的噴出，某種程度是對「CSP/新興雲 capex 未降溫」的提前 positioning；ORCL 若 OCI/RPO 續強，台股 AI 伺服器 ODM（緯穎/廣達/緯創）與光通訊在 9/8 台股重挫後有第二波修復空間；若 capex 指引保守或 RPO 增速放緩，今日美股 AI 基礎設施漲幅有回吐風險、台股伺服器鏈的 9/8 跌勢會被延長。再往後是 <strong>9/11 CPI → 9/16 FOMC</strong>（升息與否）決定整個估值框架。</p>
 <h3 id="s32">經濟數據（未來 7 天，⭐⭐⭐ 事件已逐一查證）</h3>
 <div class="tw hs"><table class="tb"><thead>
@@ -2322,7 +2326,6 @@
 </tbody>
 </table></div><blockquote><p>台股 9/9（週三）開盤前沒有美國重磅數據落地；<strong>9/10 晚 PPI、9/11 晚 CPI</strong> 才是本週的變數，對應台股 9/11（週五）與 9/14（週一）開盤。</p>
 </blockquote><h3 id="s33">⚠️ 特殊訊號 digest</h3>
-<p>（<code>us_signals.ingest</code> 已於 2026-09-09 刷新，掃 89 檔，命中 12 檔）</p>
 <div class="tw"><table class="tb"><thead>
 <tr>
 <th class="txt id" aria-sort="none"><button type="button">Ticker</button></th>
@@ -2405,7 +2408,9 @@
 <td class="long">比例 8.1%、回補 3.9 天（2026-08-14）</td>
 </tr>
 </tbody>
-</table></div><p><strong>判讀</strong>：（1）<strong>LITE 賣空比例 8.2%、回補僅 1.3 天</strong> + 今日 +11.04%、量比 2.20——短期空單回補放大了光通訊的漲幅，台股高速光模組籃子（見 11b-3）跟漲時要注意「美股回補結束後動能衰減」；（2）<strong>INTU 近 14 天有降評</strong> + 今日 −4.14%，是軟體殺盤的個股訊號之一，與台股無連動。賣空數據為 8/14 結算（雙週），已近一個月，幅度僅供方向參考。</p>
+</table></div><details class="fold"><summary><b>說明</b></summary><p>（<code>us_signals.ingest</code> 已於 2026-09-09 刷新，掃 89 檔，命中 12 檔）</p>
+</details>
+<p><strong>判讀</strong>：（1）<strong>LITE 賣空比例 8.2%、回補僅 1.3 天</strong> + 今日 +11.04%、量比 2.20——短期空單回補放大了光通訊的漲幅，台股高速光模組籃子（見 11b-3）跟漲時要注意「美股回補結束後動能衰減」；（2）<strong>INTU 近 14 天有降評</strong> + 今日 −4.14%，是軟體殺盤的個股訊號之一，與台股無連動。賣空數據為 8/14 結算（雙週），已近一個月，幅度僅供方向參考。</p>
 <hr>
 <h2 id="s34">🌐 宏觀交叉指標</h2>
 <div class="tw hs"><table class="tb"><thead>
@@ -2454,7 +2459,8 @@
 <td class="long m"><div class="cl">COIN <span class="down">−3.09%</span>、MSTR <span class="down">−4.40%</span></div></td>
 <td class="go"><button type="button" aria-label="比特幣 完整資料"></button></td></tr>
 </tbody>
-</table></div><p>（VIX 來自 CBOE/Yahoo 歷史資料；10Y、油、金來自 Babypips 9/8 收盤回顧；升息機率來自 CME FedWatch 9/8。）</p>
+</table></div><details class="fold"><summary><b>說明</b></summary><p>（VIX 來自 CBOE/Yahoo 歷史資料；10Y、油、金來自 Babypips 9/8 收盤回顧；升息機率來自 CME FedWatch 9/8。）</p>
+</details>
 <p><strong>台股影響判讀</strong>：VIX 低檔 + DXY 持平 = 不是 risk-off 避險盤，台股不必預期恐慌性開低；但 <strong>10Y 4.80% + 升息機率過半 + 油價近 $100</strong> 是「估值壓力 + 成本通膨」組合，對高本益比科技股（台股設備 PE 對標 41~56x、AI 伺服器 ODM）是持續的逆風，對低 PE 的記憶體製造/代工影響較小。這一組宏觀讀數與 9/4 幾乎相同（10Y 4.78%→4.80%、升息機率 58.7%→53%），台股 9/8 已用重挫反映過一次，<strong>9/9 開盤的邊際變數在個股/族群而非宏觀</strong>。</p>
 <hr>
 <h2 id="s35">🇹🇼 台股開盤行動指引</h2>
@@ -2648,26 +2654,34 @@
 </ul>
 <h3 id="s49">11b-3. 🔵 題材連動（觀察用，非方向斷言）</h3>
 <blockquote><p>此段為題材級鬆散連動（來源：<code>config/us_tw_topic_crosswalk.yaml</code>，status=active），信心 medium/low；tier1/peer 仍以上方為準。美股題材均漲幅取本段收盤輪；台股數字為 <strong>9/8 收盤</strong>（反映 9/4 美股，並非本段反應）。只列美股題材均漲 &gt;2% 的前 4 組。</p>
-</blockquote><p><strong>▌AI 伺服器與新興雲</strong>（美股均 <strong>+5.20%</strong>，11 檔；領漲 CRWV +11.72%、HPE +7.79%、NBIS +7.73%）</p>
+</blockquote><p><strong>▌AI 伺服器與新興雲</strong></p>
+<details class="fold"><summary><b>說明</b></summary><p>（美股均 <strong>+5.20%</strong>，11 檔；領漲 CRWV +11.72%、HPE +7.79%、NBIS +7.73%）</p>
+</details>
 <ul>
 <li>🔵[high] 台股·AI 伺服器組裝：緯穎 <strong>−6.02%</strong>、緯創 −5.33%、微星 −3.79%、華碩 −3.10%（鴻海 −1.76%、創意 +0.42%）</li>
 <li>🔵[high] 台股·EMS 電子代工：台達電子 −2.68%、英業達 −3.18%、台燿 −3.33%、智易 −2.51%</li>
 <li>⚪[medium] 機殼與滑軌：川湖 <strong>−9.96%</strong>、勤誠 −2.83%、營邦 −1.91%；電源供應器：台達電 −2.43%、光寶科 −2.68%</li>
 <li>⚠️ <strong>方向未跟</strong>：美股新興雲/伺服器噴出 +5.2%，台股籃子 9/8 全面重挫——這是台股「先跌」再等本段美股修正，不是連動失效；9/9 觀察是否補漲。</li>
 </ul>
-<p><strong>▌光通訊與互連</strong>（美股均 <strong>+4.43%</strong>，11 檔；領漲 VIAV +11.16%、LITE +11.04%、COHR +7.09%；ALAB −6.94% 反向）</p>
+<p><strong>▌光通訊與互連</strong></p>
+<details class="fold"><summary><b>說明</b></summary><p>（美股均 <strong>+4.43%</strong>，11 檔；領漲 VIAV +11.16%、LITE +11.04%、COHR +7.09%；ALAB −6.94% 反向）</p>
+</details>
 <ul>
 <li>🔵[high] 台股·高速光模組：<strong>穎崴 +10.0%</strong>、聯鈞 +2.54%、波若威 −3.46%、上詮 −5.40%</li>
 <li>🔵[high] 台股·AI 互連元件：貿聯-KY <strong>−6.52%</strong>、信邦 −4.86%、嘉基 −4.40%、瀚荃 −3.24%</li>
 <li>⚠️ 籃子內部方向分歧（穎崴 +10.0% vs 上詮 −5.4%），且美股籃子內 ALAB 也反向——照實記錄，不硬湊利多。</li>
 </ul>
-<p><strong>▌AI 電力與散熱</strong>（美股均 <strong>+4.06%</strong>，7 檔；領漲 BE +9.61%、OKLO +4.99%、NVT +4.20%）</p>
+<p><strong>▌AI 電力與散熱</strong></p>
+<details class="fold"><summary><b>說明</b></summary><p>（美股均 <strong>+4.06%</strong>，7 檔；領漲 BE +9.61%、OKLO +4.99%、NVT +4.20%）</p>
+</details>
 <ul>
 <li>🔵[high] 台股·液冷散熱系統：泰碩 +3.33%、健策 −1.86%、台達電 −2.43%、雙鴻 <strong>−6.94%</strong></li>
 <li>⚪[medium] 氣冷與核心組件：一詮 −3.54%、建準 −2.04%、奇鋐（見 ①a）−4.0%；BBU：順達 −2.42%、AES-KY −1.39%</li>
 <li>⚠️ 美股 AI 電力（BE 納入 S&amp;P 500 為個別事件）與台股散熱籃子在 9/8 反向，屬台股大盤級回檔。</li>
 </ul>
-<p><strong>▌晶圓廠設備龍頭</strong>（美股均 <strong>+3.89%</strong>，6 檔；領漲 GLW +7.58%、ONTO +4.92%、LRCX +4.15%）</p>
+<p><strong>▌晶圓廠設備龍頭</strong></p>
+<details class="fold"><summary><b>說明</b></summary><p>（美股均 <strong>+3.89%</strong>，6 檔；領漲 GLW +7.58%、ONTO +4.92%、LRCX +4.15%）</p>
+</details>
 <ul>
 <li>🔵[high] 台股·晶圓廠設備：世禾 +0.28%、家登 −1.51%、京鼎 −0.88%、辛耘 −2.57%</li>
 <li>🔵[high] 台股·封裝製程機台：<strong>弘塑 +3.13%</strong>、均豪 +3.56%、易發 −0.48%、萬潤 −2.83%</li>
@@ -2703,7 +2717,8 @@
 <hr>
 <h2 id="s53">📌 數據觀察</h2>
 <p><strong>1. NVDA 對二線 spread 由 −1.02pp 擴大到 −5.02pp，龍頭獨弱</strong></p>
-<p>收盤輪 NVDA −2.01%（量比 0.89、無量下跌）對上其餘 13 檔半導體均 +3.01%；INTC +9.05%、AMD +5.90%、設備四檔 +1.82%~+4.15%。14 檔中只有 NVDA 與 MU 收黑，兩檔恰好是成交額前二（$26.75B、$26.62B）。</p>
+<details class="fold"><summary><b>說明</b></summary><p>收盤輪 NVDA −2.01%（量比 0.89、無量下跌）對上其餘 13 檔半導體均 +3.01%；INTC +9.05%、AMD +5.90%、設備四檔 +1.82%~+4.15%。14 檔中只有 NVDA 與 MU 收黑，兩檔恰好是成交額前二（$26.75B、$26.62B）。</p>
+</details>
 <p><strong>2. 指數小跌但廣度極弱，兩者不矛盾</strong></p>
 <p>S&amp;P −0.58%、Nasdaq −0.32% 對上全樣本 6,909 檔僅 2,240 檔上漲（32.4%）、有量樣本上漲比 35.4%、跌逾 5% 有 479 檔 vs 漲逾 5% 有 327 檔；市值四層上漲比全部在 31%~36%。數據顯示權值半導體（SOXX +1.64%）撐住指數，多數個股下跌。</p>
 <p><strong>3. 半導體設備 11 檔 100% 上漲，大型藥廠 14 檔 0% 上漲</strong></p>

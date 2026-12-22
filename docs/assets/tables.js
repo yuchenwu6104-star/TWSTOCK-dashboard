@@ -68,6 +68,7 @@ function createSheet() {
     const ths = cells(tr.closest('table').tHead.rows[0])
     const name = tr.querySelector('.id').cloneNode(true)
     const sub = name.querySelector('small')
+    sub?.querySelector('i')?.remove() // 小字裡附帶的成交額，清單裡本來就有
     const subText = sub?.textContent
     sub?.prepend(' ')
     title.replaceChildren(...name.childNodes)

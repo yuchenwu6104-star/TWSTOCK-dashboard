@@ -121,11 +121,30 @@ a.r-card:hover { border-color: var(--accent); }
 
 .fold { margin: 6px 0 14px; font-size: .86rem; color: var(--dim); }
 .fold summary { padding: 6px 0; cursor: pointer; }
-.fold p { margin: 0 0 8px !important; }
+.r-doc .fold p { margin: 0 0 8px; }
+.pn { display: inline; font-size: .86rem; color: var(--dim); }
+.pn summary { display: inline; padding: 6px; color: var(--accent); cursor: pointer; }
+
+/* 美股對讀：一個訊號一張卡。結論用文字加底色區分，不用紅綠 */
+.xw { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); margin: 12px 0; }
+.xc { --c: var(--c-note); padding: 12px 14px; border: 1px solid var(--line); border-left: 5px solid var(--c); border-radius: 8px; background: var(--panel); font-variant-numeric: tabular-nums; }
+.x-against { --c: var(--c-warning); }
+.x-with { --c: var(--c-tldr); }
+.x-mixed { --c: var(--c-question); }
+.r-doc .xc p { margin: 0; line-height: 1.5; }
+.xc .xv b { display: inline-block; margin-right: 6px; padding: 1px 10px; border-radius: 6px; background: color-mix(in srgb, var(--c) 16%, var(--panel)); color: var(--c); font-size: 1.12rem; }
+.xc .xs { margin-top: 6px !important; font-weight: 600; }
+.xc .xp { font-size: .86rem; color: var(--dim); }
+.r-doc .xc ul { list-style: none; margin: 8px 0 0; padding: 0; border-top: 1px solid var(--line); }
+.r-doc .xc li { display: flex; justify-content: space-between; gap: 14px; margin: 0; padding: 5px 0; line-height: 1.5; }
+.r-doc .xc li + li { border-top: 1px solid var(--line); }
+.xc li b { font-weight: 500; }
+.xc li span:last-child { text-align: right; }
+.xc li.t { font-size: .86rem; color: var(--dim); }
 
 /* 表格：不橫向捲動。欄位依容器寬度分三級顯示（由 columns.js 決定），其餘點列看。
    級距：s < 640px ≤ m < 940px ≤ l；欄位 class m／l 表示從該級距起顯示，x 只在浮動視窗出現 */
-.r-doc { container-type: inline-size; }
+.r-doc { container-type: inline-size; -webkit-tap-highlight-color: transparent; }
 .tw { margin: 12px 0; width: fit-content; max-width: 100%; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
 .tw table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: .875rem; line-height: 1.45; font-variant-numeric: tabular-nums; overflow-wrap: normal; }
 .tw th, .tw td { padding: 9px 10px; text-align: left; white-space: nowrap; border-bottom: 1px solid var(--line); }
@@ -151,9 +170,11 @@ a.r-card:hover { border-color: var(--accent); }
 .tb th[aria-sort='descending'] button::after { content: '↓'; }
 .tw small, .tw .m, .tw .l, .tw .x, .tw .go, .flip { display: none; }
 .tw .go { width: 22px; padding: 0 8px 0 0; }
-.go button { all: unset; display: block; width: 14px; text-align: right; color: var(--dim); }
-.go button::before { content: '›'; font-size: 1.15rem; }
+.go button { all: unset; display: block; width: 14px; text-align: right; color: var(--accent); }
+.go button::before { content: '›'; font-size: 1.3rem; font-weight: 700; }
 .go button:focus-visible { outline: 2px solid var(--accent); }
+.tw .bar { display: block; padding-bottom: 7px; background: linear-gradient(var(--accent), var(--accent)) no-repeat left bottom / var(--w) 5px, linear-gradient(var(--line), var(--line)) no-repeat left bottom / 100% 5px; }
+.tw small i { font-style: normal; }
 .tb tr.on td { background: var(--head); }
 
 @container (width < 640px) {
@@ -167,7 +188,7 @@ a.r-card:hover { border-color: var(--accent); }
   .tw td.long { min-width: 7em; }
   .cl { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
   .hs .go { display: table-cell; }
-  .hs tbody tr { cursor: pointer; }
+  .hs .tb tbody tr { cursor: pointer; }
   .flips .tb { display: none; }
   .flips .flip { display: table; }
 }
@@ -176,12 +197,12 @@ a.r-card:hover { border-color: var(--accent); }
 }
 @container (640px <= width < 940px) {
   .hm .go { display: table-cell; }
-  .hm tbody tr { cursor: pointer; }
+  .hm .tb tbody tr { cursor: pointer; }
 }
 @container (width >= 940px) {
   .tw .l { display: table-cell; }
   .hl .go { display: table-cell; }
-  .hl tbody tr { cursor: pointer; }
+  .hl .tb tbody tr { cursor: pointer; }
 }
 @container (width < 340px) { .tw td.txt { white-space: normal; } }
 /* 320px 等級的小螢幕再縮一點 */

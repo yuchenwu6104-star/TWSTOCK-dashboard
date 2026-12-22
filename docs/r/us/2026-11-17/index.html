@@ -50,7 +50,7 @@
 </ol>
 <hr>
 <h2 id="s3">📖 盤中劇本</h2>
-<p><strong>逐輪廣度</strong>（RTH 盤中列＝快照口徑，上漲比分母排除零量股；最後一列＝官方收盤）</p>
+<p><strong>逐輪廣度</strong></p>
 <div class="tw hs hm"><table class="tb"><thead>
 <tr>
 <th class="txt id" aria-sort="none"><button type="button">時段</button></th>
@@ -151,7 +151,9 @@
 <td class="long l"><div class="cl">＊口徑見下</div></td>
 <td class="go"><button type="button" aria-label="官方收盤 完整資料"></button></td></tr>
 </tbody>
-</table></div><p>＊官方收盤列＝eod_close（有量樣本 6,270 檔）：official 1,699 檔是官方日線收盤，pool 外 4,571 檔是快照價（RTH 末輪成交價，⚠️非官方收盤），兩者混合。</p>
+</table></div><details class="fold"><summary><b>說明</b></summary><p>（RTH 盤中列＝快照口徑，上漲比分母排除零量股；最後一列＝官方收盤）</p>
+<p>＊官方收盤列＝eod_close（有量樣本 6,270 檔）：official 1,699 檔是官方日線收盤，pool 外 4,571 檔是快照價（RTH 末輪成交價，⚠️非官方收盤），兩者混合。</p>
+</details>
 <p><strong>盤型</strong>：全日偏空趨勢——上漲比從未過 40%，23:55 一波急殺（半導體帶頭）後只做弱反彈，04:05 再探全日低點；<strong>尾盤 30 分鐘半導體急拉</strong>（04:30→05:00：INTC +2.95%、AMD +2.68%、KLAC +2.17%、MU +2.06%），但全場上漲比僅由 23.3% 回到 25.0%，屬族群性拉回而非全面翻轉。</p>
 <p>近 3 日 breadth range（排除首輪）：11/13 14.6pp（29.8→44.4）／11/16 11.4pp（21.7→33.1）／今日 17.7pp（21.7 於 04:05 → 39.4 於 22:55）。今日較前兩日寬（+21%／+55%），未達兩日皆寬 50% 的「波動偏高」標準。</p>
 <p><strong>轉折催化股</strong>：</p>
@@ -288,7 +290,8 @@
 <td class="num l">811</td>
 <td class="go"><button type="button" aria-label="全樣本（混合） 完整資料"></button></td></tr>
 </tbody>
-</table></div><p>口徑註：時間軸「官方收盤上漲比 25.0%」是有量樣本（volume&gt;0，6,270 檔）；此處 22.8% 是全樣本（含零量/平盤）。兩口徑下「多數個股下跌」都成立；官方收盤列（中大型股）的上漲比 20.7% 比快照列更低，下跌不是小型股獨有。</p>
+</table></div><details class="fold"><summary><b>說明</b></summary><p>口徑註：時間軸「官方收盤上漲比 25.0%」是有量樣本（volume&gt;0，6,270 檔）；此處 22.8% 是全樣本（含零量/平盤）。兩口徑下「多數個股下跌」都成立；官方收盤列（中大型股）的上漲比 20.7% 比快照列更低，下跌不是小型股獨有。</p>
+</details>
 <div class="tw flips hs"><table class="tb"><thead>
 <tr>
 <th class="txt wrap id" aria-sort="none"><button type="button">分布</button></th>
@@ -358,10 +361,10 @@
 <td class="num">25.8%</td>
 <td class="go"><button type="button" aria-label="Small &lt;2B 完整資料"></button></td></tr>
 </tbody>
-</table></div><p>另有 1,208 檔無市值資料未分層。Small 層幾乎全是快照價（⚠️，官方列僅 95 檔）。四層上漲比都在 20% 上下，<strong>沒有 Mega vs Small 分化</strong>——是全面性的廣度下殺；Mega 層均 −1.17% 與 S&amp;P −1.03% 方向一致。</p>
+</table></div><details class="fold"><summary><b>說明</b></summary><p>另有 1,208 檔無市值資料未分層。Small 層幾乎全是快照價（⚠️，官方列僅 95 檔）。四層上漲比都在 20% 上下，<strong>沒有 Mega vs Small 分化</strong>——是全面性的廣度下殺；Mega 層均 −1.17% 與 S&amp;P −1.03% 方向一致。</p>
+</details>
 <hr>
 <h2 id="s5">🏭 族群 Heatmap</h2>
-<p>來源：<code>ticker_gics.industry</code>（細分產業），族群分析覆蓋 1,008 檔（以細分產業為樣本，≥10 檔才列）。均漲跌＝樣本<strong>等權</strong>（廣度），方向以 cap-weighted 類股 ETF（eod_close 官方收盤）為準。</p>
 <p><strong>類股 ETF 方向（cap-weighted）</strong>：軟體 IGV −3.29%｜金融 XLF −1.91%｜公用 XLU −1.59%｜房地產 XLRE −1.49%｜通訊 XLC −1.46%｜醫療 XLV −1.41%｜必需 XLP −1.23%｜原物料 XLB −1.22%｜科技 XLK −0.91%｜非必需 XLY −0.89%｜工業 XLI −0.55%｜能源 XLE −0.52%｜生技 XBI −0.41%｜半導體 SMH −0.39%／SOXX +0.17%。15 檔中只有 SOXX 收紅。</p>
 <p><strong>領漲（等權廣度）</strong></p>
 <div class="tw hs"><table class="tb"><thead>
@@ -417,7 +420,9 @@
 <td class="long m"><div class="cl">XLC <span class="down">−1.46%</span>（GOOGL <span class="down">−1.24%</span>、META <span class="down">−1.20%</span>）</div></td>
 <td class="go"><button type="button" aria-label="⚪ Internet Content &amp; Information 完整資料"></button></td></tr>
 </tbody>
-</table></div><p><strong>領跌（等權廣度）</strong></p>
+</table></div><details class="fold"><summary><b>說明</b></summary><p>來源：<code>ticker_gics.industry</code>（細分產業），族群分析覆蓋 1,008 檔（以細分產業為樣本，≥10 檔才列）。均漲跌＝樣本<strong>等權</strong>（廣度），方向以 cap-weighted 類股 ETF（eod_close 官方收盤）為準。</p>
+</details>
+<p><strong>領跌（等權廣度）</strong></p>
 <div class="tw hs"><table class="tb"><thead>
 <tr>
 <th class="long id" aria-sort="none"><button type="button">產業</button></th>
@@ -488,7 +493,6 @@
 </table></div><p><strong>輪動敘述</strong>：軟體 IGV −3.29% 單獨重挫、金融 XLF −1.91% 次之，半導體 SMH/SOXX 接近平盤——「軟體＋金融失血、半導體相對抗跌」的分化盤。半導體內部也分歧：ASIC（AVGO/MRVL）、ARM 收紅，TSM 重挫。</p>
 <hr>
 <h2 id="s6">🔥 成交額 TOP 15 + 量能分佈</h2>
-<p>成交量＝官方 consolidated 日量（含盤前盤後，<strong>暫定</strong>）；成交額＝官方量×快照均價（估）。下表 15 檔 vol_status 皆 official_provisional。</p>
 <div class="tw hs"><table class="tb"><thead>
 <tr>
 <th class="txt m" aria-sort="none"><button type="button">#</button></th>
@@ -508,7 +512,7 @@
 <td class="num m">155.46</td>
 <td class="num down">−0.44</td>
 <td class="num">57.07</td>
-<td class="num">0.84</td>
+<td class="num"><span class="bar" style="--w:49%">0.84</span></td>
 <td class="num m">3,746.6</td>
 <td class="num wrap m">5.03</td>
 <td class="go"><button type="button" aria-label="NVDA 完整資料"></button></td></tr>
@@ -518,7 +522,7 @@
 <td class="num m">732.44</td>
 <td class="num down">−1.01</td>
 <td class="num">50.66</td>
-<td class="num">1.54</td>
+<td class="num"><span class="bar" style="--w:89%">1.54</span></td>
 <td class="num m">—</td>
 <td class="num wrap m">1.72</td>
 <td class="go"><button type="button" aria-label="SPY 完整資料"></button></td></tr>
@@ -528,7 +532,7 @@
 <td class="num m">656.95</td>
 <td class="num down">−0.73</td>
 <td class="num">34.53</td>
-<td class="num">1.28</td>
+<td class="num"><span class="bar" style="--w:74%">1.28</span></td>
 <td class="num m">—</td>
 <td class="num wrap m">2.53</td>
 <td class="go"><button type="button" aria-label="QQQ 完整資料"></button></td></tr>
@@ -538,7 +542,7 @@
 <td class="num m">712.42</td>
 <td class="num down">−0.92</td>
 <td class="num">22.22</td>
-<td class="num">1.08</td>
+<td class="num"><span class="bar" style="--w:62%">1.08</span></td>
 <td class="num m">804.6</td>
 <td class="num wrap m">8.36</td>
 <td class="go"><button type="button" aria-label="MU 完整資料"></button></td></tr>
@@ -548,7 +552,7 @@
 <td class="num m">503.41</td>
 <td class="num down">−0.17</td>
 <td class="num">17.39</td>
-<td class="num">0.74</td>
+<td class="num"><span class="bar" style="--w:43%">0.74</span></td>
 <td class="num m">825.6</td>
 <td class="num wrap m">6.22</td>
 <td class="go"><button type="button" aria-label="AMD 完整資料"></button></td></tr>
@@ -558,7 +562,7 @@
 <td class="num m">506.24</td>
 <td class="num down">−2.27</td>
 <td class="num">13.77</td>
-<td class="num">1.04</td>
+<td class="num"><span class="bar" style="--w:60%">1.04</span></td>
 <td class="num m">3,759.4</td>
 <td class="num wrap m">3.69</td>
 <td class="go"><button type="button" aria-label="MSFT 完整資料"></button></td></tr>
@@ -568,7 +572,7 @@
 <td class="num m">351.91</td>
 <td class="num down">−0.25</td>
 <td class="num">12.76</td>
-<td class="num">0.97</td>
+<td class="num"><span class="bar" style="--w:56%">0.97</span></td>
 <td class="num m">5,114.0</td>
 <td class="num wrap m">1.61</td>
 <td class="go"><button type="button" aria-label="AAPL 完整資料"></button></td></tr>
@@ -578,7 +582,7 @@
 <td class="num m">141.70</td>
 <td class="num up">+3.16</td>
 <td class="num">12.29</td>
-<td class="num">0.92</td>
+<td class="num"><span class="bar" style="--w:53%">0.92</span></td>
 <td class="num m">1,924.4</td>
 <td class="num wrap m">3.44</td>
 <td class="go"><button type="button" aria-label="SPCX 完整資料"></button></td></tr>
@@ -588,7 +592,7 @@
 <td class="num m">797.24</td>
 <td class="num down">−1.47</td>
 <td class="num">11.73</td>
-<td class="num">1.09</td>
+<td class="num"><span class="bar" style="--w:63%">1.09</span></td>
 <td class="num m">113.4</td>
 <td class="num wrap m">8.91 ⚡成交額相對市值異常</td>
 <td class="go"><button type="button" aria-label="SNDK 完整資料"></button></td></tr>
@@ -598,7 +602,7 @@
 <td class="num m">257.89</td>
 <td class="num up">+0.05</td>
 <td class="num">9.54</td>
-<td class="num">0.97</td>
+<td class="num"><span class="bar" style="--w:56%">0.97</span></td>
 <td class="num m">2,788.6</td>
 <td class="num wrap m">2.29</td>
 <td class="go"><button type="button" aria-label="AMZN 完整資料"></button></td></tr>
@@ -608,7 +612,7 @@
 <td class="num m">359.69</td>
 <td class="num down">−3.68</td>
 <td class="num">8.82</td>
-<td class="num">1.73</td>
+<td class="num"><span class="bar" style="--w:100%">1.73</span></td>
 <td class="num m">1,865.5</td>
 <td class="num wrap m">5.23</td>
 <td class="go"><button type="button" aria-label="TSM 完整資料"></button></td></tr>
@@ -618,7 +622,7 @@
 <td class="num m">280.20</td>
 <td class="num down">−1.24</td>
 <td class="num">8.78</td>
-<td class="num">1.01</td>
+<td class="num"><span class="bar" style="--w:58%">1.01</span></td>
 <td class="num m">3,444.8</td>
 <td class="num wrap m">1.98</td>
 <td class="go"><button type="button" aria-label="GOOGL 完整資料"></button></td></tr>
@@ -628,7 +632,7 @@
 <td class="num m">341.60</td>
 <td class="num up">+2.46</td>
 <td class="num">8.73</td>
-<td class="num">0.78</td>
+<td class="num"><span class="bar" style="--w:45%">0.78</span></td>
 <td class="num m">1,630.7</td>
 <td class="num wrap m">3.48</td>
 <td class="go"><button type="button" aria-label="AVGO 完整資料"></button></td></tr>
@@ -638,7 +642,7 @@
 <td class="num m">380.11</td>
 <td class="num up">+0.10</td>
 <td class="num">8.34</td>
-<td class="num">0.76</td>
+<td class="num"><span class="bar" style="--w:44%">0.76</span></td>
 <td class="num m">1,502.5</td>
 <td class="num wrap m">2.29</td>
 <td class="go"><button type="button" aria-label="TSLA 完整資料"></button></td></tr>
@@ -648,17 +652,18 @@
 <td class="num m">618.87</td>
 <td class="num down">−1.20</td>
 <td class="num">7.93</td>
-<td class="num">0.97</td>
+<td class="num"><span class="bar" style="--w:56%">0.97</span></td>
 <td class="num m">1,582.0</td>
 <td class="num wrap m">2.23</td>
 <td class="go"><button type="button" aria-label="META 完整資料"></button></td></tr>
 </tbody>
-</table></div><p>觀察：TOP 15 無量比 &gt;2 的個股；SNDK 成交額/市值 10.3%（持續性高周轉）。SPY 量比 1.54、TSM 量比 1.73 是本表量能最放大的兩檔；NVDA 財報前量比 0.84 偏縮。</p>
+</table></div><details class="fold"><summary><b>說明</b></summary><p>成交量＝官方 consolidated 日量（含盤前盤後，<strong>暫定</strong>）；成交額＝官方量×快照均價（估）。下表 15 檔 vol_status 皆 official_provisional。</p>
+</details>
+<p>觀察：TOP 15 無量比 &gt;2 的個股；SNDK 成交額/市值 10.3%（持續性高周轉）。SPY 量比 1.54、TSM 量比 1.73 是本表量能最放大的兩檔；NVDA 財報前量比 0.84 偏縮。</p>
 <p><strong>量能時段分佈</strong>（RTH 快照 delta_turnover，冬令 22:30~05:00 TW）：前段 22:30-00:00 <strong>28.5%</strong>／中段 00:00-03:00 <strong>31.6%</strong>／尾段 03:00-05:00 <strong>39.8%</strong>。尾段佔比偏高（未過 45%），與 04:30→05:00 半導體尾盤急拉同時段。</p>
 <p><strong>排名漂移黑馬</strong>：今日排名穩定，無顯著黑馬（收盤 TOP 20 中無首輪排名 &gt;50 者）。</p>
 <hr>
 <h2 id="s7">🔗 半導體深度</h2>
-<p><strong>收盤口徑：eod_close 官方日線（暫定），與 TOP 15 同源</strong>。vs族群＝個股 − Semiconductors 細分產業等權均 +0.47%（樣本 n=33；<code>us_universe.sector</code> 今日無值，改用 ticker_gics）；vs大盤＝個股 − 全樣本中位 −0.87%。盤中方向＝open→close。</p>
 <div class="tw hs"><table class="tb"><thead>
 <tr>
 <th class="txt id" aria-sort="none"><button type="button">Ticker</button></th>
@@ -678,7 +683,7 @@
 <td class="num m">155.46</td>
 <td class="num down">−0.44</td>
 <td class="num m">57.07</td>
-<td class="num m">0.84</td>
+<td class="num m"><span class="bar" style="--w:49%">0.84</span></td>
 <td class="num m">5.03</td>
 <td class="txt m">↓</td>
 <td class="num down">−0.91</td>
@@ -689,7 +694,7 @@
 <td class="num m">712.42</td>
 <td class="num down">−0.92</td>
 <td class="num m">22.22</td>
-<td class="num m">1.08</td>
+<td class="num m"><span class="bar" style="--w:62%">1.08</span></td>
 <td class="num m">8.36</td>
 <td class="txt m">↓</td>
 <td class="num down">−1.39</td>
@@ -700,7 +705,7 @@
 <td class="num m">503.41</td>
 <td class="num down">−0.17</td>
 <td class="num m">17.39</td>
-<td class="num m">0.74</td>
+<td class="num m"><span class="bar" style="--w:43%">0.74</span></td>
 <td class="num m">6.22</td>
 <td class="txt m">↓</td>
 <td class="num down">−0.64</td>
@@ -711,7 +716,7 @@
 <td class="num m">797.24</td>
 <td class="num down">−1.47</td>
 <td class="num m">11.73</td>
-<td class="num m">1.09</td>
+<td class="num m"><span class="bar" style="--w:63%">1.09</span></td>
 <td class="num m">8.91</td>
 <td class="txt m">↓</td>
 <td class="num down">−1.94</td>
@@ -722,7 +727,7 @@
 <td class="num m">359.69</td>
 <td class="num down">−3.68</td>
 <td class="num m">8.82</td>
-<td class="num m">1.73</td>
+<td class="num m"><span class="bar" style="--w:100%">1.73</span></td>
 <td class="num m">5.23</td>
 <td class="txt m">↓</td>
 <td class="num down">−4.15</td>
@@ -733,7 +738,7 @@
 <td class="num m">341.60</td>
 <td class="num up">+2.46</td>
 <td class="num m">8.73</td>
-<td class="num m">0.78</td>
+<td class="num m"><span class="bar" style="--w:45%">0.78</span></td>
 <td class="num m">3.48</td>
 <td class="txt m">↑</td>
 <td class="num up">+1.99</td>
@@ -744,7 +749,7 @@
 <td class="num m">55.17</td>
 <td class="num down">−0.54</td>
 <td class="num m">5.52</td>
-<td class="num m">0.97</td>
+<td class="num m"><span class="bar" style="--w:56%">0.97</span></td>
 <td class="num m">5.08</td>
 <td class="txt m">→</td>
 <td class="num down">−1.01</td>
@@ -755,7 +760,7 @@
 <td class="num m">148.74</td>
 <td class="num up">+2.33</td>
 <td class="num m">3.84</td>
-<td class="num m">1.02</td>
+<td class="num m"><span class="bar" style="--w:59%">1.02</span></td>
 <td class="num m">6.91</td>
 <td class="txt m">↓</td>
 <td class="num up">+1.86</td>
@@ -766,7 +771,7 @@
 <td class="num m">1,383.11</td>
 <td class="num down">−1.68</td>
 <td class="num m">3.31</td>
-<td class="num m">1.55</td>
+<td class="num m"><span class="bar" style="--w:90%">1.55</span></td>
 <td class="num m">4.01</td>
 <td class="txt m">↓</td>
 <td class="num down">−2.15</td>
@@ -777,7 +782,7 @@
 <td class="num m">349.23</td>
 <td class="num down">−0.29</td>
 <td class="num m">2.34</td>
-<td class="num m">0.80</td>
+<td class="num m"><span class="bar" style="--w:46%">0.80</span></td>
 <td class="num m">5.05</td>
 <td class="txt m">↓</td>
 <td class="num down">−0.76</td>
@@ -788,7 +793,7 @@
 <td class="num m">210.69</td>
 <td class="num down">−0.07</td>
 <td class="num m">2.33</td>
-<td class="num m">1.02</td>
+<td class="num m"><span class="bar" style="--w:59%">1.02</span></td>
 <td class="num m">6.19</td>
 <td class="txt m">↓</td>
 <td class="num down">−0.54</td>
@@ -799,7 +804,7 @@
 <td class="num m">144.56</td>
 <td class="num up">+0.42</td>
 <td class="num m">2.22</td>
-<td class="num m">1.39</td>
+<td class="num m"><span class="bar" style="--w:80%">1.39</span></td>
 <td class="num m">5.37</td>
 <td class="txt m">↓</td>
 <td class="num down">−0.05</td>
@@ -810,7 +815,7 @@
 <td class="num m">166.67</td>
 <td class="num down">−1.10</td>
 <td class="num m">1.82</td>
-<td class="num m">0.99</td>
+<td class="num m"><span class="bar" style="--w:57%">0.99</span></td>
 <td class="num m">4.86</td>
 <td class="txt m">↓</td>
 <td class="num down">−1.57</td>
@@ -821,15 +826,17 @@
 <td class="num m">183.39</td>
 <td class="num up">+4.76</td>
 <td class="num m">1.11</td>
-<td class="num m">1.19</td>
+<td class="num m"><span class="bar" style="--w:69%">1.19</span></td>
 <td class="num m">6.70</td>
 <td class="txt m">↑</td>
 <td class="num up">+4.29</td>
 <td class="num up">+5.63</td>
 <td class="go"><button type="button" aria-label="ARM 完整資料"></button></td></tr>
 </tbody>
-</table></div><p>14 檔中 4 檔收紅（ARM/AVGO/MRVL/KLAC）；相對大盤 10 檔領先。ARM +4.76%：據 Investing.com，Morgan Stanley 上調其中期獲利預估軌跡（維持 Equal-Weight、目標 $212）⚠️（文章日期未完全核對）。AVGO +2.46%：據 Benzinga，資金在 NVDA 領導層不確定下輪動至其他 AI 晶片標的，AVGO 12/9 財報 ⚠️。</p>
-<p><strong>逐輪軌跡</strong>（RTH 快照漲跌%，取樣；22:30 首輪多檔為 0.00＝尚未成交）</p>
+</table></div><details class="fold"><summary><b>說明</b></summary><p><strong>收盤口徑：eod_close 官方日線（暫定），與 TOP 15 同源</strong>。vs族群＝個股 − Semiconductors 細分產業等權均 +0.47%（樣本 n=33；<code>us_universe.sector</code> 今日無值，改用 ticker_gics）；vs大盤＝個股 − 全樣本中位 −0.87%。盤中方向＝open→close。</p>
+</details>
+<p>14 檔中 4 檔收紅（ARM/AVGO/MRVL/KLAC）；相對大盤 10 檔領先。ARM +4.76%：據 Investing.com，Morgan Stanley 上調其中期獲利預估軌跡（維持 Equal-Weight、目標 $212）⚠️（文章日期未完全核對）。AVGO +2.46%：據 Benzinga，資金在 NVDA 領導層不確定下輪動至其他 AI 晶片標的，AVGO 12/9 財報 ⚠️。</p>
+<p><strong>逐輪軌跡</strong></p>
 <div class="tw hs hm hl"><table class="tb"><thead>
 <tr>
 <th class="txt id" aria-sort="none"><button type="button">時間</button></th>
@@ -1021,7 +1028,9 @@
 <td class="num x down">−1.10</td>
 <td class="go"><button type="button" aria-label="05:00 完整資料"></button></td></tr>
 </tbody>
-</table></div><ul>
+</table></div><details class="fold"><summary><b>說明</b></summary><p>（RTH 快照漲跌%，取樣；22:30 首輪多檔為 0.00＝尚未成交）</p>
+</details>
+<ul>
 <li><strong>全面低點</strong>：23:55，14 檔同步全負（均 −3.64%）。</li>
 <li><strong>回彈領導者</strong>：AVGO（00:00 即翻正 +0.73%）、ARM（00:00 +1.32%），MRVL 01:30 翻正；TSM 全日未回到 −2.9% 以上。</li>
 <li>04:30→05:00 最後 30 分鐘 14 檔全數拉升 0.4~2.9pp（INTC +2.85pp 最多、TSM +0.44pp 最少）。</li>
@@ -1094,7 +1103,7 @@
 <li>TSM、ASML：⚪ 僅年報（20-F），季度指標不可用；年報 FY2025 營收 YoY TSM +31.6%、ASML +15.6%</li>
 </ul>
 <p>解讀：記憶體（MU/SNDK）高成長＋低 TTM P/E，今日跌幅相對小；AMD 109x TTM P/E 屬估值擴張型。NVDA 19.7x TTM P/E 配 YoY +100% 以上成長，財報後盤後反應溫和（+0.35%）——數據顯示估值不是今日賣壓核心。</p>
-<p><strong>盤中動量軌跡</strong>（開盤%／區間＝RTH 快照，因首輪低參與改用實質開盤輪 22:35；收盤%＝eod_close 官方收盤，與 5a 同源）</p>
+<p><strong>盤中動量軌跡</strong></p>
 <div class="tw hs"><table class="tb"><thead>
 <tr>
 <th class="txt id" aria-sort="none"><button type="button">Ticker</button></th>
@@ -1274,10 +1283,11 @@
 <td class="txt m">區間震盪 ↔️</td>
 <td class="go"><button type="button" aria-label="AMZN 完整資料"></button></td></tr>
 </tbody>
-</table></div><p>分類統計（24 檔）：持續走強 5／持續走弱 2／開高走低 2／開低走高 2／區間震盪 13。NVDA、MU 的「持續走強」來自收盤貼近盤中高點（尾盤急拉），不是全日強勢；台股含義上，NVDA 收在日內高檔附近、盤後再小漲，比「開高走低」型對台股 AI 鏈偏友善，但收盤仍為負。</p>
+</table></div><details class="fold"><summary><b>說明</b></summary><p>（開盤%／區間＝RTH 快照，因首輪低參與改用實質開盤輪 22:35；收盤%＝eod_close 官方收盤，與 5a 同源）</p>
+</details>
+<p>分類統計（24 檔）：持續走強 5／持續走弱 2／開高走低 2／開低走高 2／區間震盪 13。NVDA、MU 的「持續走強」來自收盤貼近盤中高點（尾盤急拉），不是全日強勢；台股含義上，NVDA 收在日內高檔附近、盤後再小漲，比「開高走低」型對台股 AI 鏈偏友善，但收盤仍為負。</p>
 <hr>
 <h2 id="s8">🏢 FAANG + 大型科技</h2>
-<p>收盤口徑：eod_close 官方日線（暫定），與 TOP 15 同源。</p>
 <div class="tw hs"><table class="tb"><thead>
 <tr>
 <th class="txt id" aria-sort="none"><button type="button">Ticker</button></th>
@@ -1294,7 +1304,7 @@
 <td class="num m">506.24</td>
 <td class="num down">−2.27</td>
 <td class="num">13.77</td>
-<td class="num">1.04</td>
+<td class="num"><span class="bar" style="--w:88%">1.04</span></td>
 <td class="txt m">↓</td>
 <td class="go"><button type="button" aria-label="MSFT 完整資料"></button></td></tr>
 <tr>
@@ -1302,7 +1312,7 @@
 <td class="num m">351.91</td>
 <td class="num down">−0.25</td>
 <td class="num">12.76</td>
-<td class="num">0.97</td>
+<td class="num"><span class="bar" style="--w:82%">0.97</span></td>
 <td class="txt m">↓</td>
 <td class="go"><button type="button" aria-label="AAPL 完整資料"></button></td></tr>
 <tr>
@@ -1310,7 +1320,7 @@
 <td class="num m">257.89</td>
 <td class="num up">+0.05</td>
 <td class="num">9.54</td>
-<td class="num">0.97</td>
+<td class="num"><span class="bar" style="--w:82%">0.97</span></td>
 <td class="txt m">↑</td>
 <td class="go"><button type="button" aria-label="AMZN 完整資料"></button></td></tr>
 <tr>
@@ -1318,7 +1328,7 @@
 <td class="num m">280.20</td>
 <td class="num down">−1.24</td>
 <td class="num">8.78</td>
-<td class="num">1.01</td>
+<td class="num"><span class="bar" style="--w:86%">1.01</span></td>
 <td class="txt m">↓</td>
 <td class="go"><button type="button" aria-label="GOOGL 完整資料"></button></td></tr>
 <tr>
@@ -1326,7 +1336,7 @@
 <td class="num m">380.11</td>
 <td class="num up">+0.10</td>
 <td class="num">8.34</td>
-<td class="num">0.76</td>
+<td class="num"><span class="bar" style="--w:64%">0.76</span></td>
 <td class="txt m">↓</td>
 <td class="go"><button type="button" aria-label="TSLA 完整資料"></button></td></tr>
 <tr>
@@ -1334,7 +1344,7 @@
 <td class="num m">618.87</td>
 <td class="num down">−1.20</td>
 <td class="num">7.93</td>
-<td class="num">0.97</td>
+<td class="num"><span class="bar" style="--w:82%">0.97</span></td>
 <td class="txt m">↓</td>
 <td class="go"><button type="button" aria-label="META 完整資料"></button></td></tr>
 <tr>
@@ -1342,7 +1352,7 @@
 <td class="num m">156.56</td>
 <td class="num down">−2.39</td>
 <td class="num">2.71</td>
-<td class="num">1.06</td>
+<td class="num"><span class="bar" style="--w:90%">1.06</span></td>
 <td class="txt m">↓</td>
 <td class="go"><button type="button" aria-label="PLTR 完整資料"></button></td></tr>
 <tr>
@@ -1350,7 +1360,7 @@
 <td class="num m">59.68</td>
 <td class="num down">−1.76</td>
 <td class="num">2.08</td>
-<td class="num">1.08</td>
+<td class="num"><span class="bar" style="--w:92%">1.08</span></td>
 <td class="txt m">↓</td>
 <td class="go"><button type="button" aria-label="NFLX 完整資料"></button></td></tr>
 <tr>
@@ -1358,7 +1368,7 @@
 <td class="num m">219.58</td>
 <td class="num down">−1.63</td>
 <td class="num">1.69</td>
-<td class="num">1.18</td>
+<td class="num"><span class="bar" style="--w:100%">1.18</span></td>
 <td class="txt m">↓</td>
 <td class="go"><button type="button" aria-label="CRWD 完整資料"></button></td></tr>
 <tr>
@@ -1366,11 +1376,13 @@
 <td class="num m">115.02</td>
 <td class="num down">−4.02</td>
 <td class="num">1.06</td>
-<td class="num">1.18</td>
+<td class="num"><span class="bar" style="--w:100%">1.18</span></td>
 <td class="txt m">↓</td>
 <td class="go"><button type="button" aria-label="COIN 完整資料"></button></td></tr>
 </tbody>
-</table></div><p>本表 10 檔 8 跌 2 平（AMZN +0.05%、TSLA +0.10%），本表 10 檔量比皆介於 0.76~1.18、無放量。軟體屬性的 MSFT（−2.27%）、PLTR（−2.39%）、CRWD（−1.63%）弱於硬體平台 AAPL/AMZN，與 IGV −3.29% 的軟體殺盤同方向；COIN −4.02% 貼近 52w 低（+0.8%）。</p>
+</table></div><details class="fold"><summary><b>說明</b></summary><p>收盤口徑：eod_close 官方日線（暫定），與 TOP 15 同源。</p>
+</details>
+<p>本表 10 檔 8 跌 2 平（AMZN +0.05%、TSLA +0.10%），本表 10 檔量比皆介於 0.76~1.18、無放量。軟體屬性的 MSFT（−2.27%）、PLTR（−2.39%）、CRWD（−1.63%）弱於硬體平台 AAPL/AMZN，與 IGV −3.29% 的軟體殺盤同方向；COIN −4.02% 貼近 52w 低（+0.8%）。</p>
 <p><strong>6b 跨股分歧</strong>：CSP 四家 <strong>未齊動</strong>（MSFT −2.27%、GOOGL −1.24%、META −1.20%、AMZN +0.05%）——不觸發 CSP 共同供應鏈分組，只用 MSFT 個別映射（和碩／光寶科）。NVDA（−0.44%）vs AVGO（+2.46%）/AMD（−0.17%）分歧 2.9pp，未達 3pp 的「NVDA 獨走」門檻；但方向上是 <strong>ASIC 相對 GPU 強</strong>，台股 ASIC 設計服務（創意/世芯）理論上較 GPU 代工鏈有支撐，連動程度不確定。</p>
 <hr>
 <h2 id="s9">📈📉 大型股漲跌幅</h2>
@@ -1391,7 +1403,7 @@
 <td class="num up">+12.58</td>
 <td class="num">0.63</td>
 <td class="num m">5.6</td>
-<td class="num wrap">6.84 ⚡量比異常</td>
+<td class="num wrap"><span class="bar" style="--w:100%">6.84 ⚡量比異常</span></td>
 <td class="long m"><div class="cl">❓ 已跑中性 query，未找到 11/17 當日新聞</div></td>
 <td class="go"><button type="button" aria-label="BILL 完整資料"></button></td></tr>
 <tr>
@@ -1399,7 +1411,7 @@
 <td class="num up">+11.08</td>
 <td class="num">0.34</td>
 <td class="num m">10.4</td>
-<td class="num wrap">2.67 ⚡量比異常</td>
+<td class="num wrap"><span class="bar" style="--w:39%">2.67 ⚡量比異常</span></td>
 <td class="long m"><div class="cl">✅ 財報：FY2026Q4（8-K accepted 11/16 16:11 ET），全年訂單創紀錄、backlog <span class="up">+13%</span> 新高、FY2027 指引</div></td>
 <td class="go"><button type="button" aria-label="ACM 完整資料"></button></td></tr>
 <tr>
@@ -1407,7 +1419,7 @@
 <td class="num up">+8.49</td>
 <td class="num">0.29</td>
 <td class="num m">8.1</td>
-<td class="num wrap">2.82 ⚡量比異常</td>
+<td class="num wrap"><span class="bar" style="--w:41%">2.82 ⚡量比異常</span></td>
 <td class="long m"><div class="cl">❓ 未找到明確催化</div></td>
 <td class="go"><button type="button" aria-label="RYTM 完整資料"></button></td></tr>
 <tr>
@@ -1415,7 +1427,7 @@
 <td class="num up">+8.06</td>
 <td class="num">0.41</td>
 <td class="num m">9.5</td>
-<td class="num wrap">2.01 ⚡量比異常</td>
+<td class="num wrap"><span class="bar" style="--w:29%">2.01 ⚡量比異常</span></td>
 <td class="long m"><div class="cl">❓ 未找到明確催化</div></td>
 <td class="go"><button type="button" aria-label="SNAP 完整資料"></button></td></tr>
 <tr>
@@ -1423,7 +1435,7 @@
 <td class="num up">+6.64</td>
 <td class="num">0.12</td>
 <td class="num m">14.9</td>
-<td class="num wrap">1.79</td>
+<td class="num wrap"><span class="bar" style="--w:26%">1.79</span></td>
 <td class="long m"><div class="cl">⚠️ 財報：公司公告 Q3 2026 於 11/17 美股盤前公布（6-K，不在 8-K 清單）；成交額/市值 0.84%</div></td>
 <td class="go"><button type="button" aria-label="TME 完整資料"></button></td></tr>
 <tr>
@@ -1431,7 +1443,7 @@
 <td class="num up">+6.63</td>
 <td class="num">0.23</td>
 <td class="num m">7.4</td>
-<td class="num wrap">0.68</td>
+<td class="num wrap"><span class="bar" style="--w:10%">0.68</span></td>
 <td class="long m"><div class="cl">❓ 未找到明確催化</div></td>
 <td class="go"><button type="button" aria-label="TWST 完整資料"></button></td></tr>
 <tr>
@@ -1439,7 +1451,7 @@
 <td class="num up">+5.85</td>
 <td class="num">0.08</td>
 <td class="num m">33.8</td>
-<td class="num wrap">1.38</td>
+<td class="num wrap"><span class="bar" style="--w:20%">1.38</span></td>
 <td class="long m"><div class="cl">❓ 未找到明確催化（成交額/市值 0.23%，流動性低）</div></td>
 <td class="go"><button type="button" aria-label="ESLT 完整資料"></button></td></tr>
 <tr>
@@ -1447,7 +1459,7 @@
 <td class="num up">+4.76</td>
 <td class="num">1.11</td>
 <td class="num m">196.2</td>
-<td class="num wrap">1.19</td>
+<td class="num wrap"><span class="bar" style="--w:17%">1.19</span></td>
 <td class="long m"><div class="cl">⚠️ 分析師：據 Investing.com，Morgan Stanley 上調中期獲利軌跡</div></td>
 <td class="go"><button type="button" aria-label="ARM 完整資料"></button></td></tr>
 <tr>
@@ -1455,7 +1467,7 @@
 <td class="num up">+4.70</td>
 <td class="num">0.28</td>
 <td class="num m">5.4</td>
-<td class="num wrap">2.40 ⚡量比異常</td>
+<td class="num wrap"><span class="bar" style="--w:35%">2.40 ⚡量比異常</span></td>
 <td class="long m"><div class="cl">❓ 未找到明確催化</div></td>
 <td class="go"><button type="button" aria-label="KLAR 完整資料"></button></td></tr>
 <tr>
@@ -1463,7 +1475,7 @@
 <td class="num up">+4.68</td>
 <td class="num">0.07</td>
 <td class="num m">6.7</td>
-<td class="num wrap">0.72</td>
+<td class="num wrap"><span class="bar" style="--w:11%">0.72</span></td>
 <td class="long m"><div class="cl">❓ 未找到明確催化</div></td>
 <td class="go"><button type="button" aria-label="IBRX 完整資料"></button></td></tr>
 </tbody>
@@ -1484,7 +1496,7 @@
 <td class="num down">−12.13</td>
 <td class="num">0.33</td>
 <td class="num m">11.8</td>
-<td class="num wrap">1.85</td>
+<td class="num wrap"><span class="bar" style="--w:64%">1.85</span></td>
 <td class="long m"><div class="cl">✅ 財測：Capital Markets Day 表示 FY2028 為過渡年、EBITDA 利潤率 &lt;20%（據 Finviz／Investing.com）</div></td>
 <td class="go"><button type="button" aria-label="NXT 完整資料"></button></td></tr>
 <tr>
@@ -1492,7 +1504,7 @@
 <td class="num down">−9.73</td>
 <td class="num">0.14</td>
 <td class="num m">8.5</td>
-<td class="num wrap">1.55</td>
+<td class="num wrap"><span class="bar" style="--w:54%">1.55</span></td>
 <td class="long m"><div class="cl">❓ 未找到 11/17 明確催化</div></td>
 <td class="go"><button type="button" aria-label="SMMT 完整資料"></button></td></tr>
 <tr>
@@ -1500,7 +1512,7 @@
 <td class="num down">−9.45</td>
 <td class="num">2.62</td>
 <td class="num m">160.1</td>
-<td class="num wrap">2.33 ⚡量比異常</td>
+<td class="num wrap"><span class="bar" style="--w:81%">2.33 ⚡量比異常</span></td>
 <td class="long m"><div class="cl">✅ 軟體殺盤（Anthropic IPO 前夕 AI 顛覆疑慮）＋Agentforce 成長與 $5.7B 併購 Braze 疑慮（據 Benzinga／MLQ）；據 Kiplinger 為 2024-05-30 以來最大單日跌幅</div></td>
 <td class="go"><button type="button" aria-label="CRM 完整資料"></button></td></tr>
 <tr>
@@ -1508,7 +1520,7 @@
 <td class="num down">−8.60</td>
 <td class="num">0.02</td>
 <td class="num m">9.3</td>
-<td class="num wrap">0.89</td>
+<td class="num wrap"><span class="bar" style="--w:31%">0.89</span></td>
 <td class="long m"><div class="cl">❓ 未找到明確催化（成交額/市值 0.20%，流動性極低）</div></td>
 <td class="go"><button type="button" aria-label="FRHC 完整資料"></button></td></tr>
 <tr>
@@ -1516,7 +1528,7 @@
 <td class="num down">−8.01</td>
 <td class="num">1.03</td>
 <td class="num m">45.4</td>
-<td class="num wrap">2.87 ⚡量比異常</td>
+<td class="num wrap"><span class="bar" style="--w:100%">2.87 ⚡量比異常</span></td>
 <td class="long m"><div class="cl">⚠️ 據 Investing.com 歸因大盤弱勢與超買修正，無公司事件</div></td>
 <td class="go"><button type="button" aria-label="WCN 完整資料"></button></td></tr>
 <tr>
@@ -1524,7 +1536,7 @@
 <td class="num down">−7.66</td>
 <td class="num">0.60</td>
 <td class="num m">34.2</td>
-<td class="num wrap">2.77 ⚡量比異常</td>
+<td class="num wrap"><span class="bar" style="--w:97%">2.77 ⚡量比異常</span></td>
 <td class="long m"><div class="cl">❓ 未找到 11/17 明確催化；盤前已 <span class="down">−6.68%</span></div></td>
 <td class="go"><button type="button" aria-label="JD 完整資料"></button></td></tr>
 <tr>
@@ -1532,7 +1544,7 @@
 <td class="num down">−7.49</td>
 <td class="num">0.27</td>
 <td class="num m">11.6</td>
-<td class="num wrap">1.35</td>
+<td class="num wrap"><span class="bar" style="--w:47%">1.35</span></td>
 <td class="long m"><div class="cl">❓ 未找到明確催化</div></td>
 <td class="go"><button type="button" aria-label="QXO 完整資料"></button></td></tr>
 <tr>
@@ -1540,7 +1552,7 @@
 <td class="num down">−7.17</td>
 <td class="num">1.05</td>
 <td class="num m">85.7</td>
-<td class="num wrap">1.53</td>
+<td class="num wrap"><span class="bar" style="--w:53%">1.53</span></td>
 <td class="long m"><div class="cl">✅ 軟體殺盤（AI 顛覆疑慮）；11/19 盤後財報前（據 Motley Fool）</div></td>
 <td class="go"><button type="button" aria-label="INTU 完整資料"></button></td></tr>
 <tr>
@@ -1548,7 +1560,7 @@
 <td class="num down">−6.97</td>
 <td class="num">0.04</td>
 <td class="num m">8.5</td>
-<td class="num wrap">1.98</td>
+<td class="num wrap"><span class="bar" style="--w:69%">1.98</span></td>
 <td class="long m"><div class="cl">❓ 未找到明確催化</div></td>
 <td class="go"><button type="button" aria-label="SSL 完整資料"></button></td></tr>
 <tr>
@@ -1556,14 +1568,15 @@
 <td class="num down">−6.89</td>
 <td class="num">0.25</td>
 <td class="num m">7.1</td>
-<td class="num wrap">0.98</td>
+<td class="num wrap"><span class="bar" style="--w:34%">0.98</span></td>
 <td class="long m"><div class="cl">❓ 未找到明確催化</div></td>
 <td class="go"><button type="button" aria-label="CGON 完整資料"></button></td></tr>
 </tbody>
 </table></div><p>另：UNH −5.42%（市值 349B，量比 1.95，權值貢獻 −18.9B）——❓ 已跑中性 query，未找到 11/17 當日事件；NOW −6.51%（軟體殺盤，據 Benzinga）；HD −2.45%（財報日，見已公布財報表）。</p>
 <hr>
 <h2 id="s10">🏔️ 52 週新高 / 新低</h2>
-<p>市值 &gt;10B，eod_close 官方收盤。</p>
+<details class="fold"><summary><b>說明</b></summary><p>市值 &gt;10B，eod_close 官方收盤。</p>
+</details>
 <p><strong>接近 52w 高（≥98%）</strong>：BRK.B（98.3%）、BRK.A（98.2%）、COST（98.8%）、KO（98.2%）、PG（98.9%）、IBN（99.2%）、DUK（98.5%）、WM（98.1%）、RSG（98.5%）、TAK（99.0%）</p>
 <p><strong>接近 52w 低（≤102%）</strong>：NFLX（100.5%）、BABA（100.2%）、BA（100.4%）、MELI（100.7%）、CMI（101.1%）、SRE（101.7%）、VALE（100.1%）、SE（100.5%）、COIN（100.8%）、CCJ（100.4%）</p>
 <p>新高名單清一色<strong>防禦型</strong>（必需消費 KO/PG/COST、公用 DUK、廢棄物 WM/RSG、BRK）；新低名單以<strong>成長/新興市場電商</strong>（NFLX、BABA、MELI、SE）、加密（COIN）與景氣循環（BA、CMI、VALE、CCJ）為主——對比鮮明，資金往防禦型集中。</p>
@@ -1823,7 +1836,8 @@
 <td class="num wrap"><span class="down">−3.83%</span>；盤後 <span class="down">−4.79%</span></td>
 <td class="go"><button type="button" aria-label="DLB 完整資料"></button></td></tr>
 </tbody>
-</table></div><p>來源：公司新聞稿（8-K EX-99.1）——<a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/" target="_blank" rel="noopener noreferrer">NVDA</a>、<a href="https://www.sec.gov/Archives/edgar/data/354950/000035495026000184/" target="_blank" rel="noopener noreferrer">HD</a>、<a href="https://www.sec.gov/Archives/edgar/data/1744489/000174448926000065/" target="_blank" rel="noopener noreferrer">DIS</a>、<a href="https://www.sec.gov/Archives/edgar/data/868857/000110465926128300/" target="_blank" rel="noopener noreferrer">ACM</a>、<a href="https://www.sec.gov/Archives/edgar/data/1308547/000119312526465542/" target="_blank" rel="noopener noreferrer">DLB</a>。清單另有 POWL（−0.22%）、SR（−2.09%），市值 &lt;$10B 且非追蹤組，不展開。新聞稿 non-GAAP 數字不與 Step 5d-3 SEC PIT（GAAP）比 beat/miss。</p>
+</table></div><details class="fold"><summary><b>說明</b></summary><p>來源：公司新聞稿（8-K EX-99.1）——<a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/" target="_blank" rel="noopener noreferrer">NVDA</a>、<a href="https://www.sec.gov/Archives/edgar/data/354950/000035495026000184/" target="_blank" rel="noopener noreferrer">HD</a>、<a href="https://www.sec.gov/Archives/edgar/data/1744489/000174448926000065/" target="_blank" rel="noopener noreferrer">DIS</a>、<a href="https://www.sec.gov/Archives/edgar/data/868857/000110465926128300/" target="_blank" rel="noopener noreferrer">ACM</a>、<a href="https://www.sec.gov/Archives/edgar/data/1308547/000119312526465542/" target="_blank" rel="noopener noreferrer">DLB</a>。清單另有 POWL（−0.22%）、SR（−2.09%），市值 &lt;$10B 且非追蹤組，不展開。新聞稿 non-GAAP 數字不與 Step 5d-3 SEC PIT（GAAP）比 beat/miss。</p>
+</details>
 <h3 id="s15">Upcoming 財報（10 天內）</h3>
 <div class="tw hs hm"><table class="tb"><thead>
 <tr>
@@ -1921,9 +1935,10 @@
 <td class="long m"><div class="cl">—</div></td>
 <td class="go"><button type="button" aria-label="11/20（五）10:00 ET 完整資料"></button></td></tr>
 </tbody>
-</table></div><p>必查 gate：CPI（10 月）已於 11/10 公布（核心 +0.3% 高於 0.2% 共識）；非農（11 月份報告）不在本週；PCE、ISM PMI 搜尋結果未列於本週。<strong>今晚（US 11/18 session）重磅＝FOMC 紀要＋PANW 財報＋Anthropic 定價</strong>，均在台股 11/18 收盤之後。</p>
+</table></div><details class="fold"><summary><b>說明</b></summary><p>必查 gate：CPI（10 月）已於 11/10 公布（核心 +0.3% 高於 0.2% 共識）；非農（11 月份報告）不在本週；PCE、ISM PMI 搜尋結果未列於本週。<strong>今晚（US 11/18 session）重磅＝FOMC 紀要＋PANW 財報＋Anthropic 定價</strong>，均在台股 11/18 收盤之後。</p>
+</details>
 <h3 id="s17">特殊訊號掃描 ⚠️</h3>
-<p><strong>特殊訊號 digest</strong>（2026-11-18，掃 89 檔，命中 26 檔）</p>
+<p><strong>特殊訊號 digest</strong></p>
 <div class="tw hs"><table class="tb"><thead>
 <tr>
 <th class="txt id" aria-sort="none"><button type="button">Ticker</button></th>
@@ -2132,7 +2147,9 @@
 <td class="long m"><div class="cl">比例 10.4%、回補 4.4 天（2026-10-30）</div></td>
 <td class="go"><button type="button" aria-label="VSH 完整資料"></button></td></tr>
 </tbody>
-</table></div><p>（<code>us_signals.scan</code> 原樣嵌入；「大單淨流出」為 capital_flow 欄位改寫用詞。）</p>
+</table></div><details class="fold"><summary><b>說明</b></summary><p>（2026-11-18，掃 89 檔，命中 26 檔）</p>
+<p>（<code>us_signals.scan</code> 原樣嵌入；「大單淨流出」為 capital_flow 欄位改寫用詞。）</p>
+</details>
 <p><strong>判讀</strong>：NVDA 近 14 天 7 家降評、9 家目標價大幅下修（最大 500→200），財報前分析師預期已大幅下調——今晚財報高於共識但盤後反應溫和，與預期已下修的背景同時存在。INTU（11/19）、PANW（11/18）歷史財報首日波動分別為 30D IV 近似區間的 1.71×、1.50×（30D IV 近似區間，非財報事件隱含波動），兩場財報是軟體殺盤後的波動焦點；台股無直接映射。</p>
 <hr>
 <h2 id="s18">🌐 宏觀交叉指標</h2>
@@ -2164,7 +2181,8 @@
 <td class="long m"><div class="cl">5% 以上高檔，成長股評價壓力未解</div></td>
 <td class="go"><button type="button" aria-label="美 10Y 完整資料"></button></td></tr>
 </tbody>
-</table></div><p>來源：yfinance 日線（<code>tools/macro_close.py</code>，擷取 2026-11-18 06:05 台北）。</p>
+</table></div><details class="fold"><summary><b>說明</b></summary><p>來源：yfinance 日線（<code>tools/macro_close.py</code>，擷取 2026-11-18 06:05 台北）。</p>
+</details>
 <p><strong>台股影響</strong>：VIX 跳升至 25 以上但 10Y 小降、美元持平——偏「risk-off 避險」組合，台股開盤承壓；但 DXY 未走強，外資匯率面的額外賣壓有限。12 月升息預期（FedWatch 約 95%）＋10Y 5.1% 使高本益比科技股評價續受壓。</p>
 <hr>
 <h2 id="s19">🇹🇼 台股開盤行動指引</h2>
