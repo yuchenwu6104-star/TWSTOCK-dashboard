@@ -2,6 +2,7 @@
 import { describe, expect, it } from 'vitest'
 import { parse, direction, columnKind } from './client/values.js'
 import { render } from './markdown.js'
+import { stocks, tone } from './crosswalk.js'
 import { setupTables } from './client/tables.js'
 
 // jsdom 沒有版面與 dialog，補上測試需要的最小行為
@@ -147,5 +148,63 @@ describe('欄位取捨', () => {
   it('一兩列的寬統計表轉直式', () => {
     const cols = '分布|>+5%|+2~5%|0~+2%|平盤|−2~0%|−5~−2%|<−5%'
     expect(render(`|${cols}|\n|${'--|'.repeat(8)}\n|檔數|454|731|1,975|918|1,592|656|550|`).html).toContain('class="flip"')
+  })
+})
+
+describe('四象限', () => {
+  const head = '| 代碼 | 名稱 | 族群 | 量比（自身） | 相對市場 | Δ名次 | 開盤% | 收盤% | 成交(億) | 市值(億) | 當沖% |\n' + '|--'.repeat(11) + '|\n'
+  const row = (n, x) => `| ${n} | 股${n} | 電子零組件-其他 | ${x}× | ${x}× | +86 | +1.69 | +7.24 | 38.5 | 1,210 | 41.9 |\n`
+  const table = (name, note) => `### ${name}\n\n${head}${row(1, 12)}${row(2, 6)}${row(3, 3)}\n> [!note] ${name}\n> ${note}\n\n`
+  const shown = (t) => [...t.tHead.rows[0].cells].filter((c) => !/\b(?:m|l|x|go)\b/.test(c.className)).map((c) => c.textContent)
+  it('每張多帶一欄呼應備註，彼此不重複；放不下的接在小字', () => {
+    const root = mount(table('📈 量增漲', '名次 136→50') + table('🔻 量增跌', '開 +0.76% 收 −1.51%') + table('📉 量縮跌', '族群欄為 PCB') + table('🔇 量縮漲', '鎖停'))
+    const [a, b, c, d] = root.querySelectorAll('.tb')
+    expect(shown(a)).toContain('Δ名次')
+    expect(shown(b)).toContain('開盤%')
+    expect(c.querySelector('small').textContent).toBe('1 · 電子零組件-其他')
+    expect(shown(d)).toContain('當沖%')
+  })
+  it('量比長條依倍數縮放，量縮時滿格為 1 倍', () => {
+    const widths = (src) => [...mount(src).querySelectorAll('.bar')].map((x) => x.style.getPropertyValue('--w'))
+    expect(widths(table('量增漲', ''))).toEqual(['100%', '50%', '25%'])
+    expect(widths(`### 量縮跌\n\n${head}${row(1, 0.4)}${row(2, 0.5)}${row(3, 0.6)}`)).toEqual(['40%', '50%', '60%'])
+  })
+})
+
+describe('美股對讀卡片', () => {
+  it('結論在最前，個股一檔一行', () => {
+    const root = mount('| 美股訊號 | 美股報告預期 | 台股今日實際 | 對讀 |\n|--|--|--|--|\n| MU −6.22% | 不確定 | 南亞科 +3.63%、華邦電 −1.97% | **反向** ⚠️（未補跌） |')
+    const card = root.querySelector('.xc')
+    expect(root.querySelector('table')).toBeNull()
+    expect(card.classList.contains('x-against')).toBe(true)
+    expect(card.firstChild.textContent).toBe('反向（未補跌）')
+    expect([...card.querySelectorAll('li')].map((l) => l.textContent)).toEqual(['南亞科+3.63%', '華邦電−1.97%'])
+    expect(card.querySelector('li .down').textContent).toBe('−1.97%')
+  })
+  it.each([
+    ['2330 −0.88%、成交 819.8 億全市場第一', [['2330', '−0.88%、成交 819.8 億全市場第一']]],
+    ['世芯-KY +7.30%；創意開 −4.99%、收 +1.18%', [['世芯-KY', '+7.30%'], ['創意', '開 −4.99%、收 +1.18%']]],
+    ['🔒南電(L1) +3.59%、嘉澤 +8.09%', [['🔒南電(L1)', '+3.59%'], ['嘉澤', '+8.09%']]],
+    ['南亞科 −9.89%，兩檔都在跌停價', [['南亞科', '−9.89%'], ['兩檔都在跌停價']]],
+  ])('%s', (text, want) => expect(stocks(text).map((s) => (s.name ? [s.name, s.value] : [s.note]))).toEqual(want))
+  it.each([['反向', 'against'], ['未兌現', 'against'], ['兌現，幅度小', 'with'], ['分化', 'mixed'], ['開盤兌現、收盤反向', 'mixed'], ['無一致方向', 'other']])(
+    '%s → %s', (v, want) => expect(tone(v)).toBe(want))
+})
+
+describe('說明收合', () => {
+  it('表格前後的口徑移到表後併成一個，分析文字不動', () => {
+    const root = mount('## 甲\n\n篩選：市值 ≥ 30 億。\n\n今天的重點。\n\n| a | b |\n|--|--|\n| 1 | 2 |\n\n計數：收紅 1／收黑 0\n\n（樣本說明）\n\n> [!note] 備註\n> 內文')
+    expect([...root.children].map((e) => e.className || e.tagName)).toEqual(['H2', 'P', 'tw', 'fold', 'callout c-note'])
+    expect(root.querySelectorAll('.fold p')).toHaveLength(3)
+    expect(root.querySelector('.fold').open).toBe(false)
+  })
+  it('開頭的資料日期收進資料新鮮度，警示保留', () => {
+    const root = mount('# 標題\n\n快照 224 批\n\n- 一批不足\n\n> [!warning] 名單未入庫\n\n> [!note] 資料新鮮度\n> 內文\n\n---\n\n> [!tldr]\n> 摘要')
+    expect(root.querySelector('details').textContent).toMatch(/快照 224 批[\s\S]*一批不足[\s\S]*內文/)
+    expect(root.children[1].className).toContain('c-warning')
+  })
+  it('條列裡的長口徑括號變成註', () => {
+    const root = mount('- 量能 −4.1%（全市場加總口徑，與上表指數成交金額口徑不同，只用於比較）')
+    expect(root.querySelector('li .pn').textContent).toContain('只用於比較')
   })
 })

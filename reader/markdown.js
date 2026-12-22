@@ -1,6 +1,8 @@
 import MarkdownIt from 'markdown-it'
 import { columnKind, direction, isCodeHeader, isNameHeader, parse } from './client/values.js'
-import { plan } from './columns.js'
+import { plan, quadrantRule } from './columns.js'
+import { isCrosswalk, crosswalk } from './crosswalk.js'
+import { foldNotes } from './notes.js'
 
 // html:false → 報告裡的 <ticker>、<NA> 會照字面顯示，也不會執行任何內嵌 HTML
 const md = new MarkdownIt({ html: false, breaks: true, linkify: false }).disable('image')
@@ -59,18 +61,7 @@ md.core.ruler.after('block', 'callout', ({ tokens }) => {
   }
 })
 
-// 「計數…見 facts.json」這類口徑說明預設收合，摘要列保留紅黑家數
-md.core.ruler.after('callout', 'fold', ({ tokens }) => {
-  for (let i = 0; i + 2 < tokens.length; i++) {
-    if (tokens[i].type !== 'paragraph_open' || tokens[i].level !== 0) continue
-    const text = tokens[i + 1].content
-    if (!/^[_*（(]*計數/.test(text) && !/facts\.json/.test(text)) continue
-    const count = /收紅 ?\d+／收黑 ?\d+(?:／平盤 ?\d+)?/.exec(text)
-    const plain = text.replace(/[*_`]/g, '')
-    const brief = count ? count[0] : plain.slice(0, 28) + (plain.length > 28 ? '…' : '')
-    tokens[i].meta = tokens[i + 2].meta = { brief, label: /^計數/.test(plain) ? '計數說明' : '說明' }
-  }
-})
+md.core.ruler.after('callout', 'notes', (state) => { state.tokens = foldNotes(state.tokens) })
 
 // ── 表格：欄位取捨、型別、紅綠都在這裡算好，瀏覽器只負責排序與點開 ──
 const raw = (content, type = 'html_inline') => Object.assign(new md.core.State.prototype.Token(type, '', 0), { content })
@@ -98,13 +89,33 @@ function readTable(tokens, start) {
   return { head: rows[0], body: rows.slice(1), end: i }
 }
 
-function layoutTable(tokens, start, { category, date }) {
+// 表格所屬標題與該段第一個備註的文字
+function sectionOf(tokens, at) {
+  let i = at
+  while (i > 0 && tokens[i].type !== 'heading_open') i--
+  let note = ''
+  for (let j = at; j < tokens.length && tokens[j].type !== 'heading_open' && !note; j++) {
+    if (tokens[j].type !== 'blockquote_open') continue
+    for (const close = matchingClose(tokens, j); j < close; j++) if (tokens[j].type === 'inline') note += `${tokens[j].content}\n`
+  }
+  return { heading: tokens[i + 1]?.content || '', note }
+}
+
+function layoutTable(tokens, start, { category, date, used }) {
   const { head, body, end } = readTable(tokens, start)
   const headers = head.cells.map((c) => cellText(c.inline))
   const texts = headers.map((_, c) => body.map((r) => cellText(r.cells[c].inline)))
+  if (isCrosswalk(headers) && body.length) {
+    const rows = body.map((r) => r.cells.map((c) => cellText(c.inline)))
+    tokens.splice(start, end - start + 1, raw(crosswalk(headers, rows, (t) => tint([{ type: 'text', content: t }])[0].content), 'html_block'))
+    return
+  }
   const parsed = headers.map((h, c) => texts[c].map((t) => parse(t, date, h)))
   const kinds = headers.map((h, c) => columnKind(h, parsed[c]))
-  const { id, sub, cols, hidden } = plan(headers, texts, kinds)
+  const { heading, note } = sectionOf(tokens, start)
+  const { id, sub, tail, bar, cols, hidden } = plan(headers, texts, kinds, quadrantRule(heading, note, headers, used))
+  // 滿格至少代表 1 倍，量縮的表才看得出離常態多遠
+  const full = bar < 0 ? 0 : Math.max(1, ...parsed[bar].map((p) => (p.kind === 'num' ? p.value : 0)))
 
   const cls = cols.map((col, c) => [
     kinds[c] === 'num' ? 'num' : col.long ? 'long' : 'txt', col.wrap && 'wrap', col.level !== 's' && col.level, c === id && 'id',
@@ -132,7 +143,14 @@ function layoutTable(tokens, start, { category, date }) {
 
   body.forEach((row, r) => row.cells.forEach(({ inline }, c) => {
     if (cols[c].long && hidden.s) inline.children = [raw('<div class="cl">'), ...inline.children, raw('</div>')]
-    if (c === id && sub >= 0 && texts[sub][r]) inline.children.push(raw(`<small>${esc(texts[sub][r])}</small>`))
+    if (c === bar && parsed[c][r].kind === 'num') {
+      inline.children = [raw(`<span class="bar" style="--w:${Math.round((parsed[c][r].value / full) * 100)}%">`), ...inline.children, raw('</span>')]
+    }
+    if (c === id && sub >= 0 && texts[sub][r]) {
+      const unit = tail < 0 ? '' : /[(（](.+)[)）]/.exec(headers[tail])?.[1] || ''
+      const more = tail < 0 || !texts[tail][r] ? '' : `<i> · ${esc(texts[tail][r])}${esc(unit)}</i>`
+      inline.children.push(raw(`<small>${esc(texts[sub][r])}${more}</small>`))
+    }
   }))
   if (hidden.s) {
     head.close.meta = '<th class="go"></th>'
@@ -143,7 +161,12 @@ function layoutTable(tokens, start, { category, date }) {
   tokens.splice(end, 1, tokens[end], ...extra, raw('</div>', 'html_block'))
 }
 
-md.core.ruler.after('inline', 'tables', ({ tokens, env }) => {
+md.core.ruler.after('inline', 'parens', ({ tokens }) => {
+  for (const t of tokens) {
+    if (t.type === 'inline' && t.meta?.paren) t.children.push(raw(`<details class="pn"><summary>註</summary>${esc(t.meta.paren)}</details>`))
+  }
+})
+md.core.ruler.after('parens', 'tables', ({ tokens, env }) => {
   for (let i = 0; i < tokens.length; i++) if (tokens[i].type === 'table_open') layoutTable(tokens, i, env)
 })
 
@@ -159,10 +182,6 @@ R.blockquote_open = (t, i) => {
     : `<div class="${cls}"><div class="callout-title">${head}</div>`
 }
 R.blockquote_close = (t, i) => (t[i].meta ? (t[i].meta.fold ? '</details>' : '</div>') : '</blockquote>')
-R.paragraph_open = (t, i, opts, env, self) => (t[i].meta
-  ? `<details class="fold"><summary><b>${t[i].meta.label}</b> ${esc(t[i].meta.brief)}</summary><p>`
-  : self.renderToken(t, i, opts))
-R.paragraph_close = (t, i, opts, env, self) => (t[i].meta ? '</p></details>' : self.renderToken(t, i, opts))
 R.table_open = (t, i) => `<div class="${t[i].meta}"><table class="tb">`
 R.table_close = () => '</table>'
 R.tr_close = (t, i) => `${t[i].meta || ''}</tr>\n`
@@ -180,7 +199,7 @@ export function render(source, { category = '', date = '' } = {}) {
     .replace(/^---\n[\s\S]*?\n---\n/, '') // frontmatter
     .replace(/<!--[\s\S]*?-->/g, '')
     .replace(/!?\[\[([^\]|\n]+)(?:\\?\|([^\]\n]+))?\]\]/g, (_, page, alias) => alias || page)
-  const tokens = md.parse(text, { category, date })
+  const tokens = md.parse(text, { category, date, used: new Set() })
   const toc = []
   tokens.forEach((t, i) => {
     if (t.type !== 'heading_open') return

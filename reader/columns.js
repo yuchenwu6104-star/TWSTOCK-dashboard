@@ -6,6 +6,7 @@ import { clean, isCodeHeader, isNameHeader } from './client/values.js'
 //   lead  手機上優先顯示的欄位，依重要性排列；放不下時從後面捨去
 //   id    每列的主體欄位，預設是第一欄
 //   sub   手機上以小字放在主體下方的欄位
+//   tail  放不進手機時，接在小字後面的欄位（取第一個放不下的）
 export const RULES = [
   { has: /美股訊號/, lead: [/台股今日實際/] },
   { has: /時間\(ET\)/, id: /時間\(TW\)/ },
@@ -47,6 +48,27 @@ export const SCORES = [
 ]
 const OTHER = 40
 
+// 四象限的四張表欄位相同，手機上各多帶一欄：先看當天備註提到什麼，沒提到就用預設，四張不重複
+const QUADRANTS = [['量增漲', /^Δ名次/], ['量增跌', /^開盤%/], ['量縮跌', /^族群$/], ['量縮漲', /^當沖%/]]
+const ECHOES = [
+  [/名次|Δ/, /^Δ名次/], [/開 ?[+−-]?\d|開盤|開[高低]/, /^開盤%/], [/族群/, /^族群$/], [/當沖/, /^當沖%/], [/振幅/, /^振幅/], [/市值/, /^市值/],
+]
+
+// heading = 表格所屬標題，note = 該段備註，used = 這篇報告前面幾張已用掉的欄位
+export function quadrantRule(heading, note, headers, used) {
+  const quadrant = QUADRANTS.find(([name]) => heading.includes(name))
+  if (!quadrant || !headers.some((h) => /^量比/.test(clean(h)))) return undefined
+  const free = (re) => !used.has(String(re)) && headers.some((h) => re.test(clean(h)))
+  const echoed = ECHOES.filter(([said, col]) => said.test(note) && free(col)).map(([, col]) => col)
+  const isDefault = (re) => String(re) === String(quadrant[1])
+  const extra = echoed.find(isDefault) || echoed[0] || (free(quadrant[1]) ? quadrant[1] : ECHOES.map(([, col]) => col).find(free))
+  if (extra) used.add(String(extra))
+  return { lead: [/^量比/, /收盤%|漲跌/, extra, /^成交/].filter(Boolean), tail: [extra, /^成交/].filter(Boolean) }
+}
+
+// 倍數欄畫長條，一張表只畫一欄（優先畫手機上看得到的那欄）
+const BAR = /^(?:量比|相對市場|族群量比)/
+
 const MAX_VALUES = 3 // 手機每列除了主體以外最多幾個欄位
 // 各級距可用寬度（px）：s 以 360px 寬手機為準，m、l 對應 reader.css 的 @container 門檻
 const TIERS = { s: { width: 302, pad: 12 }, m: { width: 600, pad: 20 }, l: { width: 900, pad: 20 } }
@@ -69,11 +91,12 @@ function measure(header, cells, kind) {
 }
 
 // headers、columns[c] = 該欄每格文字、kinds[c] = values.js 的欄位型別
-// 回傳 { id, sub, cols: [{ level: 's'|'m'|'l'|'x', long, wrap }], hidden: { s, m, l } }
+// special = quadrantRule() 的結果，優先於 RULES
+// 回傳 { id, sub, tail, bar, cols: [{ level: 's'|'m'|'l'|'x', long, wrap }], hidden: { s, m, l } }
 // level 是「從哪個級距開始顯示」，x 只出現在點開的完整資料裡
-export function plan(headers, columns, kinds) {
+export function plan(headers, columns, kinds, special) {
   const names = headers.map(clean)
-  const rule = RULES.find((r) => r.has.test(names.join('|'))) || {}
+  const rule = special || RULES.find((r) => r.has.test(names.join('|'))) || {}
   const find = (re) => (re ? names.findIndex((n) => re.test(n)) : -1)
   const cols = headers.map((h, c) => ({ ...measure(names[c], columns[c], kinds[c]), level: 'x' }))
 
@@ -124,6 +147,9 @@ export function plan(headers, columns, kinds) {
       cols[c].level = tier
     }
   }
+  const bars = rest.filter((c) => kinds[c] === 'num' && BAR.test(names[c]))
+  const bar = columns[0].length > 2 ? bars.find((c) => cols[c].level === 's') ?? bars[0] ?? -1 : -1
+  const tail = (rule.tail || []).map(find).find((c) => c >= 0 && cols[c].level !== 's') ?? -1
   const hiddenAt = (levels) => cols.some((c) => !levels.includes(c.level))
-  return { id, sub, cols, hidden: { s: hiddenAt('s'), m: hiddenAt('sm'), l: hiddenAt('sml') } }
+  return { id, sub, tail, bar, cols, hidden: { s: hiddenAt('s'), m: hiddenAt('sm'), l: hiddenAt('sml') } }
 }
