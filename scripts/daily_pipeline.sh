@@ -1,7 +1,7 @@
 #!/bin/bash
 # 戰情儀表板每日本機 pipeline
 # 排程：每交易日 21:00（等 market_daily + market_supplementary 都更新完）
-# 流程：跑 pipeline → build site → git push → GitHub Pages 自動部署
+# 流程：跑 pipeline → build site → git push → Cloudflare Pages 自動部署
 set -euo pipefail
 
 PROJECT_DIR="/Users/slking/戰情儀表板"
@@ -27,10 +27,8 @@ echo "[2/4] Backfill partial days..." >> "$LOG"
 echo "[3/4] Building site..." >> "$LOG"
 "$VENV" generator/build_site.py >> "$LOG" 2>&1
 
-# Step 4: Git push
+# Step 4: Git push（與報告排程共用同一把鎖）
 echo "[4/4] Pushing to GitHub..." >> "$LOG"
-git add -A
-git commit -m "daily update $(date +%Y%m%d)" >> "$LOG" 2>&1 || true
-git push >> "$LOG" 2>&1
+scripts/with_lock.sh scripts/publish.sh "daily update $(date +%Y%m%d)" -A >> "$LOG" 2>&1
 
 echo "=== Done ===" >> "$LOG"

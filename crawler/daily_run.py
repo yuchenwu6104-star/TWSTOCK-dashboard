@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""每日主 pipeline：爬蟲 → 漲停篩選 → 概念分類 → LLM 摘要 → 券商分點 → 處置預測 → 生成網站。"""
+"""每日主 pipeline：爬蟲 → 漲停篩選 → 概念分類 → LLM 摘要 → 券商分點 → 注意股刷新 → 生成網站。"""
 
 import datetime
 import duckdb
@@ -16,7 +16,6 @@ from db.init_db import init_db
 from crawler.twse_api import fetch_twse, fetch_tpex, save_daily_prices
 from crawler.concept_classifier import load_universe_map, classify_stocks, save_stock_meta
 from crawler.llm_summary import generate_theme_summaries
-from crawler.disposal_forecast import compute_forecast, sync_to_local_db
 from crawler.broker_data import fetch_multiple_stocks, save_broker_data
 
 # DISP_DB imported from db.paths
@@ -247,14 +246,6 @@ def run(trade_date: datetime.date = None, skip_broker: bool = False):
     print(f"\n🚨 Step 7: 刷新注意股/處置股...")
     refresh_attention_events(trade_date)
 
-    # Step 8: 處置預測
-    print(f"\n🔮 Step 8: 處置預測...")
-    forecast = compute_forecast(trade_date)
-    sync_to_local_db(forecast, DB_PATH)
-    print(f"  處置中: {len(forecast['in_disposal'])} 檔")
-    print(f"  差1次: {len(forecast['almost'])} 檔")
-    print(f"  差2次: {len(forecast['two_more'])} 檔")
-
     # 結果
     result = {
         "date": date_str,
@@ -271,7 +262,6 @@ def run(trade_date: datetime.date = None, skip_broker: bool = False):
             }
             for name, info in themes_raw.items()
         },
-        "disposal_forecast": forecast,
         "stock_reasons": all_reasons,
         "warnings": warnings,
     }

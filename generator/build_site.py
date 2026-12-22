@@ -12,7 +12,6 @@ from jinja2 import Environment, FileSystemLoader
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 from db.paths import DB_PATH, SUPP_DB
 from crawler.concept_classifier import THEME_ICON
-from crawler.disposal_forecast import compute_forecast
 from crawler.broker_data import get_top_brokers
 from crawler.nextday_performance import compute_nextday, compute_history
 from crawler.stats_aggregate import compute_stats
@@ -96,30 +95,10 @@ def _build_bar_chart_data(buy_top: list, sell_top: list) -> dict:
 
     return {"buy_rank": buy_rank, "sell_rank": sell_rank}
 
-OUTPUT_DIR = os.path.join(os.path.dirname(__file__), "..", "docs")
+OUTPUT_DIR = os.path.join(os.path.dirname(__file__), "..", "docs", "limitup")
 TEMPLATE_DIR = os.path.join(os.path.dirname(__file__), "templates")
 
 ARCHIVE_DAYS = 180
-
-# 處置門檻條件（靜態資料）
-DISPOSAL_CONDITIONS = [
-    {"name": "3①", "description": "連續3個營業日經第1款公布注意交易資訊即處置"},
-    {"name": "5", "description": "連續5個營業日經第1~8款公布注意交易資訊即處置"},
-    {"name": "6", "description": "最近10個營業日內有6日經第1~8款公布注意交易資訊即處置"},
-    {"name": "12", "description": "最近30個營業日內有12日經第1~8款公布注意交易資訊即處置"},
-]
-
-TRIGGER_CONDITIONS = [
-    {"name": "第1款", "description": "漲幅/跌幅/週轉率異常"},
-    {"name": "第2款", "description": "本益比/股價淨值比異常"},
-    {"name": "第3款", "description": "交易量異常"},
-    {"name": "第4款", "description": "週轉率異常"},
-    {"name": "第5款", "description": "單一券商買賣占比過高"},
-    {"name": "第6款", "description": "本益比/股價淨值比/週轉率/集中度綜合"},
-    {"name": "第7款", "description": "券資比異常放大"},
-    {"name": "第8款", "description": "TDR溢折價異常"},
-]
-
 
 def _get_theme_icon(theme_name: str) -> str:
     return THEME_ICON.get(theme_name, "📊")
@@ -140,21 +119,6 @@ def _last_trading_day(d: datetime.date = None) -> datetime.date:
     while d.weekday() >= 5 or d in _TW_HOLIDAYS:
         d -= datetime.timedelta(days=1)
     return d
-
-
-_forecast_cache = {}
-
-
-def _cached_forecast(d):
-    """compute_forecast 快取，避免歷史頁重複計算。"""
-    key = str(d)
-    if key not in _forecast_cache:
-        _forecast_cache[key] = compute_forecast(d)
-    return _forecast_cache[key]
-
-
-def _cached_forecast_clear():
-    _forecast_cache.clear()
 
 
 def build(trade_date: datetime.date = None):
@@ -392,57 +356,7 @@ def build(trade_date: datetime.date = None):
     with open(os.path.join(OUTPUT_DIR, "nextday.html"), "w", encoding="utf-8") as f:
         f.write(html)
 
-    # ---------- 4. 處置標準 (disposal-forecast.html) ----------
-    tpl_disposal = env.get_template("disposal-forecast.html")
-    # 最新頁用今天（確保今天生效的處置納入）
-    forecast = compute_forecast(datetime.date.today())
-
-    disposal_stats = {
-        "almost": len(forecast["almost"]),
-        "two_more": len(forecast["two_more"]),
-        "in_disposal": len(forecast["in_disposal"]),
-    }
-    # 轉格式給模板
-    almost_stocks = [
-        {"code": s["symbol"], "name": s["name"], "market": s.get("exchange", "TWSE"),
-         "rule": s["rule_id"], "count": s["count"], "threshold": s["threshold"]}
-        for s in forecast["almost"]
-    ]
-    two_more_stocks = [
-        {"code": s["symbol"], "name": s["name"], "market": s.get("exchange", "TWSE"),
-         "rule": s["rule_id"], "count": s["count"], "threshold": s["threshold"]}
-        for s in forecast["two_more"]
-    ]
-    in_disposal_stocks = [
-        {"code": s["symbol"], "name": s["name"],
-         "exchange": s.get("exchange", "TWSE"),
-         "level": s.get("level", 1),
-         "start_date": s["start_date"], "end_date": s["end_date"],
-         "interval": s["interval"],
-         "rule_group": s["rule_group"]}
-        for s in forecast["in_disposal"]
-    ]
-
-    # 最新頁：後一天 disable，前一天指向前一個歷史日
-    disp_prev = avail_dates[0] if avail_dates else None  # 指向最新日的歷史版
-    html = tpl_disposal.render(
-        site_root="", page_suffix="",
-        date=date_str, date_compact=date_compact,
-        applicable_date=str(datetime.date.today()),
-        stats=disposal_stats,
-        almost_stocks=almost_stocks,
-        two_more_stocks=two_more_stocks,
-        in_disposal_stocks=in_disposal_stocks,
-        stocks=forecast.get("stocks", {}),
-        conditions=TRIGGER_CONDITIONS,
-        prev_date=disp_prev,
-        next_date=None,  # 最新頁沒有後一天
-    )
-    with open(os.path.join(OUTPUT_DIR, "disposal.html"), "w", encoding="utf-8") as f:
-        f.write(html)
-    print(f"✓ disposal-forecast.html ({disposal_stats['almost']} 差1次, {disposal_stats['in_disposal']} 處置中)")
-
-    # ---------- 5. 統計分析頁 (stats.html) ----------
+    # ---------- 4. 統計分析頁 (stats.html) ----------
     tpl_stats = env.get_template("stats.html")
     stats_data = compute_stats(trade_date, lookback_days=7)
 
@@ -471,7 +385,7 @@ def build(trade_date: datetime.date = None):
             f.write(html)
         print(f"✓ stats.html ({len(stats_data['dates'])}天, {len(stats_data['theme_table'])}族群, {len(stats_data['stock_table'])}股)")
 
-    # ---------- 6. 歷史日期頁面 ----------
+    # ---------- 5. 歷史日期頁面 ----------
     build_history_pages(trade_date, env, avail_dates)
 
     # ---------- 清理舊頁 ----------
@@ -481,17 +395,15 @@ def build(trade_date: datetime.date = None):
 
 
 def build_history_pages(current_date: datetime.date, env, avail_dates: list[str]):
-    """生成歷史日期的三種頁面：index / nextday / disposal。"""
+    """生成歷史日期的頁面：index / nextday。"""
     import json as _json
     con = duckdb.connect(DB_PATH, read_only=True)
     tpl_index = env.get_template("index.html")
     tpl_nextday = env.get_template("nextday-performance.html")
-    tpl_disposal = env.get_template("disposal-forecast.html")
     current_compact = current_date.strftime("%Y%m%d")
 
     idx_count = 0
     nd_count = 0
-    disp_count = 0
 
     for date_compact in avail_dates:
         d = datetime.datetime.strptime(date_compact, "%Y%m%d").date()
@@ -617,55 +529,12 @@ def build_history_pages(current_date: datetime.date, env, avail_dates: list[str]
                 nd_count += 1
                 break
 
-        # ---- 3. Disposal 歷史頁 ----
-        forecast = _cached_forecast(d)
-        if forecast.get("in_disposal") or forecast.get("almost"):
-            disp_stats = {
-                "almost": len(forecast["almost"]),
-                "two_more": len(forecast["two_more"]),
-                "in_disposal": len(forecast["in_disposal"]),
-            }
-            almost_s = [{"code": s["symbol"], "name": s["name"],
-                         "market": s.get("exchange", "TWSE"),
-                         "rule": s["rule_id"], "count": s["count"],
-                         "threshold": s["threshold"]}
-                        for s in forecast["almost"]]
-            two_more_s = [{"code": s["symbol"], "name": s["name"],
-                           "market": s.get("exchange", "TWSE"),
-                           "rule": s["rule_id"], "count": s["count"],
-                           "threshold": s["threshold"]}
-                          for s in forecast["two_more"]]
-            in_disp_s = [{"code": s["symbol"], "name": s["name"],
-                          "exchange": s.get("exchange", "TWSE"),
-                          "level": s.get("level", 1),
-                          "start_date": s["start_date"], "end_date": s["end_date"],
-                          "interval": s["interval"], "rule_group": s["rule_group"]}
-                         for s in forecast["in_disposal"]]
-
-            html = tpl_disposal.render(
-                site_root="", page_suffix=suffix,
-                date=d.strftime("%Y-%m-%d"), date_compact=date_compact,
-                applicable_date=forecast.get("applicable_date", ""),
-                stats=disp_stats,
-                almost_stocks=almost_s, two_more_stocks=two_more_s,
-                in_disposal_stocks=in_disp_s,
-                stocks=forecast.get("stocks", {}),
-                conditions=TRIGGER_CONDITIONS,
-                prev_date=prev_dc,
-                next_date=next_dc,
-            )
-            with open(os.path.join(OUTPUT_DIR, f"disposal{suffix}.html"), "w", encoding="utf-8") as f:
-                f.write(html)
-            disp_count += 1
-
     con.close()
     parts = []
     if idx_count:
         parts.append(f"index {idx_count}")
     if nd_count:
         parts.append(f"nextday {nd_count}")
-    if disp_count:
-        parts.append(f"disposal {disp_count}")
     if parts:
         print(f"✓ 歷史頁: {', '.join(parts)}")
 
