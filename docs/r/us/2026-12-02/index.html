@@ -1,0 +1,2604 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>美股收盤觀察 2026-12-02</title>
+<meta name="description" content="一句話定性：半導體單獨失血、防禦與醫療接棒的輪動盤。SOXX −2.55%／SMH −2.51%，半導體 14 檔中 13 檔收黑（只有 MRVL +0.16%），但官方收盤列上漲比 61.3%、中位數 +0.529%——多數中大型股收紅，S&amp;P 只被 NVDA／Alphabet／TSM 拖到平盤（−0.04%）。權值貢獻（eod_close 官方收盤）：NVDA −115.5B、Alphabet −98.4B、TSM −39.2B；LLY +32.4B、SPCX +32.7B、V +15.4B 撐盤。類股 ETF：XBI +2.45%、XLV +1.69%、XLU +1.39%、XLP +1.27% 領漲，XLK −0.89% 墊底（不含 SMH/SOXX）。">
+<meta property="og:title" content="美股收盤觀察 2026-12-02">
+<meta property="og:description" content="一句話定性：半導體單獨失血、防禦與醫療接棒的輪動盤。SOXX −2.55%／SMH −2.51%，半導體 14 檔中 13 檔收黑（只有 MRVL +0.16%），但官方收盤列上漲比 61.3%、中位數 +0.529%——多數中大型股收紅，S&amp;P 只被 NVDA／Alphabet／TSM 拖到平盤（−0.04%）。權值貢獻（eod_close 官方收盤）：NVDA −115.5B、Alphabet −98.4B、TSM −39.2B；LLY +32.4B、SPCX +32.7B、V +15.4B 撐盤。類股 ETF：XBI +2.45%、XLV +1.69%、XLU +1.39%、XLP +1.27% 領漲，XLK −0.89% 墊底（不含 SMH/SOXX）。">
+<link rel="stylesheet" href="../../../assets/reader.css">
+<script type="module" src="../../../assets/report.js"></script>
+</head>
+<body><div class="r-app">
+<nav class="r-bar">
+<a href="../../../" class="r-back">‹ 首頁</a>
+<span class="r-step"><a href="../2026-12-01/" aria-label="前一份 2026-12-01">‹</a><b>美股 12/2（三）</b><a href="../2026-12-03/" aria-label="後一份 2026-12-03">›</a></span>
+<button type="button" class="r-tocbtn">目錄</button>
+</nav>
+<dialog class="r-sheet"><div><header><b>目錄</b><button type="button">關閉</button></header><ol class="r-toc"><li class="h2"><a href="#s2">🎯 今日判讀</a></li><li class="h2"><a href="#s3">📖 盤中劇本</a></li><li class="h2"><a href="#s4">🌡️ 市場體溫</a></li><li class="h2"><a href="#s5">🏭 族群 Heatmap</a></li><li class="h2"><a href="#s6">🔥 成交額 TOP 15 + 量能分佈</a></li><li class="h2"><a href="#s7">🔗 半導體深度</a></li><li class="h3"><a href="#s8">逐輪軌跡（RTH 快照，chg%）</a></li><li class="h3"><a href="#s9">NVDA vs 二線 spread</a></li><li class="h3"><a href="#s10">多日背景</a></li><li class="h3"><a href="#s11">基本面錨點（us_report.fundamentals_anchor --as-of 2026-12-02，SEC PIT，GAAP）</a></li><li class="h3"><a href="#s12">盤中動量軌跡分類</a></li><li class="h2"><a href="#s13">🏢 FAANG + 大型科技</a></li><li class="h3"><a href="#s14">6b. 跨股分歧（台股含義）</a></li><li class="h2"><a href="#s15">📈📉 大型股漲跌幅</a></li><li class="h2"><a href="#s16">🏔️ 52 週新高 / 新低</a></li><li class="h2"><a href="#s17">🌙 盤前盤後異動</a></li><li class="h3"><a href="#s18">盤前異動（PRE 末輪 22:00，市值 &gt;5B，|盤前%|≥5）</a></li><li class="h3"><a href="#s19">盤後異動（AFTER 最新輪 05:50，市值 &gt;5B；盤後仍在進行中）</a></li><li class="h3"><a href="#s20">🌃 夜盤收盤更新（補記：2026-12-02 session 夜盤收盤，TW 16:00 = 04:00 ET，overnight_price）</a></li><li class="h2"><a href="#s21">📅 本週行事曆 + Upcoming 財報</a></li><li class="h3"><a href="#s22">10a-0. 已公布財報（8-K Item 2.02，EDGAR accepted）</a></li><li class="h3"><a href="#s23">10a. 即將公布財報（往後 10 天，NDX 成分股＋相關）</a></li><li class="h3"><a href="#s24">10a-2. 特殊訊號掃描 ⚠️</a></li><li class="h3"><a href="#s25">10b. 經濟數據</a></li><li class="h2"><a href="#s26">🌐 宏觀交叉指標</a></li><li class="h2"><a href="#s27">🇹🇼 台股開盤行動指引</a></li><li class="h3"><a href="#s28">⏱️ 時序對齊</a></li><li class="h3"><a href="#s29">11a. 高確定性</a></li><li class="h3"><a href="#s30">11b. 主題子鏈（渲染器 us_report.supply_chain_action，06:00 台股未開盤，「今日」欄＝12/02 台股收盤）</a></li><li class="h4"><a href="#s31">①a AI GPU/運算 — NVDA −3.16%（法規事件）、AMD −1.28%</a></li><li class="h4"><a href="#s32">③ 半導體設備 — AMAT −4.15%、LRCX −3.88%、KLAC −3.73%、ASML −1.58%</a></li><li class="h4"><a href="#s33">⑦ 記憶體 — SNDK −4.05%、MU −1.65%</a></li><li class="h4"><a href="#s34">⑧ 晶圓代工成熟製程 — TSM −2.04%</a></li><li class="h4"><a href="#s35">CSP 個別映射 — GOOGL −2.78%（單一 CSP，不觸發 CSP 共同供應鏈）</a></li><li class="h3"><a href="#s36">11b-2. peer 映射迭代（tw_quotes.py --daily，2026-12-02 台股收盤）</a></li><li class="h3"><a href="#s37">11b-3. 🔵 題材連動（觀察用，非方向斷言）</a></li><li class="h3"><a href="#s38">11c. 宏觀疊加</a></li><li class="h3"><a href="#s39">11d. 低確定性 / 觀察</a></li><li class="h3"><a href="#s40">11e. 🔄 peer 映射透明度</a></li><li class="h2"><a href="#s41">📌 數據觀察</a></li></ol></div></dialog>
+<div class="r-layout"><aside><ol class="r-toc"><li class="h2"><a href="#s2">🎯 今日判讀</a></li><li class="h2"><a href="#s3">📖 盤中劇本</a></li><li class="h2"><a href="#s4">🌡️ 市場體溫</a></li><li class="h2"><a href="#s5">🏭 族群 Heatmap</a></li><li class="h2"><a href="#s6">🔥 成交額 TOP 15 + 量能分佈</a></li><li class="h2"><a href="#s7">🔗 半導體深度</a></li><li class="h3"><a href="#s8">逐輪軌跡（RTH 快照，chg%）</a></li><li class="h3"><a href="#s9">NVDA vs 二線 spread</a></li><li class="h3"><a href="#s10">多日背景</a></li><li class="h3"><a href="#s11">基本面錨點（us_report.fundamentals_anchor --as-of 2026-12-02，SEC PIT，GAAP）</a></li><li class="h3"><a href="#s12">盤中動量軌跡分類</a></li><li class="h2"><a href="#s13">🏢 FAANG + 大型科技</a></li><li class="h3"><a href="#s14">6b. 跨股分歧（台股含義）</a></li><li class="h2"><a href="#s15">📈📉 大型股漲跌幅</a></li><li class="h2"><a href="#s16">🏔️ 52 週新高 / 新低</a></li><li class="h2"><a href="#s17">🌙 盤前盤後異動</a></li><li class="h3"><a href="#s18">盤前異動（PRE 末輪 22:00，市值 &gt;5B，|盤前%|≥5）</a></li><li class="h3"><a href="#s19">盤後異動（AFTER 最新輪 05:50，市值 &gt;5B；盤後仍在進行中）</a></li><li class="h3"><a href="#s20">🌃 夜盤收盤更新（補記：2026-12-02 session 夜盤收盤，TW 16:00 = 04:00 ET，overnight_price）</a></li><li class="h2"><a href="#s21">📅 本週行事曆 + Upcoming 財報</a></li><li class="h3"><a href="#s22">10a-0. 已公布財報（8-K Item 2.02，EDGAR accepted）</a></li><li class="h3"><a href="#s23">10a. 即將公布財報（往後 10 天，NDX 成分股＋相關）</a></li><li class="h3"><a href="#s24">10a-2. 特殊訊號掃描 ⚠️</a></li><li class="h3"><a href="#s25">10b. 經濟數據</a></li><li class="h2"><a href="#s26">🌐 宏觀交叉指標</a></li><li class="h2"><a href="#s27">🇹🇼 台股開盤行動指引</a></li><li class="h3"><a href="#s28">⏱️ 時序對齊</a></li><li class="h3"><a href="#s29">11a. 高確定性</a></li><li class="h3"><a href="#s30">11b. 主題子鏈（渲染器 us_report.supply_chain_action，06:00 台股未開盤，「今日」欄＝12/02 台股收盤）</a></li><li class="h4"><a href="#s31">①a AI GPU/運算 — NVDA −3.16%（法規事件）、AMD −1.28%</a></li><li class="h4"><a href="#s32">③ 半導體設備 — AMAT −4.15%、LRCX −3.88%、KLAC −3.73%、ASML −1.58%</a></li><li class="h4"><a href="#s33">⑦ 記憶體 — SNDK −4.05%、MU −1.65%</a></li><li class="h4"><a href="#s34">⑧ 晶圓代工成熟製程 — TSM −2.04%</a></li><li class="h4"><a href="#s35">CSP 個別映射 — GOOGL −2.78%（單一 CSP，不觸發 CSP 共同供應鏈）</a></li><li class="h3"><a href="#s36">11b-2. peer 映射迭代（tw_quotes.py --daily，2026-12-02 台股收盤）</a></li><li class="h3"><a href="#s37">11b-3. 🔵 題材連動（觀察用，非方向斷言）</a></li><li class="h3"><a href="#s38">11c. 宏觀疊加</a></li><li class="h3"><a href="#s39">11d. 低確定性 / 觀察</a></li><li class="h3"><a href="#s40">11e. 🔄 peer 映射透明度</a></li><li class="h2"><a href="#s41">📌 數據觀察</a></li></ol></aside><main>
+<article class="r-doc" data-category="us" data-date="2026-12-02">
+<h1 id="s1">🇺🇸 美股觀察 — 2026-12-02（週三）</h1>
+<blockquote><p>指數收盤（index_gate 驗證）：S&amp;P 500 7,401.26（−0.04%）｜Nasdaq Composite 24,689.01（−0.45%，終止連 3 日收紅）｜Dow 51,257.32（+0.63%）——半導體殺、醫療／金融／必需撐盤的分化盤。<br>
+資料來源：Futu OpenAPI 全市場快照 92 輪（PRE 9／RTH 79／AFTER 4；2026-12-02 18:00 ~ 12-03 05:50 TW，冬令時間；盤後輪仍在累加）。<br>
+收盤口徑：eod_close 官方日線（<strong>暫定</strong>：盤後成交仍在累加，次日定稿）。<code>eod_runs</code> status=<strong>warn</strong>、finality=provisional、覆蓋率 99.5%（1,625/1,633）、收盤輪過期 0.1%、px_conflict 2 檔（AUS.U、WSO.B，皆小型/冷門股別，不採官方日線）。<br>
+⚠️ EOD warn 項：<code>final_bar_revised</code>——CBSH 11/23、11/24、11/25、11/27 已定稿日量重抓後又 −4.8%（供應商修正）；<code>corp_action_ambiguous</code>——DDC（ex 11/30）、TRUG（ex 12/01）eod_bars 拆股基準判不出、未修，相關指標 unavailable。info：246 筆暫定日量重抓後變動 &gt;3%（盤後成交累加，屬預期）。<br>
+ℹ️ 公司行動：<code>corp_action_unverified</code>：EMBJ（ex 11/17 ≈×0.25）、SITC（ex 08/03 ≈×1.33）未查證，量比／52 週／P/E 標 unavailable；WCT（EPS/PE）、XXII（52 週高低）Futu 欄仍為拆股前基準，已清空。SNDK 8-for-1（ex 11/20，SEC/Yahoo/Futu 查證）序列已一致化。</p>
+</blockquote><hr>
+<h2 id="s2">🎯 今日判讀</h2>
+<p><strong>一句話定性</strong>：<strong>半導體單獨失血、防禦與醫療接棒的輪動盤</strong>。SOXX −2.55%／SMH −2.51%，半導體 14 檔中 13 檔收黑（只有 MRVL +0.16%），但官方收盤列上漲比 61.3%、中位數 +0.529%——多數中大型股收紅，S&amp;P 只被 NVDA／Alphabet／TSM 拖到平盤（−0.04%）。權值貢獻（eod_close 官方收盤）：NVDA −115.5B、Alphabet −98.4B、TSM −39.2B；LLY +32.4B、SPCX +32.7B、V +15.4B 撐盤。類股 ETF：XBI +2.45%、XLV +1.69%、XLU +1.39%、XLP +1.27% 領漲，XLK −0.89% 墊底（不含 SMH/SOXX）。</p>
+<p><strong>當晚最大事件與因果鏈</strong>：</p>
+<ol>
+<li><strong>NVDA −3.16%：DOJ 晶片走私調查傳票</strong>——據 ABC News／Yahoo Finance，NVIDIA 近幾週收到司法部傳票，身分是<strong>證人而非調查對象</strong>（司法部長 Blanche 表示公司配合調查），案件涉及新加坡 Megaspeed 與 Super Micro 產品疑似轉運中國；同日參議員 Warren、Wyden 去函質疑 NVIDIA 會計處理（CNBC）。這是 A 類（調查存在）＋B 類（市場解讀）。NVDA 開盤 −2.93% 後全日在 −2.2%~−4.5% 間震盪，收盤 −3.16%。半導體同日普跌，據 Reuters（StockTitan 轉引），AI 股前一日反彈「出現疲態」，加上市場評估下週 FOMC 升息幅度——無法把全部跌幅歸因於 NVDA 單一事件（C 類推測）。</li>
+<li><strong>12/01 盤後財報的隔日反應</strong>：MRVL 新聞稿（8-K EX-99.1，accepted 12/01 16:06 ET）FY2027Q3 營收 $3.155B（YoY +52%）、Q4 指引 $3.9B ±5%，盤中開低 −2.08% 走高收 +0.16%；CRDO 營收 $540.2M（YoY +101.5%）但非 GAAP 毛利率 67.6%、Q3 指引 65.0%~67.0%，收 −3.42%（據 Barron's，市場聚焦毛利率收縮，B 類）；MDB −19.38%、NTAP −6.78% 財報後重挫（皆上修全年指引，市場反應原因見 Step 7）。</li>
+<li><strong>盤後（台北 05:06 起）軟體財報分歧</strong>：CRM 公布 FY2027Q3 營收 $11.6B（YoY +13%），Q4 營收指引 $12.14B~$12.29B（YoY +8%~10%）——據 CNBC／Benzinga 低於市場預期，05:50 輪盤後 <strong>−9.55%</strong>；SNOW 營收 $1.74B（YoY +43%）、上修全年產品營收指引到 $6.232B，盤後 <strong>+8.27%</strong>。</li>
+<li><strong>宏觀</strong>：ADP 11 月民間就業 +7.6 萬（10 月下修至 6.7 萬）；VIX 18.38（−4.57%）、10Y 5.08%（+2bp）、DXY 104.85（+0.12%）。12/4 非農、12/9 FOMC 仍是本週後段主軸。</li>
+</ol>
+<p><strong>子鏈方向</strong>：</p>
+<ul>
+<li>🔴 <strong>2330 台積電</strong>：TSM ADR −2.04%（全日區間震盪，落後大盤 2.11pp、略強於半導體族群 0.49pp）。2330 12/02 收 +1.32%（外資買超台積電，據鉅亨網）已反映 12/01 美股大漲，今晨面對 TSM 回吐。</li>
+<li>🔴 <strong>設備</strong>：AMAT −4.15%、LRCX −3.88%、KLAC −3.73% 為 14 檔最弱，ASML −1.58% 相對抗跌。</li>
+<li>🔴 <strong>記憶體</strong>：SNDK −4.05%、MU −1.65%（MU 盤中一度 +2.09%，尾盤翻黑）。台股記憶體 12/02 已先跌（華邦電 −6.56%、南亞科 −3.12%）。</li>
+<li>🟡 <strong>ASIC</strong>：MRVL +0.16%、AVGO −0.44%，相對抗跌；台股 12/02 世芯 −7.09%、創意 +3.74% 分歧。</li>
+<li>🔴 <strong>AI GPU/運算</strong>：NVDA −3.16%（個別利空）、AMD −1.28%。</li>
+<li>🟡 <strong>CSP 分化</strong>：GOOGL −2.78% 單獨走弱，MSFT +0.23%、AMZN −0.00%、META −0.26%，不構成齊動。</li>
+</ul>
+<p><strong>宏觀疊加</strong>：VIX 回落到 18.38，風險情緒未惡化；10Y 5.08% 仍在 5% 上方，台股高本益比 AI 族群估值壓力未解除；DXY 小升，對外資匯率面中性偏逆風。</p>
+<p><strong>台股 12/03（週四）開盤關注點</strong>：</p>
+<ol>
+<li><strong>2330 台積電</strong>：TSM −2.04%，2330 12/02 逆勢 +1.32%，今晨偏回吐方向，連動幅度不確定。</li>
+<li><strong>設備鏈（3680 家登、3413 京鼎、8091 翔名）</strong>：美系設備 −3.7%~−4.2%，為今晨台股半導體最弱子鏈參考。</li>
+<li><strong>AI GPU 鏈（2382 廣達、3711 日月光、3653 健策）</strong>：NVDA 個別法規利空，需看是否延續；CRM 盤後 −9.55% 屬軟體端，對台股硬體鏈連動程度不確定。</li>
+</ol>
+<hr>
+<h2 id="s3">📖 盤中劇本</h2>
+<div class="tw"><div class="ts"><table><thead>
+<tr>
+<th style="text-align:left">時段</th>
+<th style="text-align:left">時間(TW)</th>
+<th style="text-align:center">上漲比</th>
+<th style="text-align:center">均漲跌</th>
+<th style="text-align:center">NVDA</th>
+<th style="text-align:left">關鍵事件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">PRE 末輪</td>
+<td style="text-align:left">22:00</td>
+<td style="text-align:center">—</td>
+<td style="text-align:center">—</td>
+<td style="text-align:center">盤前 −1.25%</td>
+<td style="text-align:left">盤前 GTLB +25.86%、ARGX +14.66%、MDB −10.04%、ALAB −8.98%、CRDO −8.86%、MRVL −6.31%；SPY 盤前 +0.21%、QQQ −0.34%</td>
+</tr>
+<tr>
+<td style="text-align:left">RTH 首輪</td>
+<td style="text-align:left">22:30</td>
+<td style="text-align:center">29.1%†</td>
+<td style="text-align:center">+0.08%†</td>
+<td style="text-align:center">−2.11%</td>
+<td style="text-align:left">†低參與殘缺輪（4,019 檔 vs 後續 ~6,200），不具代表性</td>
+</tr>
+<tr>
+<td style="text-align:left">實質開盤</td>
+<td style="text-align:left">22:35</td>
+<td style="text-align:center">41.6%</td>
+<td style="text-align:center">+0.19%</td>
+<td style="text-align:center">−2.93%</td>
+<td style="text-align:left">全日最低上漲比；半導體 14 檔均 −2.07%</td>
+</tr>
+<tr>
+<td style="text-align:left">快速翻多</td>
+<td style="text-align:left">22:55</td>
+<td style="text-align:center">54.5%</td>
+<td style="text-align:center">+0.59%</td>
+<td style="text-align:center">−2.99%</td>
+<td style="text-align:left">20 分鐘上漲比 +12.9pp；半導體均值回到 −1.14%（全日最高）</td>
+</tr>
+<tr>
+<td style="text-align:left">半導體低點</td>
+<td style="text-align:left">23:25</td>
+<td style="text-align:center">51.5%</td>
+<td style="text-align:center">+0.37%</td>
+<td style="text-align:center">−4.47%</td>
+<td style="text-align:left">半導體 14 檔均 −3.98%（全日最低）；NVDA RTH 快照最低</td>
+</tr>
+<tr>
+<td style="text-align:left">回落</td>
+<td style="text-align:left">23:40</td>
+<td style="text-align:center">49.5%</td>
+<td style="text-align:center">+0.35%</td>
+<td style="text-align:center">−3.73%</td>
+<td style="text-align:left">上漲比短暫跌破 50%</td>
+</tr>
+<tr>
+<td style="text-align:left">全日最高</td>
+<td style="text-align:left">02:00</td>
+<td style="text-align:center">59.8%</td>
+<td style="text-align:center">+0.84%</td>
+<td style="text-align:center">−2.61%</td>
+<td style="text-align:left">上漲比全日最高；半導體均值 −1.46%</td>
+</tr>
+<tr>
+<td style="text-align:left">尾段</td>
+<td style="text-align:left">04:25</td>
+<td style="text-align:center">59.2%</td>
+<td style="text-align:center">+0.99%</td>
+<td style="text-align:center">−2.45%</td>
+<td style="text-align:left">全場均漲跌全日最高；MSFT +0.47%</td>
+</tr>
+<tr>
+<td style="text-align:left">RTH 末輪</td>
+<td style="text-align:left">05:00</td>
+<td style="text-align:center">55.9%</td>
+<td style="text-align:center">+0.78%</td>
+<td style="text-align:center">−3.00%</td>
+<td style="text-align:left">末輪成交價，不含收盤集合競價；最後 10 分鐘半導體均值 −1.57%→−2.46%</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>官方收盤</strong></td>
+<td style="text-align:left">eod_close</td>
+<td style="text-align:center"><strong>55.8%＊</strong></td>
+<td style="text-align:center"><strong>+0.86%＊</strong></td>
+<td style="text-align:center"><strong>−3.16%</strong></td>
+<td style="text-align:left">＊口徑見下</td>
+</tr>
+</tbody>
+</table></div></div><p>＊官方收盤列＝eod_close（有量樣本 6,288 檔）：official 列 1,702 檔是官方日線收盤，pool 外 4,586 檔是快照價（RTH 末輪成交價，⚠️非官方收盤），兩者混合。盤中列為快照口徑、分母排除零量股（<code>volume &gt; 0</code>）。PRE 輪不列全場 breadth（殘值陷阱），只列指標股盤前價。</p>
+<p>指標股逐輪（快照口徑）：TSM 22:35 −1.35% → 23:25 −3.30%（低點）→ 04:00 −1.19% → 收盤 −2.04%（官方）；MSFT 22:40 −1.36% → 04:30 +0.52% → 收盤 +0.23%；AAPL 全日 −0.2%~+0.3% 窄幅 → 收盤 −0.07%。</p>
+<p><strong>盤型：開低快速翻多後高檔震盪，半導體尾盤再殺</strong>。上漲比由 22:35 的 41.6% 在 20 分鐘內拉到 54.5%，之後 50%~60% 之間震盪，02:00 達 59.8%；半導體則在 23:25 探底（−3.98%）、04:30 回到 −1.48% 後，最後 30 分鐘再跌到 −2.46%——全場與半導體走勢脫鉤。</p>
+<p>近 3 日 breadth range（排除首輪）：11/30 10.6pp（38.1%→48.7%）／12/01 17.4pp（42.0%→59.4%）／今日 <strong>18.1pp</strong>（41.6%→59.8%）——與 12/01 相近、比 11/30 寬 70%，連兩日波動偏高。</p>
+<p><strong>轉折觸發者</strong>：22:35→22:55 全場上漲比 +12.9pp，同時半導體 14 檔均值由 −2.07% 回到 −1.14%（MU 由 −0.74% 拉到 +2.09%＠23:00、AMD 翻正 +0.21%＠23:00），是早盤翻多的推升族群之一；23:00 後半導體重新走弱、全場廣度卻維持在 50% 以上，兩者分道。</p>
+<p><strong>尾盤翻轉（盤中快照口徑，市值取盤中快照最高值，市值 &gt;5B）</strong>：</p>
+<div class="tw"><div class="ts"><table><thead>
+<tr>
+<th style="text-align:left">股票</th>
+<th style="text-align:center">盤中均%</th>
+<th style="text-align:center">尾盤 2 輪均%</th>
+<th style="text-align:center">翻轉</th>
+<th style="text-align:center">市值(B)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">VIRT Virtu Financial</td>
+<td style="text-align:center">+1.04</td>
+<td style="text-align:center">−6.76</td>
+<td style="text-align:center">−7.81</td>
+<td style="text-align:center">5.5</td>
+</tr>
+<tr>
+<td style="text-align:left">CELH Celsius</td>
+<td style="text-align:center">+2.47</td>
+<td style="text-align:center">−5.15</td>
+<td style="text-align:center">−7.63</td>
+<td style="text-align:center">8.6</td>
+</tr>
+<tr>
+<td style="text-align:left">CIG.C Energy Co. of Minas Gerais</td>
+<td style="text-align:center">+2.25</td>
+<td style="text-align:center">−2.60</td>
+<td style="text-align:center">−4.85</td>
+<td style="text-align:center">9.1</td>
+</tr>
+<tr>
+<td style="text-align:left">NTSK Netskope</td>
+<td style="text-align:center">−1.02</td>
+<td style="text-align:center">+2.30</td>
+<td style="text-align:center">+3.33</td>
+<td style="text-align:center">11.6</td>
+</tr>
+<tr>
+<td style="text-align:left">ZS Zscaler</td>
+<td style="text-align:center">−0.31</td>
+<td style="text-align:center">+2.72</td>
+<td style="text-align:center">+3.03</td>
+<td style="text-align:center">43.3</td>
+</tr>
+<tr>
+<td style="text-align:left">CRWD CrowdStrike</td>
+<td style="text-align:center">−0.46</td>
+<td style="text-align:center">+2.57</td>
+<td style="text-align:center">+3.03</td>
+<td style="text-align:center">246.7</td>
+</tr>
+<tr>
+<td style="text-align:left">TENB Tenable</td>
+<td style="text-align:center">−0.13</td>
+<td style="text-align:center">+2.80</td>
+<td style="text-align:center">+2.93</td>
+<td style="text-align:center">5.2</td>
+</tr>
+<tr>
+<td style="text-align:left">PCVX Vaxcyte</td>
+<td style="text-align:center">−1.28</td>
+<td style="text-align:center">+1.30</td>
+<td style="text-align:center">+2.58</td>
+<td style="text-align:center">8.1</td>
+</tr>
+<tr>
+<td style="text-align:left">TTD The Trade Desk</td>
+<td style="text-align:center">+0.87</td>
+<td style="text-align:center">−1.47</td>
+<td style="text-align:center">−2.34</td>
+<td style="text-align:center">7.2</td>
+</tr>
+<tr>
+<td style="text-align:left">CAR Avis Budget</td>
+<td style="text-align:center">−1.30</td>
+<td style="text-align:center">+1.04</td>
+<td style="text-align:center">+2.34</td>
+<td style="text-align:center">5.1</td>
+</tr>
+</tbody>
+</table></div></div><p>資安族群（NTSK、ZS、CRWD、TENB）四檔同步「盤中跌→尾盤拉」，觀察到族群效應；NTSK 當晚盤後公布財報（05:50 輪盤後 +10.98%），時間上接續，無法判定尾盤拉升與財報預期的關聯。CIG.C 為冷門股別，參考性低。</p>
+<hr>
+<h2 id="s4">🌡️ 市場體溫</h2>
+<p><strong>漲跌家數</strong>（全樣本 6,882 檔＝官方 1,702 檔＋快照價 5,180 檔，混合口徑）：<strong>3,511↑／2,547↓／824 平</strong>（上漲 51.0%），均值 +0.789%、中位數 +0.067%。</p>
+<div class="tw"><div class="ts"><table><thead>
+<tr>
+<th style="text-align:left">口徑</th>
+<th style="text-align:right">檔數</th>
+<th style="text-align:right">上漲</th>
+<th style="text-align:right">下跌</th>
+<th style="text-align:right">平盤</th>
+<th style="text-align:right">上漲比</th>
+<th style="text-align:right">中位數</th>
+<th style="text-align:right">&gt;+5%</th>
+<th style="text-align:right">&lt;−5%</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">官方收盤列（official_*）</td>
+<td style="text-align:right">1,702</td>
+<td style="text-align:right">1,043</td>
+<td style="text-align:right">648</td>
+<td style="text-align:right">11</td>
+<td style="text-align:right"><strong>61.3%</strong></td>
+<td style="text-align:right"><strong>+0.529%</strong></td>
+<td style="text-align:right">80</td>
+<td style="text-align:right">31</td>
+</tr>
+<tr>
+<td style="text-align:left">快照價列（pool 外，⚠️非官方收盤）</td>
+<td style="text-align:right">5,180</td>
+<td style="text-align:right">2,468</td>
+<td style="text-align:right">1,899</td>
+<td style="text-align:right">813</td>
+<td style="text-align:right">47.6%</td>
+<td style="text-align:right">0.000%</td>
+<td style="text-align:right">510</td>
+<td style="text-align:right">341</td>
+</tr>
+</tbody>
+</table></div></div><p>「全樣本過半上漲」僅 51.0% 勉強成立；<strong>官方收盤列（中大型股）上漲比 61.3%、中位數 +0.529%</strong>，快照價列中位數 0.000%、未過半——「多數中大型股收紅」此結論只在官方口徑成立。上漲比口徑註：時間軸官方收盤列 55.8% 是<strong>有量樣本</strong>（6,288 檔），此處 51.0% 是<strong>全樣本</strong>（含零量／平盤 824 檔）。</p>
+<div class="tw"><div class="ts"><table><thead>
+<tr>
+<th style="text-align:left">分布</th>
+<th style="text-align:center">&gt;+5%</th>
+<th style="text-align:center">+2~5%</th>
+<th style="text-align:center">0~+2%</th>
+<th style="text-align:center">平盤</th>
+<th style="text-align:center">−2~0%</th>
+<th style="text-align:center">−5~−2%</th>
+<th style="text-align:center">&lt;−5%</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">檔數（全樣本 6,882，混合口徑）</td>
+<td style="text-align:center">590</td>
+<td style="text-align:center">914</td>
+<td style="text-align:center">2,007</td>
+<td style="text-align:center">824</td>
+<td style="text-align:center">1,592</td>
+<td style="text-align:center">583</td>
+<td style="text-align:center">372</td>
+</tr>
+</tbody>
+</table></div></div><p><strong>市值分層</strong>（eod_close，混合口徑）：</p>
+<div class="tw"><div class="ts"><table><thead>
+<tr>
+<th style="text-align:left">層級</th>
+<th style="text-align:right">檔數</th>
+<th style="text-align:right">官方收盤列</th>
+<th style="text-align:right">均漲跌</th>
+<th style="text-align:right">中位數</th>
+<th style="text-align:right">上漲比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">Mega &gt;100B</td>
+<td style="text-align:right">165</td>
+<td style="text-align:right">165</td>
+<td style="text-align:right">+0.485%</td>
+<td style="text-align:right">+0.615%</td>
+<td style="text-align:right">66.7%</td>
+</tr>
+<tr>
+<td style="text-align:left">Large 10-100B</td>
+<td style="text-align:right">730</td>
+<td style="text-align:right">719</td>
+<td style="text-align:right">+0.529%</td>
+<td style="text-align:right">+0.583%</td>
+<td style="text-align:right">63.8%</td>
+</tr>
+<tr>
+<td style="text-align:left">Mid 2-10B</td>
+<td style="text-align:right">1,057</td>
+<td style="text-align:right">693</td>
+<td style="text-align:right">+0.535%</td>
+<td style="text-align:right">+0.224%</td>
+<td style="text-align:right">54.5%</td>
+</tr>
+<tr>
+<td style="text-align:left">Small &lt;2B</td>
+<td style="text-align:right">3,726</td>
+<td style="text-align:right">100</td>
+<td style="text-align:right">+1.178%</td>
+<td style="text-align:right">+0.094%</td>
+<td style="text-align:right">50.8%</td>
+</tr>
+</tbody>
+</table></div></div><p>另有 1,204 檔無市值資料未分層。Small 層 3,726 檔中只有 100 檔是官方收盤（該層主要是快照價 ⚠️）。四層方向一致（中位數皆 &gt;0），Mega 層上漲比 66.7% 最高——但 Mega 的市值加權方向由 NVDA／Alphabet／TSM 主導為負，等權廣度與指數方向背離。</p>
+<hr>
+<h2 id="s5">🏭 族群 Heatmap</h2>
+<p>族群分析覆蓋 681 檔（<code>ticker_gics.industry</code> 細分產業，n≥10 共 38 個產業）。等權均漲跌＝<strong>廣度</strong>，方向以類股 ETF（eod_close 官方收盤）為準。</p>
+<p><strong>類股 ETF（方向，cap-weighted）</strong>：XBI +2.45%｜XLV +1.69%｜XLU +1.39%｜XLP +1.27%｜XLE +0.87%｜XLF +0.65%｜IGV +0.59%｜XLRE +0.53%｜XLI +0.51%｜XLY −0.04%｜XLB −0.27%｜XLC −0.29%｜XLK −0.89%｜SMH −2.51%｜SOXX −2.55%</p>
+<p><strong>領漲（等權廣度）</strong></p>
+<div class="tw"><div class="ts"><table><thead>
+<tr>
+<th style="text-align:left">產業</th>
+<th style="text-align:right">檔數</th>
+<th style="text-align:right">等權均%</th>
+<th style="text-align:right">上漲比</th>
+<th style="text-align:left">方向（ETF）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">🟢 Biotechnology</td>
+<td style="text-align:right">38</td>
+<td style="text-align:right">+3.25</td>
+<td style="text-align:right">89.5%</td>
+<td style="text-align:left">XBI +2.45% 同向</td>
+</tr>
+<tr>
+<td style="text-align:left">🟢 Diagnostics &amp; Research</td>
+<td style="text-align:right">17</td>
+<td style="text-align:right">+2.76</td>
+<td style="text-align:right">100.0%</td>
+<td style="text-align:left">XLV +1.69% 同向</td>
+</tr>
+<tr>
+<td style="text-align:left">🟢 Engineering &amp; Construction</td>
+<td style="text-align:right">13</td>
+<td style="text-align:right">+2.25</td>
+<td style="text-align:right">92.3%</td>
+<td style="text-align:left">XLI +0.51% 同向</td>
+</tr>
+<tr>
+<td style="text-align:left">🟢 Information Technology Services</td>
+<td style="text-align:right">16</td>
+<td style="text-align:right">+1.98</td>
+<td style="text-align:right">87.5%</td>
+<td style="text-align:left">XLK −0.89%（背離：IT 服務等權漲、XLK 被半導體權值拖累）</td>
+</tr>
+<tr>
+<td style="text-align:left">🟢 Drug Manufacturers - General</td>
+<td style="text-align:right">14</td>
+<td style="text-align:right">+1.64</td>
+<td style="text-align:right">92.9%</td>
+<td style="text-align:left">XLV +1.69% 同向</td>
+</tr>
+<tr>
+<td style="text-align:left">🟢 Oil &amp; Gas Midstream</td>
+<td style="text-align:right">18</td>
+<td style="text-align:right">+1.59</td>
+<td style="text-align:right">94.4%</td>
+<td style="text-align:left">XLE +0.87% 同向</td>
+</tr>
+<tr>
+<td style="text-align:left">🟢 Financial Data &amp; Stock Exchanges</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right">+1.48</td>
+<td style="text-align:right">90.0%</td>
+<td style="text-align:left">XLF +0.65% 同向</td>
+</tr>
+<tr>
+<td style="text-align:left">🟢 Gold</td>
+<td style="text-align:right">16</td>
+<td style="text-align:right">+1.33</td>
+<td style="text-align:right">93.8%</td>
+<td style="text-align:left">XLB −0.27%（背離：金礦等權漲、原物料 ETF 微跌）</td>
+</tr>
+</tbody>
+</table></div></div><p><strong>領跌（等權廣度）</strong></p>
+<div class="tw"><div class="ts"><table><thead>
+<tr>
+<th style="text-align:left">產業</th>
+<th style="text-align:right">檔數</th>
+<th style="text-align:right">等權均%</th>
+<th style="text-align:right">上漲比</th>
+<th style="text-align:left">方向（ETF）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">🔴 Semiconductor Equipment &amp; Materials</td>
+<td style="text-align:right">11</td>
+<td style="text-align:right">−2.90</td>
+<td style="text-align:right">0.0%</td>
+<td style="text-align:left">SMH −2.51% 同向</td>
+</tr>
+<tr>
+<td style="text-align:left">🔴 Auto Manufacturers</td>
+<td style="text-align:right">11</td>
+<td style="text-align:right">−2.60</td>
+<td style="text-align:right">18.2%</td>
+<td style="text-align:left">XLY −0.04%（ETF 近平：TSLA +0.03% 權值持平）</td>
+</tr>
+<tr>
+<td style="text-align:left">🔴 Semiconductors</td>
+<td style="text-align:right">33</td>
+<td style="text-align:right">−2.53</td>
+<td style="text-align:right">12.1%</td>
+<td style="text-align:left">SOXX −2.55% 同向</td>
+</tr>
+<tr>
+<td style="text-align:left">🔴 Electronic Components</td>
+<td style="text-align:right">11</td>
+<td style="text-align:right">−1.42</td>
+<td style="text-align:right">9.1%</td>
+<td style="text-align:left">XLK −0.89% 同向</td>
+</tr>
+<tr>
+<td style="text-align:left">⚪ Internet Content &amp; Information</td>
+<td style="text-align:right">11</td>
+<td style="text-align:right">−0.89</td>
+<td style="text-align:right">36.4%</td>
+<td style="text-align:left">XLC −0.29% 同向</td>
+</tr>
+<tr>
+<td style="text-align:left">⚪ Communication Equipment</td>
+<td style="text-align:right">13</td>
+<td style="text-align:right">−0.67</td>
+<td style="text-align:right">23.1%</td>
+<td style="text-align:left">XLK −0.89% 同向</td>
+</tr>
+<tr>
+<td style="text-align:left">⚪ Banks - Regional</td>
+<td style="text-align:right">38</td>
+<td style="text-align:right">−0.30</td>
+<td style="text-align:right">44.7%</td>
+<td style="text-align:left">XLF +0.65%（背離：區域銀行等權弱、金融 ETF 權值漲）</td>
+</tr>
+<tr>
+<td style="text-align:left">⚪ Software - Infrastructure</td>
+<td style="text-align:right">31</td>
+<td style="text-align:right">−0.17</td>
+<td style="text-align:right">58.1%</td>
+<td style="text-align:left">IGV +0.59%（背離：等權近平、ETF 小漲）</td>
+</tr>
+</tbody>
+</table></div></div><p><strong>輪動</strong>：半導體 SMH／SOXX 獨弱、科技 XLK 被拖累；生技 XBI、醫療 XLV、公用 XLU、必需 XLP 領漲——前一日（12/01）半導體 +5% 領漲、醫療 −1.37% 墊底，今天方向整個翻過來，屬「防禦接棒、半導體回吐」的輪動。半導體設備 11 檔、半導體 33 檔幾乎全數收黑（上漲比 0%／12.1%），是整個盤面唯一大面積失血的產業。</p>
+<hr>
+<h2 id="s6">🔥 成交額 TOP 15 + 量能分佈</h2>
+<p>成交量＝官方 consolidated 日量（含盤前盤後，<strong>暫定</strong>）；成交額＝官方量×快照均價（估）。</p>
+<div class="tw"><div class="ts"><table><thead>
+<tr>
+<th style="text-align:center">#</th>
+<th style="text-align:left">Ticker</th>
+<th style="text-align:right">現價</th>
+<th style="text-align:right">漲跌%</th>
+<th style="text-align:right">成交額(B)</th>
+<th style="text-align:right">量比</th>
+<th style="text-align:right">市值(B)</th>
+<th style="text-align:right">振幅%</th>
+<th style="text-align:left">備註</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center">1</td>
+<td style="text-align:left">NVDA</td>
+<td style="text-align:right">151.72</td>
+<td style="text-align:right">−3.16</td>
+<td style="text-align:right">30.59</td>
+<td style="text-align:right">0.69</td>
+<td style="text-align:right">3,656.5</td>
+<td style="text-align:right">2.69</td>
+<td style="text-align:left"></td>
+</tr>
+<tr>
+<td style="text-align:center">2</td>
+<td style="text-align:left">SPY</td>
+<td style="text-align:right">738.86</td>
+<td style="text-align:right">−0.03</td>
+<td style="text-align:right">24.97</td>
+<td style="text-align:right">0.60</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">0.62</td>
+<td style="text-align:left">ETF</td>
+</tr>
+<tr>
+<td style="text-align:center">3</td>
+<td style="text-align:left">QQQ</td>
+<td style="text-align:right">666.26</td>
+<td style="text-align:right">−0.56</td>
+<td style="text-align:right">23.71</td>
+<td style="text-align:right">0.65</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">1.13</td>
+<td style="text-align:left">ETF</td>
+</tr>
+<tr>
+<td style="text-align:center">4</td>
+<td style="text-align:left">MU</td>
+<td style="text-align:right">719.51</td>
+<td style="text-align:right">−1.65</td>
+<td style="text-align:right">23.70</td>
+<td style="text-align:right">0.82</td>
+<td style="text-align:right">815.0</td>
+<td style="text-align:right">6.40</td>
+<td style="text-align:left"></td>
+</tr>
+<tr>
+<td style="text-align:center">5</td>
+<td style="text-align:left">AMZN</td>
+<td style="text-align:right">262.47</td>
+<td style="text-align:right">−0.00</td>
+<td style="text-align:right">14.78</td>
+<td style="text-align:right">1.24</td>
+<td style="text-align:right">2,838.1</td>
+<td style="text-align:right">2.33</td>
+<td style="text-align:left"></td>
+</tr>
+<tr>
+<td style="text-align:center">6</td>
+<td style="text-align:left">ANT</td>
+<td style="text-align:right">111.78</td>
+<td style="text-align:right">+0.92</td>
+<td style="text-align:right">14.40</td>
+<td style="text-align:right">0.50</td>
+<td style="text-align:right">1,494.1</td>
+<td style="text-align:right">7.64</td>
+<td style="text-align:left"></td>
+</tr>
+<tr>
+<td style="text-align:center">7</td>
+<td style="text-align:left">AAPL</td>
+<td style="text-align:right">350.95</td>
+<td style="text-align:right">−0.07</td>
+<td style="text-align:right">10.81</td>
+<td style="text-align:right">0.70</td>
+<td style="text-align:right">5,100.1</td>
+<td style="text-align:right">0.81</td>
+<td style="text-align:left"></td>
+</tr>
+<tr>
+<td style="text-align:center">8</td>
+<td style="text-align:left">TSLA</td>
+<td style="text-align:right">424.59</td>
+<td style="text-align:right">+0.03</td>
+<td style="text-align:right">10.79</td>
+<td style="text-align:right">0.74</td>
+<td style="text-align:right">1,678.3</td>
+<td style="text-align:right">2.92</td>
+<td style="text-align:left"></td>
+</tr>
+<tr>
+<td style="text-align:center">9</td>
+<td style="text-align:left">MSFT</td>
+<td style="text-align:right">476.54</td>
+<td style="text-align:right">+0.23</td>
+<td style="text-align:right">10.63</td>
+<td style="text-align:right">0.82</td>
+<td style="text-align:right">3,538.9</td>
+<td style="text-align:right">2.14</td>
+<td style="text-align:left"></td>
+</tr>
+<tr>
+<td style="text-align:center">10</td>
+<td style="text-align:left">AMD</td>
+<td style="text-align:right">457.75</td>
+<td style="text-align:right">−1.28</td>
+<td style="text-align:right">10.49</td>
+<td style="text-align:right">0.64</td>
+<td style="text-align:right">750.7</td>
+<td style="text-align:right">3.79</td>
+<td style="text-align:left"></td>
+</tr>
+<tr>
+<td style="text-align:center">11</td>
+<td style="text-align:left">SNDK</td>
+<td style="text-align:right">90.07</td>
+<td style="text-align:right">−4.05</td>
+<td style="text-align:right">10.44</td>
+<td style="text-align:right">0.97</td>
+<td style="text-align:right">102.5</td>
+<td style="text-align:right">7.20</td>
+<td style="text-align:left">⚡成交額相對市值異常（10.18%）</td>
+</tr>
+<tr>
+<td style="text-align:center">12</td>
+<td style="text-align:left">GOOGL</td>
+<td style="text-align:right">291.63</td>
+<td style="text-align:right">−2.78</td>
+<td style="text-align:right">10.41</td>
+<td style="text-align:right">0.85</td>
+<td style="text-align:right">3,585.3</td>
+<td style="text-align:right">3.05</td>
+<td style="text-align:left"></td>
+</tr>
+<tr>
+<td style="text-align:center">13</td>
+<td style="text-align:left">SPCX</td>
+<td style="text-align:right">139.87</td>
+<td style="text-align:right">+1.72</td>
+<td style="text-align:right">7.89</td>
+<td style="text-align:right">0.59</td>
+<td style="text-align:right">1,899.6</td>
+<td style="text-align:right">3.64</td>
+<td style="text-align:left"></td>
+</tr>
+<tr>
+<td style="text-align:center">14</td>
+<td style="text-align:left">META</td>
+<td style="text-align:right">646.30</td>
+<td style="text-align:right">−0.26</td>
+<td style="text-align:right">7.58</td>
+<td style="text-align:right">0.77</td>
+<td style="text-align:right">1,652.1</td>
+<td style="text-align:right">2.78</td>
+<td style="text-align:left"></td>
+</tr>
+<tr>
+<td style="text-align:center">15</td>
+<td style="text-align:left">MRVL</td>
+<td style="text-align:right">153.92</td>
+<td style="text-align:right">+0.16</td>
+<td style="text-align:right">7.48</td>
+<td style="text-align:right">1.52</td>
+<td style="text-align:right">135.2</td>
+<td style="text-align:right">7.28</td>
+<td style="text-align:left">⚡成交額相對市值異常（5.54%）</td>
+</tr>
+</tbody>
+</table></div></div><p>TOP 15 全部為 official_provisional（官方暫定量）。量比 &gt;1 只有 MRVL 1.52（財報隔日）、AMZN 1.24；NVDA 跌 3.16% 量比 0.69、GOOGL 跌 2.78% 量比 0.85——兩檔權值下跌皆未伴隨放量（暫定量，次日可能上修 1~3%）。</p>
+<p><strong>量能時段分佈</strong>（RTH 快照、逐檔 delta turnover 加總，冬令 22:30~05:00）：前段 22:30-00:00 <strong>30.1%</strong>／中段 00:00-03:00 <strong>29.0%</strong>／尾段 03:00-05:00 <strong>40.8%</strong>。尾段 2 小時占四成，成交向尾盤集中（未超過 45%），與最後 30 分鐘半導體再殺同時段。</p>
+<p><strong>排名漂移</strong>：以實質開盤輪（22:35，首輪 22:30 為低參與殘缺輪）比對收盤，收盤 TOP 20 中沒有開盤排名 &gt;50 的標的——今日排名穩定，無顯著黑馬。</p>
+<hr>
+<h2 id="s7">🔗 半導體深度</h2>
+<p>收盤口徑：eod_close 官方日線（暫定），與 TOP 15 同源。族群基準＝<code>ticker_gics</code> Semiconductors 33 檔等權 −2.53%（<code>us_universe.sector</code> 無半導體分類資料，改用此源）；大盤基準＝全樣本中位數 +0.067%。</p>
+<div class="tw"><div class="ts"><table><thead>
+<tr>
+<th style="text-align:left">Ticker</th>
+<th style="text-align:right">收盤</th>
+<th style="text-align:right">漲跌%</th>
+<th style="text-align:right">成交額(B)</th>
+<th style="text-align:right">振幅%</th>
+<th style="text-align:center">盤中方向</th>
+<th style="text-align:right">vs族群</th>
+<th style="text-align:right">vs大盤</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">NVDA</td>
+<td style="text-align:right">151.72</td>
+<td style="text-align:right">−3.16</td>
+<td style="text-align:right">30.59</td>
+<td style="text-align:right">2.69</td>
+<td style="text-align:center">↓</td>
+<td style="text-align:right">−0.63</td>
+<td style="text-align:right">−3.23</td>
+</tr>
+<tr>
+<td style="text-align:left">MU</td>
+<td style="text-align:right">719.51</td>
+<td style="text-align:right">−1.65</td>
+<td style="text-align:right">23.70</td>
+<td style="text-align:right">6.40</td>
+<td style="text-align:center">↑</td>
+<td style="text-align:right">+0.88</td>
+<td style="text-align:right">−1.72</td>
+</tr>
+<tr>
+<td style="text-align:left">AMD</td>
+<td style="text-align:right">457.75</td>
+<td style="text-align:right">−1.28</td>
+<td style="text-align:right">10.49</td>
+<td style="text-align:right">3.79</td>
+<td style="text-align:center">↑</td>
+<td style="text-align:right">+1.25</td>
+<td style="text-align:right">−1.35</td>
+</tr>
+<tr>
+<td style="text-align:left">SNDK</td>
+<td style="text-align:right">90.07</td>
+<td style="text-align:right">−4.05</td>
+<td style="text-align:right">10.44</td>
+<td style="text-align:right">7.20</td>
+<td style="text-align:center">↑</td>
+<td style="text-align:right">−1.52</td>
+<td style="text-align:right">−4.12</td>
+</tr>
+<tr>
+<td style="text-align:left">MRVL</td>
+<td style="text-align:right">153.92</td>
+<td style="text-align:right">+0.16</td>
+<td style="text-align:right">7.48</td>
+<td style="text-align:right">7.28</td>
+<td style="text-align:center">↑</td>
+<td style="text-align:right">+2.69</td>
+<td style="text-align:right">+0.09</td>
+</tr>
+<tr>
+<td style="text-align:left">AVGO</td>
+<td style="text-align:right">340.36</td>
+<td style="text-align:right">−0.44</td>
+<td style="text-align:right">5.79</td>
+<td style="text-align:right">2.62</td>
+<td style="text-align:center">↑</td>
+<td style="text-align:right">+2.09</td>
+<td style="text-align:right">−0.51</td>
+</tr>
+<tr>
+<td style="text-align:left">INTC</td>
+<td style="text-align:right">60.50</td>
+<td style="text-align:right">−3.26</td>
+<td style="text-align:right">5.57</td>
+<td style="text-align:right">4.67</td>
+<td style="text-align:center">↓</td>
+<td style="text-align:right">−0.73</td>
+<td style="text-align:right">−3.33</td>
+</tr>
+<tr>
+<td style="text-align:left">TSM</td>
+<td style="text-align:right">370.61</td>
+<td style="text-align:right">−2.04</td>
+<td style="text-align:right">3.24</td>
+<td style="text-align:right">2.69</td>
+<td style="text-align:center">↓</td>
+<td style="text-align:right">+0.49</td>
+<td style="text-align:right">−2.11</td>
+</tr>
+<tr>
+<td style="text-align:left">AMAT</td>
+<td style="text-align:right">331.23</td>
+<td style="text-align:right">−4.15</td>
+<td style="text-align:right">2.37</td>
+<td style="text-align:right">3.97</td>
+<td style="text-align:center">↓</td>
+<td style="text-align:right">−1.62</td>
+<td style="text-align:right">−4.22</td>
+</tr>
+<tr>
+<td style="text-align:left">LRCX</td>
+<td style="text-align:right">199.11</td>
+<td style="text-align:right">−3.88</td>
+<td style="text-align:right">2.25</td>
+<td style="text-align:right">3.92</td>
+<td style="text-align:center">↓</td>
+<td style="text-align:right">−1.35</td>
+<td style="text-align:right">−3.95</td>
+</tr>
+<tr>
+<td style="text-align:left">ASML</td>
+<td style="text-align:right">1,311.45</td>
+<td style="text-align:right">−1.58</td>
+<td style="text-align:right">1.70</td>
+<td style="text-align:right">2.68</td>
+<td style="text-align:center">↓</td>
+<td style="text-align:right">+0.95</td>
+<td style="text-align:right">−1.65</td>
+</tr>
+<tr>
+<td style="text-align:left">QCOM</td>
+<td style="text-align:right">166.60</td>
+<td style="text-align:right">−2.38</td>
+<td style="text-align:right">1.55</td>
+<td style="text-align:right">2.80</td>
+<td style="text-align:center">↓</td>
+<td style="text-align:right">+0.15</td>
+<td style="text-align:right">−2.45</td>
+</tr>
+<tr>
+<td style="text-align:left">KLAC</td>
+<td style="text-align:right">146.96</td>
+<td style="text-align:right">−3.73</td>
+<td style="text-align:right">1.41</td>
+<td style="text-align:right">3.93</td>
+<td style="text-align:center">↓</td>
+<td style="text-align:right">−1.20</td>
+<td style="text-align:right">−3.80</td>
+</tr>
+<tr>
+<td style="text-align:left">ARM</td>
+<td style="text-align:right">173.82</td>
+<td style="text-align:right">−3.15</td>
+<td style="text-align:right">0.74</td>
+<td style="text-align:right">3.66</td>
+<td style="text-align:center">↑</td>
+<td style="text-align:right">−0.62</td>
+<td style="text-align:right">−3.22</td>
+</tr>
+</tbody>
+</table></div></div><p>盤中方向＝open→close（不是 vs 前收）。14 檔中 13 檔收黑，MRVL 唯一收紅；14 檔等權 −2.47%。設備三檔（AMAT/LRCX/KLAC）落後族群 1.2~1.6pp 最弱；ASIC（MRVL/AVGO）領先族群 2.1~2.7pp 最強。</p>
+<h3 id="s8">逐輪軌跡（RTH 快照，chg%）</h3>
+<div class="tw"><div class="ts"><table><thead>
+<tr>
+<th style="text-align:left">時間</th>
+<th style="text-align:right">NVDA</th>
+<th style="text-align:right">AMD</th>
+<th style="text-align:right">AVGO</th>
+<th style="text-align:right">TSM</th>
+<th style="text-align:right">SNDK</th>
+<th style="text-align:right">INTC</th>
+<th style="text-align:right">MU</th>
+<th style="text-align:right">QCOM</th>
+<th style="text-align:right">MRVL</th>
+<th style="text-align:right">ASML</th>
+<th style="text-align:right">AMAT</th>
+<th style="text-align:right">KLAC</th>
+<th style="text-align:right">LRCX</th>
+<th style="text-align:right">ARM</th>
+<th style="text-align:right">均值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">22:35</td>
+<td style="text-align:right">−2.93</td>
+<td style="text-align:right">−0.91</td>
+<td style="text-align:right">−0.58</td>
+<td style="text-align:right">−1.35</td>
+<td style="text-align:right">−5.87</td>
+<td style="text-align:right">−2.81</td>
+<td style="text-align:right">−0.74</td>
+<td style="text-align:right">−1.47</td>
+<td style="text-align:right">−2.08</td>
+<td style="text-align:right">−1.84</td>
+<td style="text-align:right">−2.34</td>
+<td style="text-align:right">−1.86</td>
+<td style="text-align:right">−2.64</td>
+<td style="text-align:right">−1.50</td>
+<td style="text-align:right">−2.07</td>
+</tr>
+<tr>
+<td style="text-align:left">23:00</td>
+<td style="text-align:right">−3.61</td>
+<td style="text-align:right">+0.21</td>
+<td style="text-align:right">−1.43</td>
+<td style="text-align:right">−1.76</td>
+<td style="text-align:right">−4.06</td>
+<td style="text-align:right">−3.62</td>
+<td style="text-align:right">+2.09</td>
+<td style="text-align:right">−0.83</td>
+<td style="text-align:right">−2.95</td>
+<td style="text-align:right">−2.10</td>
+<td style="text-align:right">−3.20</td>
+<td style="text-align:right">−2.03</td>
+<td style="text-align:right">−3.08</td>
+<td style="text-align:right">−1.95</td>
+<td style="text-align:right">−2.02</td>
+</tr>
+<tr>
+<td style="text-align:left">23:15</td>
+<td style="text-align:right">−3.47</td>
+<td style="text-align:right">−0.49</td>
+<td style="text-align:right">−1.04</td>
+<td style="text-align:right">−2.29</td>
+<td style="text-align:right">−5.71</td>
+<td style="text-align:right">−4.38</td>
+<td style="text-align:right">+0.14</td>
+<td style="text-align:right">−1.40</td>
+<td style="text-align:right">−2.64</td>
+<td style="text-align:right">−2.12</td>
+<td style="text-align:right">−4.40</td>
+<td style="text-align:right">−2.80</td>
+<td style="text-align:right">−3.78</td>
+<td style="text-align:right">−2.94</td>
+<td style="text-align:right">−2.67</td>
+</tr>
+<tr>
+<td style="text-align:left">00:30</td>
+<td style="text-align:right">−3.30</td>
+<td style="text-align:right">−1.50</td>
+<td style="text-align:right">−1.29</td>
+<td style="text-align:right">−2.14</td>
+<td style="text-align:right">−7.09</td>
+<td style="text-align:right">−5.27</td>
+<td style="text-align:right">−0.54</td>
+<td style="text-align:right">−1.72</td>
+<td style="text-align:right">−2.23</td>
+<td style="text-align:right">−1.87</td>
+<td style="text-align:right">−4.18</td>
+<td style="text-align:right">−3.19</td>
+<td style="text-align:right">−3.82</td>
+<td style="text-align:right">−2.81</td>
+<td style="text-align:right">−2.92</td>
+</tr>
+<tr>
+<td style="text-align:left">01:00</td>
+<td style="text-align:right">−3.04</td>
+<td style="text-align:right">−1.29</td>
+<td style="text-align:right">−0.83</td>
+<td style="text-align:right">−2.00</td>
+<td style="text-align:right">−6.33</td>
+<td style="text-align:right">−3.90</td>
+<td style="text-align:right">−0.32</td>
+<td style="text-align:right">−1.50</td>
+<td style="text-align:right">−1.97</td>
+<td style="text-align:right">−1.62</td>
+<td style="text-align:right">−3.58</td>
+<td style="text-align:right">−2.81</td>
+<td style="text-align:right">−3.37</td>
+<td style="text-align:right">−2.54</td>
+<td style="text-align:right">−2.51</td>
+</tr>
+<tr>
+<td style="text-align:left">02:15</td>
+<td style="text-align:right">−2.65</td>
+<td style="text-align:right">−0.24</td>
+<td style="text-align:right">+0.08</td>
+<td style="text-align:right">−1.19</td>
+<td style="text-align:right">−4.93</td>
+<td style="text-align:right">−2.45</td>
+<td style="text-align:right">+0.13</td>
+<td style="text-align:right">−1.59</td>
+<td style="text-align:right">+0.04</td>
+<td style="text-align:right">−0.98</td>
+<td style="text-align:right">−2.96</td>
+<td style="text-align:right">−2.29</td>
+<td style="text-align:right">−2.42</td>
+<td style="text-align:right">−2.31</td>
+<td style="text-align:right">−1.70</td>
+</tr>
+<tr>
+<td style="text-align:left">03:00</td>
+<td style="text-align:right">−2.54</td>
+<td style="text-align:right">−0.09</td>
+<td style="text-align:right">−0.21</td>
+<td style="text-align:right">−1.37</td>
+<td style="text-align:right">−4.24</td>
+<td style="text-align:right">−2.28</td>
+<td style="text-align:right">0.00</td>
+<td style="text-align:right">−1.76</td>
+<td style="text-align:right">−0.66</td>
+<td style="text-align:right">−1.39</td>
+<td style="text-align:right">−3.57</td>
+<td style="text-align:right">−3.24</td>
+<td style="text-align:right">−2.73</td>
+<td style="text-align:right">−2.40</td>
+<td style="text-align:right">−1.89</td>
+</tr>
+<tr>
+<td style="text-align:left">04:30</td>
+<td style="text-align:right">−2.53</td>
+<td style="text-align:right">+0.28</td>
+<td style="text-align:right">+0.32</td>
+<td style="text-align:right">−1.21</td>
+<td style="text-align:right">−2.69</td>
+<td style="text-align:right">−1.69</td>
+<td style="text-align:right">−0.33</td>
+<td style="text-align:right">−1.37</td>
+<td style="text-align:right">+0.13</td>
+<td style="text-align:right">−0.87</td>
+<td style="text-align:right">−3.15</td>
+<td style="text-align:right">−2.54</td>
+<td style="text-align:right">−2.50</td>
+<td style="text-align:right">−2.53</td>
+<td style="text-align:right">−1.48</td>
+</tr>
+<tr>
+<td style="text-align:left">05:00（RTH 末輪）</td>
+<td style="text-align:right">−3.00</td>
+<td style="text-align:right">−1.36</td>
+<td style="text-align:right">−0.49</td>
+<td style="text-align:right">−2.01</td>
+<td style="text-align:right">−4.05</td>
+<td style="text-align:right">−3.26</td>
+<td style="text-align:right">−1.65</td>
+<td style="text-align:right">−2.38</td>
+<td style="text-align:right">+0.16</td>
+<td style="text-align:right">−1.61</td>
+<td style="text-align:right">−4.16</td>
+<td style="text-align:right">−3.73</td>
+<td style="text-align:right">−3.72</td>
+<td style="text-align:right">−3.17</td>
+<td style="text-align:right">−2.46</td>
+</tr>
+</tbody>
+</table></div></div><ul>
+<li><strong>全面低點</strong>：23:25 輪（14 檔均 −3.98%，未列表；NVDA −4.47%）。</li>
+<li><strong>回彈領導者</strong>：MU 23:00 最先翻正（+2.09%）但未守住；AVGO、MRVL 02:15 翻正，MRVL 收盤維持正值。04:30→05:00 最後 30 分鐘 14 檔均值再跌 0.98pp（SNDK −1.36pp、AMD −1.64pp、MU −1.32pp），尾盤賣壓集中。</li>
+</ul>
+<h3 id="s9">NVDA vs 二線 spread</h3>
+<p>二線 13 檔均值：實質開盤（22:35）−2.00% → 收盤 −2.42%；NVDA −2.93% → −3.16%。spread（NVDA − 二線）由 −0.93pp 收斂到 −0.74pp——NVDA 全日落後二線，但二線跟跌，屬<strong>族群普跌</strong>，台股半導體全面受影響，NVDA 個別法規事件只是加重項。</p>
+<h3 id="s10">多日背景</h3>
+<p>OHLCV 最新 2026-12-02（含今日；ca-check 14 檔無 unavailable）。5 日累計＝11/25~12/02 五個交易日：</p>
+<div class="tw"><div class="ts"><table><thead>
+<tr>
+<th style="text-align:left">Ticker</th>
+<th style="text-align:right">5 日累計</th>
+<th style="text-align:left">連漲/跌（含今日）</th>
+<th style="text-align:right">距 52w 高</th>
+<th style="text-align:right">距 52w 低</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">MRVL</td>
+<td style="text-align:right">+16.99%</td>
+<td style="text-align:left">連漲 4</td>
+<td style="text-align:right">−53.3%</td>
+<td style="text-align:right">+118.0%</td>
+</tr>
+<tr>
+<td style="text-align:left">SNDK</td>
+<td style="text-align:right">+15.55%</td>
+<td style="text-align:left">跌 1</td>
+<td style="text-align:right">−69.4%</td>
+<td style="text-align:right">+261.2%</td>
+</tr>
+<tr>
+<td style="text-align:left">MU</td>
+<td style="text-align:right">+14.25%</td>
+<td style="text-align:left">跌 1</td>
+<td style="text-align:right">−42.7%</td>
+<td style="text-align:right">+224.9%</td>
+</tr>
+<tr>
+<td style="text-align:left">AVGO</td>
+<td style="text-align:right">+13.05%</td>
+<td style="text-align:left">跌 1</td>
+<td style="text-align:right">−31.0%</td>
+<td style="text-align:right">+22.4%</td>
+</tr>
+<tr>
+<td style="text-align:left">AMD</td>
+<td style="text-align:right">+10.76%</td>
+<td style="text-align:left">跌 1</td>
+<td style="text-align:right">−30.5%</td>
+<td style="text-align:right">+143.2%</td>
+</tr>
+<tr>
+<td style="text-align:left">INTC</td>
+<td style="text-align:right">+10.40%</td>
+<td style="text-align:left">跌 1</td>
+<td style="text-align:right">−57.5%</td>
+<td style="text-align:right">+73.1%</td>
+</tr>
+<tr>
+<td style="text-align:left">KLAC</td>
+<td style="text-align:right">+9.96%</td>
+<td style="text-align:left">跌 1</td>
+<td style="text-align:right">−52.1%</td>
+<td style="text-align:right">+26.3%</td>
+</tr>
+<tr>
+<td style="text-align:left">ARM</td>
+<td style="text-align:right">+7.59%</td>
+<td style="text-align:left">跌 1</td>
+<td style="text-align:right">−61.6%</td>
+<td style="text-align:right">+73.8%</td>
+</tr>
+<tr>
+<td style="text-align:left">TSM</td>
+<td style="text-align:right">+6.13%</td>
+<td style="text-align:left">跌 1</td>
+<td style="text-align:right">−24.0%</td>
+<td style="text-align:right">+35.8%</td>
+</tr>
+<tr>
+<td style="text-align:left">AMAT</td>
+<td style="text-align:right">+2.31%</td>
+<td style="text-align:left">跌 1</td>
+<td style="text-align:right">−55.1%</td>
+<td style="text-align:right">+34.8%</td>
+</tr>
+<tr>
+<td style="text-align:left">LRCX</td>
+<td style="text-align:right">+1.50%</td>
+<td style="text-align:left">跌 1</td>
+<td style="text-align:right">−54.5%</td>
+<td style="text-align:right">+30.2%</td>
+</tr>
+<tr>
+<td style="text-align:left">QCOM</td>
+<td style="text-align:right">+0.99%</td>
+<td style="text-align:left">連跌 3</td>
+<td style="text-align:right">−35.3%</td>
+<td style="text-align:right">+37.8%</td>
+</tr>
+<tr>
+<td style="text-align:left">ASML</td>
+<td style="text-align:right">−1.84%</td>
+<td style="text-align:left">跌 1</td>
+<td style="text-align:right">−34.3%</td>
+<td style="text-align:right">+30.6%</td>
+</tr>
+<tr>
+<td style="text-align:left">NVDA</td>
+<td style="text-align:right">−2.36%</td>
+<td style="text-align:left">跌 1</td>
+<td style="text-align:right">−37.6%</td>
+<td style="text-align:right">+22.1%</td>
+</tr>
+</tbody>
+</table></div></div><p>SNDK 8-for-1 拆股（ex 2026-11-20，SEC/Yahoo/Futu 查證），序列已一致化，照常引用。今日是 11/27~12/01 連續反彈後的第一根回吐；5 日累計多數仍為正，只有 NVDA（−2.36%）、ASML（−1.84%）5 日為負。52w 距離偏大（多數 −30%~−60%）反映 10 月高點後的大幅回檔。</p>
+<h3 id="s11">基本面錨點（<code>us_report.fundamentals_anchor --as-of 2026-12-02</code>，SEC PIT，GAAP）</h3>
+<div class="tw"><div class="ts"><table><thead>
+<tr>
+<th style="text-align:left">代號</th>
+<th style="text-align:left">最新季（季末）</th>
+<th style="text-align:left">營收 YoY（比較期間）</th>
+<th style="text-align:left">TTM P/E</th>
+<th style="text-align:left">申報／新鮮度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">NVDA</td>
+<td style="text-align:left">FY2027Q2（2026-07-26）</td>
+<td style="text-align:left">+105.9%（vs 2025-07-27）</td>
+<td style="text-align:left">19.2x</td>
+<td style="text-align:left">10-Q 08/26；✅ fresh</td>
+</tr>
+<tr>
+<td style="text-align:left">AMD</td>
+<td style="text-align:left">FY2026Q3（2026-09-26）</td>
+<td style="text-align:left">+44.7%（vs 2025-09-27）</td>
+<td style="text-align:left">99.5x</td>
+<td style="text-align:left">10-Q 11/04；✅ fresh</td>
+</tr>
+<tr>
+<td style="text-align:left">AVGO</td>
+<td style="text-align:left">FY2026Q3（2026-08-02）</td>
+<td style="text-align:left">+85.5%（vs 2025-08-03）</td>
+<td style="text-align:left">43.4x</td>
+<td style="text-align:left">10-Q 09/10；✅ fresh</td>
+</tr>
+<tr>
+<td style="text-align:left">TSM</td>
+<td style="text-align:left">SEC 僅年報</td>
+<td style="text-align:left">季度不可用（FY2025 年營收 +31.6%）</td>
+<td style="text-align:left">未提供</td>
+<td style="text-align:left">⚪ 僅年報</td>
+</tr>
+<tr>
+<td style="text-align:left">SNDK</td>
+<td style="text-align:left">FY2027Q1（2026-10-02）</td>
+<td style="text-align:left">+377.9%（vs 2025-10-03）</td>
+<td style="text-align:left">5.8x（EPS 已依拆股換基準）</td>
+<td style="text-align:left">10-Q 10/30；✅ fresh</td>
+</tr>
+<tr>
+<td style="text-align:left">INTC</td>
+<td style="text-align:left">FY2026Q3（2026-09-26）</td>
+<td style="text-align:left">+20.9%（vs 2025-09-27）</td>
+<td style="text-align:left">未提供（TTM EPS ≤0）</td>
+<td style="text-align:left">10-Q 10/30；✅ fresh</td>
+</tr>
+<tr>
+<td style="text-align:left">MU</td>
+<td style="text-align:left">FY2026Q4（2026-09-03，FY−9M 衍生）</td>
+<td style="text-align:left">+379.3%（vs 2025-08-28）</td>
+<td style="text-align:left">9.7x</td>
+<td style="text-align:left">10-K−10-Q 衍生 10/09；✅ fresh</td>
+</tr>
+<tr>
+<td style="text-align:left">QCOM</td>
+<td style="text-align:left">FY2026Q4（2026-09-27，FY−9M 衍生）</td>
+<td style="text-align:left">−8.4%（vs 2025-09-28）</td>
+<td style="text-align:left">13.1x</td>
+<td style="text-align:left">10-K−10-Q 衍生 11/04；✅ fresh</td>
+</tr>
+<tr>
+<td style="text-align:left">MRVL</td>
+<td style="text-align:left">FY2027Q3（2026-10-31）</td>
+<td style="text-align:left">+52.1%（vs 2025-11-01）</td>
+<td style="text-align:left">97.4x</td>
+<td style="text-align:left">10-Q 12/01；✅ fresh</td>
+</tr>
+<tr>
+<td style="text-align:left">ASML</td>
+<td style="text-align:left">SEC 僅年報</td>
+<td style="text-align:left">季度不可用（FY2025 年營收 +15.6%）</td>
+<td style="text-align:left">未提供</td>
+<td style="text-align:left">⚪ 僅年報</td>
+</tr>
+<tr>
+<td style="text-align:left">AMAT</td>
+<td style="text-align:left">FY2026Q3（2026-07-26）</td>
+<td style="text-align:left">+24.8%（vs 2025-07-27）</td>
+<td style="text-align:left">28.6x</td>
+<td style="text-align:left">10-Q 08/20；✅ fresh</td>
+</tr>
+<tr>
+<td style="text-align:left">KLAC</td>
+<td style="text-align:left">FY2027Q1（2026-09-30）</td>
+<td style="text-align:left">+28.9%（vs 2025-09-30）</td>
+<td style="text-align:left">未提供（季度不連續）</td>
+<td style="text-align:left">10-Q 10/29；✅ fresh</td>
+</tr>
+<tr>
+<td style="text-align:left">LRCX</td>
+<td style="text-align:left">FY2027Q1（2026-09-27）</td>
+<td style="text-align:left">+54.4%（vs 2025-09-28）</td>
+<td style="text-align:left">29.7x</td>
+<td style="text-align:left">10-Q 10/22；✅ fresh</td>
+</tr>
+<tr>
+<td style="text-align:left">ARM</td>
+<td style="text-align:left">FY2027Q2（2026-09-30）</td>
+<td style="text-align:left">+27.1%（vs 2025-09-30）</td>
+<td style="text-align:left">未提供（外國申報人）</td>
+<td style="text-align:left">6-K 11/04；✅ fresh</td>
+</tr>
+</tbody>
+</table></div></div><p>解讀：NVDA TTM P/E 19.2x、營收 YoY +105.9%——今日下跌來自法規事件而非估值或基本面數據；記憶體 MU 9.7x／SNDK 5.8x 為高成長低 P/E（循環高峰期 EPS），設備 AMAT/LRCX 約 29x、成長 25%~54%。AMAT 最新季為 FY2026Q3，FY2026Q4（10 月季末）尚未在 PIT 表出現。</p>
+<h3 id="s12">盤中動量軌跡分類</h3>
+<p>開盤%／區間＝RTH 快照（盤中口徑，開盤用實質開盤輪 22:35）；收盤%＝eod_close 官方收盤（與 5a 同源）。</p>
+<div class="tw"><div class="ts"><table><thead>
+<tr>
+<th style="text-align:left">Ticker</th>
+<th style="text-align:right">開盤%</th>
+<th style="text-align:right">收盤%</th>
+<th style="text-align:right">區間%</th>
+<th style="text-align:left">型態</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">AMAT</td>
+<td style="text-align:right">−2.34</td>
+<td style="text-align:right">−4.15</td>
+<td style="text-align:right">2.96</td>
+<td style="text-align:left">區間震盪 ↔️</td>
+</tr>
+<tr>
+<td style="text-align:left">SNDK</td>
+<td style="text-align:right">−5.87</td>
+<td style="text-align:right">−4.05</td>
+<td style="text-align:right">5.84</td>
+<td style="text-align:left">開低走高 ✅</td>
+</tr>
+<tr>
+<td style="text-align:left">LRCX</td>
+<td style="text-align:right">−2.80</td>
+<td style="text-align:right">−3.88</td>
+<td style="text-align:right">3.44</td>
+<td style="text-align:left">區間震盪 ↔️</td>
+</tr>
+<tr>
+<td style="text-align:left">KLAC</td>
+<td style="text-align:right">−1.86</td>
+<td style="text-align:right">−3.73</td>
+<td style="text-align:right">3.24</td>
+<td style="text-align:left">區間震盪 ↔️</td>
+</tr>
+<tr>
+<td style="text-align:left">INTC</td>
+<td style="text-align:right">−2.81</td>
+<td style="text-align:right">−3.26</td>
+<td style="text-align:right">4.33</td>
+<td style="text-align:left">區間震盪 ↔️</td>
+</tr>
+<tr>
+<td style="text-align:left">NVDA</td>
+<td style="text-align:right">−3.08</td>
+<td style="text-align:right">−3.16</td>
+<td style="text-align:right">2.49</td>
+<td style="text-align:left">區間震盪 ↔️</td>
+</tr>
+<tr>
+<td style="text-align:left">ARM</td>
+<td style="text-align:right">−1.50</td>
+<td style="text-align:right">−3.15</td>
+<td style="text-align:right">3.28</td>
+<td style="text-align:left">持續走弱 📉</td>
+</tr>
+<tr>
+<td style="text-align:left">GOOGL</td>
+<td style="text-align:right">−1.14</td>
+<td style="text-align:right">−2.78</td>
+<td style="text-align:right">1.83</td>
+<td style="text-align:left">持續走弱 📉</td>
+</tr>
+<tr>
+<td style="text-align:left">CRWD</td>
+<td style="text-align:right">−2.31</td>
+<td style="text-align:right">+2.70</td>
+<td style="text-align:right">6.86</td>
+<td style="text-align:left">開低走高 ✅</td>
+</tr>
+<tr>
+<td style="text-align:left">QCOM</td>
+<td style="text-align:right">−1.47</td>
+<td style="text-align:right">−2.38</td>
+<td style="text-align:right">2.36</td>
+<td style="text-align:left">持續走弱 📉</td>
+</tr>
+<tr>
+<td style="text-align:left">TSM</td>
+<td style="text-align:right">−1.35</td>
+<td style="text-align:right">−2.04</td>
+<td style="text-align:right">2.27</td>
+<td style="text-align:left">區間震盪 ↔️</td>
+</tr>
+<tr>
+<td style="text-align:left">PLTR</td>
+<td style="text-align:right">+0.88</td>
+<td style="text-align:right">+1.82</td>
+<td style="text-align:right">1.76</td>
+<td style="text-align:left">持續走強 📈</td>
+</tr>
+<tr>
+<td style="text-align:left">MU</td>
+<td style="text-align:right">−0.74</td>
+<td style="text-align:right">−1.65</td>
+<td style="text-align:right">4.51</td>
+<td style="text-align:left">持續走弱 📉</td>
+</tr>
+<tr>
+<td style="text-align:left">ASML</td>
+<td style="text-align:right">−1.84</td>
+<td style="text-align:right">−1.58</td>
+<td style="text-align:right">2.37</td>
+<td style="text-align:left">區間震盪 ↔️</td>
+</tr>
+<tr>
+<td style="text-align:left">COIN</td>
+<td style="text-align:right">−0.89</td>
+<td style="text-align:right">−1.36</td>
+<td style="text-align:right">2.61</td>
+<td style="text-align:left">持續走弱 📉</td>
+</tr>
+<tr>
+<td style="text-align:left">NFLX</td>
+<td style="text-align:right">−0.44</td>
+<td style="text-align:right">−1.34</td>
+<td style="text-align:right">1.70</td>
+<td style="text-align:left">區間震盪 ↔️</td>
+</tr>
+<tr>
+<td style="text-align:left">AMD</td>
+<td style="text-align:right">−0.91</td>
+<td style="text-align:right">−1.28</td>
+<td style="text-align:right">3.02</td>
+<td style="text-align:left">區間震盪 ↔️</td>
+</tr>
+<tr>
+<td style="text-align:left">AVGO</td>
+<td style="text-align:right">−0.58</td>
+<td style="text-align:right">−0.44</td>
+<td style="text-align:right">2.51</td>
+<td style="text-align:left">區間震盪 ↔️</td>
+</tr>
+<tr>
+<td style="text-align:left">META</td>
+<td style="text-align:right">+0.53</td>
+<td style="text-align:right">−0.26</td>
+<td style="text-align:right">2.10</td>
+<td style="text-align:left">開高走低 ⚠️</td>
+</tr>
+<tr>
+<td style="text-align:left">MSFT</td>
+<td style="text-align:right">−0.69</td>
+<td style="text-align:right">+0.23</td>
+<td style="text-align:right">1.88</td>
+<td style="text-align:left">開低走高 ✅</td>
+</tr>
+<tr>
+<td style="text-align:left">MRVL</td>
+<td style="text-align:right">−2.08</td>
+<td style="text-align:right">+0.16</td>
+<td style="text-align:right">5.24</td>
+<td style="text-align:left">開低走高 ✅</td>
+</tr>
+<tr>
+<td style="text-align:left">AAPL</td>
+<td style="text-align:right">−0.10</td>
+<td style="text-align:right">−0.07</td>
+<td style="text-align:right">0.49</td>
+<td style="text-align:left">持續走強 📈</td>
+</tr>
+<tr>
+<td style="text-align:left">TSLA</td>
+<td style="text-align:right">−1.72</td>
+<td style="text-align:right">+0.03</td>
+<td style="text-align:right">2.69</td>
+<td style="text-align:left">開低走高 ✅</td>
+</tr>
+<tr>
+<td style="text-align:left">AMZN</td>
+<td style="text-align:right">+0.49</td>
+<td style="text-align:right">−0.00</td>
+<td style="text-align:right">1.73</td>
+<td style="text-align:left">區間震盪 ↔️</td>
+</tr>
+</tbody>
+</table></div></div><p>24 檔分類：區間震盪 11、開低走高 5、持續走弱 5、持續走強 2、開高走低 1。半導體 14 檔無一「持續走強」，MU 歸「持續走弱」（盤中一度 +2.09% 後收在接近低點），對台股記憶體偏負面；SNDK、MRVL 開低走高。</p>
+<hr>
+<h2 id="s13">🏢 FAANG + 大型科技</h2>
+<p>收盤口徑：eod_close 官方日線（暫定），與 TOP 15 同源。</p>
+<div class="tw"><div class="ts"><table><thead>
+<tr>
+<th style="text-align:left">Ticker</th>
+<th style="text-align:right">收盤</th>
+<th style="text-align:right">漲跌%</th>
+<th style="text-align:right">成交額(B)</th>
+<th style="text-align:right">量比</th>
+<th style="text-align:center">盤中方向</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">AMZN</td>
+<td style="text-align:right">262.47</td>
+<td style="text-align:right">−0.00</td>
+<td style="text-align:right">14.78</td>
+<td style="text-align:right">1.24</td>
+<td style="text-align:center">↓</td>
+</tr>
+<tr>
+<td style="text-align:left">AAPL</td>
+<td style="text-align:right">350.95</td>
+<td style="text-align:right">−0.07</td>
+<td style="text-align:right">10.81</td>
+<td style="text-align:right">0.70</td>
+<td style="text-align:center">↓</td>
+</tr>
+<tr>
+<td style="text-align:left">TSLA</td>
+<td style="text-align:right">424.59</td>
+<td style="text-align:right">+0.03</td>
+<td style="text-align:right">10.79</td>
+<td style="text-align:right">0.74</td>
+<td style="text-align:center">↑</td>
+</tr>
+<tr>
+<td style="text-align:left">MSFT</td>
+<td style="text-align:right">476.54</td>
+<td style="text-align:right">+0.23</td>
+<td style="text-align:right">10.63</td>
+<td style="text-align:right">0.82</td>
+<td style="text-align:center">↑</td>
+</tr>
+<tr>
+<td style="text-align:left">GOOGL</td>
+<td style="text-align:right">291.63</td>
+<td style="text-align:right">−2.78</td>
+<td style="text-align:right">10.41</td>
+<td style="text-align:right">0.85</td>
+<td style="text-align:center">↓</td>
+</tr>
+<tr>
+<td style="text-align:left">META</td>
+<td style="text-align:right">646.30</td>
+<td style="text-align:right">−0.26</td>
+<td style="text-align:right">7.58</td>
+<td style="text-align:right">0.77</td>
+<td style="text-align:center">↓</td>
+</tr>
+<tr>
+<td style="text-align:left">PLTR</td>
+<td style="text-align:right">183.84</td>
+<td style="text-align:right">+1.82</td>
+<td style="text-align:right">3.29</td>
+<td style="text-align:right">0.79</td>
+<td style="text-align:center">↑</td>
+</tr>
+<tr>
+<td style="text-align:left">CRWD</td>
+<td style="text-align:right">239.25</td>
+<td style="text-align:right">+2.70</td>
+<td style="text-align:right">2.57</td>
+<td style="text-align:right">0.79</td>
+<td style="text-align:center">↑</td>
+</tr>
+<tr>
+<td style="text-align:left">NFLX</td>
+<td style="text-align:right">60.20</td>
+<td style="text-align:right">−1.34</td>
+<td style="text-align:right">1.92</td>
+<td style="text-align:right">0.87</td>
+<td style="text-align:center">↓</td>
+</tr>
+<tr>
+<td style="text-align:left">COIN</td>
+<td style="text-align:right">108.10</td>
+<td style="text-align:right">−1.36</td>
+<td style="text-align:right">0.67</td>
+<td style="text-align:right">0.75</td>
+<td style="text-align:center">↑</td>
+</tr>
+</tbody>
+</table></div></div><p><strong>敘述</strong>：本表 10 檔多數在 ±0.3% 內（AMZN、AAPL、TSLA、MSFT、META），屬「各走各的、整體持平」；顯著背離是 <strong>GOOGL −2.78%</strong>——據 Invezz／Investing.com，市場同日解讀的因素包括德州家長對 Gemini 進教室產品提告、眾院民主黨要求反壟斷調查、Pomerantz 證券集體訴訟，以及 $17B 喬治亞資料中心計畫引發的支出疑慮（B 類，來源間對主因說法不一）；Baird 同日上調目標價至 $383。CRWD +2.70%、PLTR +1.82% 走強。本表 10 檔量比只有 AMZN 1.24 &gt;1。</p>
+<h3 id="s14">6b. 跨股分歧（台股含義）</h3>
+<ul>
+<li><strong>CSP 分化，非齊動</strong>：GOOGL −2.78% vs MSFT +0.23%／AMZN −0.00%／META −0.26%，差距 ~3pp 為單一 CSP 事件（法律／反壟斷＋資料中心支出疑慮）。只用 GOOGL 個別映射（渲染器：🟢 2345 智邦、🟢 2421 建準），不觸發 CSP 共同供應鏈；且 $17B 資料中心投資本身對伺服器供應鏈是需求面訊息，台股連動方向不確定。</li>
+<li><strong>NVDA vs AMD/AVGO</strong>：NVDA −3.16% vs AMD −1.28%、AVGO −0.44%，差距 1.9~2.7pp（未達 3pp「獨走」門檻）。NVDA 落後主要來自個別法規事件；AI 需求擴散面（AVGO/MRVL 抗跌）未見明顯轉弱。</li>
+<li><strong>AAPL／TSLA</strong> 皆持平，蘋果鏈、電動車鏈無獨立訊號。</li>
+</ul>
+<hr>
+<h2 id="s15">📈📉 大型股漲跌幅</h2>
+<p>市值 &gt;5B，eod_close 官方收盤（全部 official_provisional）。</p>
+<p><strong>漲幅 TOP 10</strong></p>
+<div class="tw"><div class="ts"><table><thead>
+<tr>
+<th style="text-align:left">股票</th>
+<th style="text-align:right">漲跌%</th>
+<th style="text-align:right">成交額(B)</th>
+<th style="text-align:right">市值(B)</th>
+<th style="text-align:right">量比</th>
+<th style="text-align:left">催化（中性 query 查證）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">MAAS Maase</td>
+<td style="text-align:right">+26.78</td>
+<td style="text-align:right">0.00</td>
+<td style="text-align:right">5.7</td>
+<td style="text-align:right">4.08 ⚡量比異常</td>
+<td style="text-align:left">❓ 已搜無 12/02 新聞；成交額/市值僅 0.04%，疑低流動資料 artifact，不當真實異動解讀</td>
+</tr>
+<tr>
+<td style="text-align:left">SMMT Summit Therapeutics</td>
+<td style="text-align:right">+17.93</td>
+<td style="text-align:right">0.68</td>
+<td style="text-align:right">22.1</td>
+<td style="text-align:right">1.25</td>
+<td style="text-align:left">✅ 升降評：Wolfe Research 升評 Outperform、目標價 $37（GuruFocus／MarketBeat）；延續 11/30 HARMONi-3 三期數據（ivonescimab 優於 Keytruda）後的行情，Bernstein 同期降評</td>
+</tr>
+<tr>
+<td style="text-align:left">ARGX argenx</td>
+<td style="text-align:right">+16.10</td>
+<td style="text-align:right">1.37</td>
+<td style="text-align:right">72.0</td>
+<td style="text-align:right">3.39 ⚡量比異常</td>
+<td style="text-align:left">✅ 臨床：empasiprubart 治療 MMN 三期 EMPASSION 達主要終點（StockTitan）</td>
+</tr>
+<tr>
+<td style="text-align:left">GTLB Gitlab</td>
+<td style="text-align:right">+12.91</td>
+<td style="text-align:right">1.06</td>
+<td style="text-align:right">8.9</td>
+<td style="text-align:right">5.50 ⚡量比異常</td>
+<td style="text-align:left">✅ 財報：8-K EX-99.1（accepted 12/01 16:13 ET）；據 StockTitan 營收 $293.6M（+20.2%）、上修全年指引</td>
+</tr>
+<tr>
+<td style="text-align:left">MWH SOLV Energy</td>
+<td style="text-align:right">+12.06</td>
+<td style="text-align:right">0.17</td>
+<td style="text-align:right">6.4</td>
+<td style="text-align:right">2.36 ⚡量比異常</td>
+<td style="text-align:left">❓ GuruFocus：無公司個別新聞</td>
+</tr>
+<tr>
+<td style="text-align:left">PBLS Parabilis Medicines</td>
+<td style="text-align:right">+11.85</td>
+<td style="text-align:right">0.04</td>
+<td style="text-align:right">5.1</td>
+<td style="text-align:right">1.66</td>
+<td style="text-align:left">❓ 已搜無 12/02 新聞；成交額/市值 0.83%，低流動</td>
+</tr>
+<tr>
+<td style="text-align:left">PI Impinj</td>
+<td style="text-align:right">+10.86</td>
+<td style="text-align:right">0.09</td>
+<td style="text-align:right">5.9</td>
+<td style="text-align:right">0.92</td>
+<td style="text-align:left">❓ 已搜無 12/02 新聞</td>
+</tr>
+<tr>
+<td style="text-align:left">TXG 10x Genomics</td>
+<td style="text-align:right">+9.52</td>
+<td style="text-align:right">0.11</td>
+<td style="text-align:right">8.2</td>
+<td style="text-align:right">0.82</td>
+<td style="text-align:left">⚠️ 板塊聯動：Diagnostics &amp; Research 等權 +2.76%（100% 上漲），無個別新聞</td>
+</tr>
+<tr>
+<td style="text-align:left">HNGE Hinge Health</td>
+<td style="text-align:right">+9.22</td>
+<td style="text-align:right">0.17</td>
+<td style="text-align:right">9.6</td>
+<td style="text-align:right">1.48</td>
+<td style="text-align:left">❓ 已搜無 12/02 新聞</td>
+</tr>
+<tr>
+<td style="text-align:left">BOX Box</td>
+<td style="text-align:right">+8.47</td>
+<td style="text-align:right">0.35</td>
+<td style="text-align:right">6.8</td>
+<td style="text-align:right">2.31 ⚡量比異常</td>
+<td style="text-align:left">✅ 財報：8-K EX-99.1（accepted 12/01 16:05 ET）</td>
+</tr>
+</tbody>
+</table></div></div><p><strong>跌幅 TOP 10</strong></p>
+<div class="tw"><div class="ts"><table><thead>
+<tr>
+<th style="text-align:left">股票</th>
+<th style="text-align:right">漲跌%</th>
+<th style="text-align:right">成交額(B)</th>
+<th style="text-align:right">市值(B)</th>
+<th style="text-align:right">量比</th>
+<th style="text-align:left">催化（中性 query 查證）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">MDB MongoDB</td>
+<td style="text-align:right">−19.38</td>
+<td style="text-align:right">2.26</td>
+<td style="text-align:right">21.8</td>
+<td style="text-align:right">5.86 ⚡量比異常</td>
+<td style="text-align:left">✅ 財報：新聞稿（8-K EX-99.1，accepted 12/01 16:06 ET）FY2027Q3 營收 $781.7M（YoY +24%）、Atlas +29%、上修全年指引；Q4 營收指引 $814M~$819M。財報數字優於自身指引仍重挫，市場反應原因 WebSearch 未找到具體說法</td>
+</tr>
+<tr>
+<td style="text-align:left">M Macy's</td>
+<td style="text-align:right">−15.38</td>
+<td style="text-align:right">0.65</td>
+<td style="text-align:right">5.5</td>
+<td style="text-align:right">3.38 ⚡量比異常</td>
+<td style="text-align:left">✅ 財報：新聞稿（8-K EX-99.1，accepted 12/02 07:04 ET）可比銷售 +1.0%、淨銷售 $4.7B（−0.3%）、調整後 EPS $(0.06)，上修可比銷售與 EBITDA 率指引、更新淨銷售與 EPS 指引</td>
+</tr>
+<tr>
+<td style="text-align:left">DNTH Dianthus</td>
+<td style="text-align:right">−9.49</td>
+<td style="text-align:right">0.33</td>
+<td style="text-align:right">5.0</td>
+<td style="text-align:right">4.56 ⚡量比異常</td>
+<td style="text-align:left">✅ 同業臨床：Finviz 標題指 argenx MMN 三期成功墊高競爭門檻；DNTH 自身 MMN 二期數據預計 12 月公布（Kalkine）</td>
+</tr>
+<tr>
+<td style="text-align:left">SWKS Skyworks</td>
+<td style="text-align:right">−8.36</td>
+<td style="text-align:right">0.56</td>
+<td style="text-align:right">18.2</td>
+<td style="text-align:right">1.67</td>
+<td style="text-align:left">⚠️ 板塊聯動＋報導：GuruFocus 指隨晶片賣壓下跌、無公司新聞；另一則報導提及 iPhone 18 延遲（日期未能核實）</td>
+</tr>
+<tr>
+<td style="text-align:left">ALAB Astera Labs</td>
+<td style="text-align:right">−8.30</td>
+<td style="text-align:right">1.99</td>
+<td style="text-align:right">36.3</td>
+<td style="text-align:right">1.89</td>
+<td style="text-align:left">⚠️ 板塊聯動：StockTitan 未列公司新聞；同日 CRDO 財報毛利率疑慮、AI 連接族群走弱</td>
+</tr>
+<tr>
+<td style="text-align:left">F Ford</td>
+<td style="text-align:right">−6.90</td>
+<td style="text-align:right">1.03</td>
+<td style="text-align:right">45.8</td>
+<td style="text-align:right">1.59</td>
+<td style="text-align:left">✅ 公司事件：宣布結束德國科隆 Niehl 廠整車生產（重組費用）＋召回（StocksToTrade）</td>
+</tr>
+<tr>
+<td style="text-align:left">VIRT Virtu Financial</td>
+<td style="text-align:right">−6.90</td>
+<td style="text-align:right">0.15</td>
+<td style="text-align:right">5.1</td>
+<td style="text-align:right">2.19 ⚡量比異常</td>
+<td style="text-align:left">❓ 已搜無明確催化；尾盤 2 輪急跌（見盤中劇本）</td>
+</tr>
+<tr>
+<td style="text-align:left">NTAP NetApp</td>
+<td style="text-align:right">−6.78</td>
+<td style="text-align:right">0.64</td>
+<td style="text-align:right">32.7</td>
+<td style="text-align:right">1.58</td>
+<td style="text-align:left">✅ 財報：新聞稿（8-K EX-99.1，accepted 12/01 16:05 ET）FY2027Q2 營收 $2.30B（YoY +35%）、GAAP EPS $2.27、上修全年營收與 EPS 指引；Q3 營收指引 $2.250B~$2.400B</td>
+</tr>
+<tr>
+<td style="text-align:left">AMKR Amkor</td>
+<td style="text-align:right">−6.17</td>
+<td style="text-align:right">0.11</td>
+<td style="text-align:right">8.6</td>
+<td style="text-align:right">0.96</td>
+<td style="text-align:left">⚠️ 板塊聯動：Yahoo 提及通訊端需求疲弱與盈餘預估下修；12/9 投資人會議</td>
+</tr>
+<tr>
+<td style="text-align:left">NIO</td>
+<td style="text-align:right">−5.97</td>
+<td style="text-align:right">0.12</td>
+<td style="text-align:right">6.3</td>
+<td style="text-align:right">0.82</td>
+<td style="text-align:left">⚠️ 板塊聯動：Auto Manufacturers 等權 −2.60%，無個別新聞</td>
+</tr>
+</tbody>
+</table></div></div><p>市值 &gt;10B 且 |chg|≥10%：SMMT、ARGX、MDB，皆已中性查證。漲幅榜生技/醫療占 5 檔（SMMT、ARGX、PBLS、TXG、HNGE），與 XBI +2.45% 同向；跌幅榜則混合財報（MDB、M、NTAP）與半導體（SWKS、ALAB、AMKR）。</p>
+<hr>
+<h2 id="s16">🏔️ 52 週新高 / 新低</h2>
+<p>市值 &gt;10B，eod_close 官方收盤。</p>
+<p><strong>接近 52w 高（≥98%）</strong></p>
+<div class="tw"><div class="ts"><table><thead>
+<tr>
+<th style="text-align:left">股票</th>
+<th style="text-align:right">收盤</th>
+<th style="text-align:right">52w 高</th>
+<th style="text-align:right">距高點</th>
+<th style="text-align:right">市值(B)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">V Visa</td>
+<td style="text-align:right">433.11</td>
+<td style="text-align:right">441.41</td>
+<td style="text-align:right">98.1%</td>
+<td style="text-align:right">803.2</td>
+</tr>
+<tr>
+<td style="text-align:left">MA Mastercard</td>
+<td style="text-align:right">672.19</td>
+<td style="text-align:right">681.99</td>
+<td style="text-align:right">98.6%</td>
+<td style="text-align:right">585.6</td>
+</tr>
+<tr>
+<td style="text-align:left">COST Costco</td>
+<td style="text-align:right">1,090.29</td>
+<td style="text-align:right">1,101.30</td>
+<td style="text-align:right">99.0%</td>
+<td style="text-align:right">483.1</td>
+</tr>
+<tr>
+<td style="text-align:left">PG Procter &amp; Gamble</td>
+<td style="text-align:right">174.32</td>
+<td style="text-align:right">174.56</td>
+<td style="text-align:right">99.9%</td>
+<td style="text-align:right">404.0</td>
+</tr>
+<tr>
+<td style="text-align:left">AMGN Amgen</td>
+<td style="text-align:right">482.40</td>
+<td style="text-align:right">485.94</td>
+<td style="text-align:right">99.3%</td>
+<td style="text-align:right">260.9</td>
+</tr>
+<tr>
+<td style="text-align:left">DIS Disney</td>
+<td style="text-align:right">131.35</td>
+<td style="text-align:right">131.64</td>
+<td style="text-align:right">99.8%</td>
+<td style="text-align:right">224.3</td>
+</tr>
+<tr>
+<td style="text-align:left">CB Chubb</td>
+<td style="text-align:right">376.83</td>
+<td style="text-align:right">384.26</td>
+<td style="text-align:right">98.1%</td>
+<td style="text-align:right">144.0</td>
+</tr>
+<tr>
+<td style="text-align:left">IBN ICICI Bank</td>
+<td style="text-align:right">37.34</td>
+<td style="text-align:right">37.39</td>
+<td style="text-align:right">99.9%</td>
+<td style="text-align:right">134.2</td>
+</tr>
+<tr>
+<td style="text-align:left">SNY Sanofi</td>
+<td style="text-align:right">54.65</td>
+<td style="text-align:right">55.00</td>
+<td style="text-align:right">99.4%</td>
+<td style="text-align:right">131.2</td>
+</tr>
+<tr>
+<td style="text-align:left">SPOT Spotify</td>
+<td style="text-align:right">634.80</td>
+<td style="text-align:right">636.04</td>
+<td style="text-align:right">99.8%</td>
+<td style="text-align:right">130.5</td>
+</tr>
+</tbody>
+</table></div></div><p><strong>接近 52w 低（≤102%）</strong>：僅 BURL Burlington（229.79，52w 低 226.85，101.3%，市值 14.4B）。</p>
+<p><strong>敘述</strong>：新高名單全部是支付（V、MA）、必需消費（COST、PG）、醫藥（AMGN、SNY）、保險（CB）、媒體（DIS、SPOT）——防禦與現金流型產業，沒有任何半導體或 AI 硬體；與 ETF 方向（XLV/XLP/XLF 漲、SMH 跌）一致。AMGN +3.38% 據 StockTitan 為 Wells Fargo 升評 overweight。新低端幾乎空白，跌勢集中在半導體而非全面性。</p>
+<hr>
+<h2 id="s17">🌙 盤前盤後異動</h2>
+<h3 id="s18">盤前異動（PRE 末輪 22:00，市值 &gt;5B，|盤前%|≥5）</h3>
+<div class="tw"><div class="ts"><table><thead>
+<tr>
+<th style="text-align:center">股票</th>
+<th style="text-align:center">盤前價</th>
+<th style="text-align:center">盤前漲跌%</th>
+<th style="text-align:center">盤前量</th>
+<th style="text-align:center">市值(B)</th>
+<th style="text-align:left">原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center">GTLB</td>
+<td style="text-align:center">59.87</td>
+<td style="text-align:center">+25.86</td>
+<td style="text-align:center">269,712</td>
+<td style="text-align:center">7.9</td>
+<td style="text-align:left">✅ 財報（12/01 盤後，上修全年指引）</td>
+</tr>
+<tr>
+<td style="text-align:center">ARGX</td>
+<td style="text-align:center">1,131.43</td>
+<td style="text-align:center">+14.66</td>
+<td style="text-align:center">46,633</td>
+<td style="text-align:center">62.1</td>
+<td style="text-align:left">✅ MMN 三期 EMPASSION 達主要終點</td>
+</tr>
+<tr>
+<td style="text-align:center">MDB</td>
+<td style="text-align:center">302.25</td>
+<td style="text-align:center">−10.04</td>
+<td style="text-align:center">99,938</td>
+<td style="text-align:center">27.1</td>
+<td style="text-align:left">✅ 財報（12/01 盤後）</td>
+</tr>
+<tr>
+<td style="text-align:center">ALAB</td>
+<td style="text-align:center">206.00</td>
+<td style="text-align:center">−8.98</td>
+<td style="text-align:center">174,618</td>
+<td style="text-align:center">39.6</td>
+<td style="text-align:left">⚠️ AI 連接族群隨 CRDO 財報走弱</td>
+</tr>
+<tr>
+<td style="text-align:center">CRDO</td>
+<td style="text-align:center">106.65</td>
+<td style="text-align:center">−8.86</td>
+<td style="text-align:center">513,775</td>
+<td style="text-align:center">22.0</td>
+<td style="text-align:left">✅ 財報：毛利率指引疑慮（Barron's）</td>
+</tr>
+<tr>
+<td style="text-align:center">NTAP</td>
+<td style="text-align:center">167.18</td>
+<td style="text-align:center">−6.99</td>
+<td style="text-align:center">13,294</td>
+<td style="text-align:center">35.1</td>
+<td style="text-align:left">✅ 財報（12/01 盤後）</td>
+</tr>
+<tr>
+<td style="text-align:center">DCI</td>
+<td style="text-align:center">91.35</td>
+<td style="text-align:center">+6.83</td>
+<td style="text-align:center">4,396</td>
+<td style="text-align:center">9.9</td>
+<td style="text-align:left">✅ 財報（8-K，accepted 12/01 17:39 ET）</td>
+</tr>
+<tr>
+<td style="text-align:center">RKT</td>
+<td style="text-align:center">16.09</td>
+<td style="text-align:center">+6.77</td>
+<td style="text-align:center">2,127,200</td>
+<td style="text-align:center">42.8</td>
+<td style="text-align:left">✅ 指數納入：12/4 開盤前取代 Bio-Techne 進 S&amp;P 500（StockTitan）</td>
+</tr>
+<tr>
+<td style="text-align:center">MRVL</td>
+<td style="text-align:center">143.97</td>
+<td style="text-align:center">−6.31</td>
+<td style="text-align:center">1,374,702</td>
+<td style="text-align:center">135.0</td>
+<td style="text-align:left">✅ 財報（12/01 盤後）；據 Barron's，市場另關注其與 Lumentum 的全股票交易</td>
+</tr>
+<tr>
+<td style="text-align:center">LITE</td>
+<td style="text-align:center">549.31</td>
+<td style="text-align:center">−5.35</td>
+<td style="text-align:center">104,858</td>
+<td style="text-align:center">52.6</td>
+<td style="text-align:left">⚠️ 與 MRVL 交易相關的聯動（B 類，未逐字查證）</td>
+</tr>
+</tbody>
+</table></div></div><p>AGCO（+10.42%，盤前量 52 股）、MMED（−8.26%，5 股）、AS（−6.84%，209 股）、MGY（+6.79%，686 股）、OMAB（+6.15%，6 股）盤前量極低，不解讀。</p>
+<h3 id="s19">盤後異動（AFTER 最新輪 05:50，市值 &gt;5B；盤後仍在進行中）</h3>
+<div class="tw"><div class="ts"><table><thead>
+<tr>
+<th style="text-align:center">股票</th>
+<th style="text-align:center">收盤</th>
+<th style="text-align:center">盤後價</th>
+<th style="text-align:center">盤後漲跌%</th>
+<th style="text-align:center">市值(B)</th>
+<th style="text-align:left">原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center">NTSK Netskope</td>
+<td style="text-align:center">28.32</td>
+<td style="text-align:center">31.43</td>
+<td style="text-align:center">+10.98</td>
+<td style="text-align:center">11.6</td>
+<td style="text-align:left">✅ 財報（8-K，accepted 12/02 16:10 ET）</td>
+</tr>
+<tr>
+<td style="text-align:center">CRM Salesforce</td>
+<td style="text-align:center">192.37</td>
+<td style="text-align:center">174.00</td>
+<td style="text-align:center">−9.55</td>
+<td style="text-align:center">158.3</td>
+<td style="text-align:left">✅ 財報：Q4 指引低於預期（見 10a-0）</td>
+</tr>
+<tr>
+<td style="text-align:center">SNOW Snowflake</td>
+<td style="text-align:center">298.75</td>
+<td style="text-align:center">323.45</td>
+<td style="text-align:center">+8.27</td>
+<td style="text-align:center">105.4</td>
+<td style="text-align:left">✅ 財報：營收 +43%、上修全年產品營收指引</td>
+</tr>
+<tr>
+<td style="text-align:center">FIVE Five Below</td>
+<td style="text-align:center">207.26</td>
+<td style="text-align:center">220.05</td>
+<td style="text-align:center">+6.17</td>
+<td style="text-align:center">11.4</td>
+<td style="text-align:left">✅ 財報（8-K，accepted 12/02 16:09 ET）</td>
+</tr>
+<tr>
+<td style="text-align:center">WMB Williams</td>
+<td style="text-align:center">72.29</td>
+<td style="text-align:center">76.20</td>
+<td style="text-align:center">+5.41</td>
+<td style="text-align:center">90.4</td>
+<td style="text-align:left">✅ 公司公告：據 Investing.com，簽署德州 2.5GW 燃氣發電 Project Argo 相關協議、重申 2026 EBITDA 指引</td>
+</tr>
+</tbody>
+</table></div></div><p>3%~5%：INIO −4.82%、MOG.B +4.77%（冷門股別）、ERIC −3.45%、WDAY −3.26%（WDAY 同屬企業軟體，與 CRM 盤後同時段走弱，屬 C 類推測）。指標股盤後：MRVL −0.83%、MSFT −0.64%、CRWD −0.54%，NVDA／TSM／AMD 近平。</p>
+<hr>
+<h3 id="s20">🌃 夜盤收盤更新（補記：2026-12-02 session 夜盤收盤，TW 16:00 = 04:00 ET，<code>overnight_price</code>）</h3>
+<blockquote><p>由夜盤收盤工作自動補記（deterministic）。盤後收盤=20:00 ET 最終盤後，夜盤收盤=04:00 ET 夜盤定格；上方「盤後異動」表為早段(04:30)盤後故數字可能不同。</p>
+</blockquote><div class="tw"><div class="ts"><table><thead>
+<tr>
+<th style="text-align:left">股票</th>
+<th style="text-align:right">盤後收盤%</th>
+<th style="text-align:right">夜盤收盤%</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">ARM</td>
+<td style="text-align:right">-4.16%</td>
+<td style="text-align:right"><strong>-2.22%</strong></td>
+</tr>
+<tr>
+<td style="text-align:left">SNDK</td>
+<td style="text-align:right">-5.50%</td>
+<td style="text-align:right"><strong>-2.94%</strong></td>
+</tr>
+<tr>
+<td style="text-align:left">WDC</td>
+<td style="text-align:right">-4.65%</td>
+<td style="text-align:right"><strong>-3.03%</strong></td>
+</tr>
+<tr>
+<td style="text-align:left">LRCX</td>
+<td style="text-align:right">-4.74%</td>
+<td style="text-align:right"><strong>-3.17%</strong></td>
+</tr>
+<tr>
+<td style="text-align:left">QCOM</td>
+<td style="text-align:right">-2.74%</td>
+<td style="text-align:right"><strong>-3.22%</strong></td>
+</tr>
+<tr>
+<td style="text-align:left">NVDA</td>
+<td style="text-align:right">-3.84%</td>
+<td style="text-align:right"><strong>-3.29%</strong></td>
+</tr>
+<tr>
+<td style="text-align:left">AMAT</td>
+<td style="text-align:right">-4.80%</td>
+<td style="text-align:right"><strong>-3.33%</strong></td>
+</tr>
+<tr>
+<td style="text-align:left">KLAC</td>
+<td style="text-align:right">-4.36%</td>
+<td style="text-align:right"><strong>-3.37%</strong></td>
+</tr>
+<tr>
+<td style="text-align:left">AMKR</td>
+<td style="text-align:right">-7.14%</td>
+<td style="text-align:right"><strong>-5.41%</strong></td>
+</tr>
+</tbody>
+</table></div></div><hr>
+<h2 id="s21">📅 本週行事曆 + Upcoming 財報</h2>
+<h3 id="s22">10a-0. 已公布財報（8-K Item 2.02，EDGAR accepted）</h3>
+<div class="tw"><div class="ts"><table><thead>
+<tr>
+<th style="text-align:left">代號</th>
+<th style="text-align:left">公布（ET／台北）</th>
+<th style="text-align:left">季別</th>
+<th style="text-align:left">營收（YoY）</th>
+<th style="text-align:left">EPS</th>
+<th style="text-align:left">指引</th>
+<th style="text-align:left">當日反應</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">CRM</td>
+<td style="text-align:left">12/02 16:06 ET（台北 12/03 05:06）</td>
+<td style="text-align:left">FY2027Q3</td>
+<td style="text-align:left">$11.6B（+13%，含 Informatica $470M）</td>
+<td style="text-align:left">新聞稿摘錄未列</td>
+<td style="text-align:left">Q4 營收 $12.14B~$12.29B（+8%~10%）；全年 $46.25B~$46.40B（中位數上修 $75M）</td>
+<td style="text-align:left">收盤 −1.09%（公布前）；盤後 −9.55%</td>
+</tr>
+<tr>
+<td style="text-align:left">MRVL</td>
+<td style="text-align:left">12/01 16:06 ET（台北 12/02 05:06）</td>
+<td style="text-align:left">FY2027Q3</td>
+<td style="text-align:left">$3.155B（+52%）</td>
+<td style="text-align:left">GAAP $0.75；non-GAAP $1.11</td>
+<td style="text-align:left">Q4 營收 $3.900B ±5%</td>
+<td style="text-align:left">+0.16%</td>
+</tr>
+<tr>
+<td style="text-align:left">SNOW</td>
+<td style="text-align:left">12/02 16:06 ET（台北 12/03 05:06）</td>
+<td style="text-align:left">FY2027Q3</td>
+<td style="text-align:left">$1.74B（+43%）；產品營收 $1.68B（+45%）</td>
+<td style="text-align:left">新聞稿摘錄未列</td>
+<td style="text-align:left">Q4 產品營收 $1,719M~$1,724M；全年產品營收上修至 $6,232M</td>
+<td style="text-align:left">收盤 −0.32%；盤後 +8.27%</td>
+</tr>
+<tr>
+<td style="text-align:left">OKTA</td>
+<td style="text-align:left">12/01 16:02 ET</td>
+<td style="text-align:left">FY2027Q3</td>
+<td style="text-align:left">$834M（+12%）</td>
+<td style="text-align:left">GAAP 稀釋 $0.67</td>
+<td style="text-align:left">Q4 營收 $837M~$841M（+10%~11%）</td>
+<td style="text-align:left">+1.97%</td>
+</tr>
+<tr>
+<td style="text-align:left">NTAP</td>
+<td style="text-align:left">12/01 16:05 ET</td>
+<td style="text-align:left">FY2027Q2</td>
+<td style="text-align:left">$2.30B（+35%）</td>
+<td style="text-align:left">GAAP $2.27；non-GAAP $2.84</td>
+<td style="text-align:left">Q3 營收 $2.250B~$2.400B；全年 $8.925B~$9.175B（上修）</td>
+<td style="text-align:left">−6.78%</td>
+</tr>
+<tr>
+<td style="text-align:left">MDB</td>
+<td style="text-align:left">12/01 16:06 ET</td>
+<td style="text-align:left">FY2027Q3</td>
+<td style="text-align:left">$781.7M（+24%）</td>
+<td style="text-align:left">每股 $0.74（新聞稿）</td>
+<td style="text-align:left">Q4 營收 $814M~$819M；上修全年</td>
+<td style="text-align:left">−19.38%</td>
+</tr>
+<tr>
+<td style="text-align:left">CRDO</td>
+<td style="text-align:left">12/01 16:11 ET</td>
+<td style="text-align:left">FY2027Q2</td>
+<td style="text-align:left">$540.2M（+101.5%）</td>
+<td style="text-align:left">新聞稿摘錄未列</td>
+<td style="text-align:left">Q3 營收 $645M~$655M；non-GAAP 毛利率 65.0%~67.0%</td>
+<td style="text-align:left">−3.42%</td>
+</tr>
+<tr>
+<td style="text-align:left">NTSK</td>
+<td style="text-align:left">12/02 16:10 ET</td>
+<td style="text-align:left">新聞稿摘錄未取</td>
+<td style="text-align:left">—</td>
+<td style="text-align:left">—</td>
+<td style="text-align:left">—</td>
+<td style="text-align:left">收盤 +2.28%；盤後 +10.98%</td>
+</tr>
+<tr>
+<td style="text-align:left">FIVE</td>
+<td style="text-align:left">12/02 16:09 ET</td>
+<td style="text-align:left">新聞稿摘錄未取</td>
+<td style="text-align:left">—</td>
+<td style="text-align:left">—</td>
+<td style="text-align:left">—</td>
+<td style="text-align:left">收盤 −2.80%；盤後 +6.17%</td>
+</tr>
+<tr>
+<td style="text-align:left">DCI</td>
+<td style="text-align:left">12/01 17:39 ET</td>
+<td style="text-align:left">新聞稿摘錄未取</td>
+<td style="text-align:left">—</td>
+<td style="text-align:left">—</td>
+<td style="text-align:left">—</td>
+<td style="text-align:left">+6.27%</td>
+</tr>
+</tbody>
+</table></div></div><p>來源：各公司新聞稿（8-K EX-99.1，accepted 時間如表，申報目錄見 <code>tools/earnings_events.py</code> 清單）。NTSK／FIVE／DCI 本次未跑 <code>--exhibits</code>，數字欄留空，催化以 8-K 申報時刻為準。新聞稿多為 non-GAAP 為主，不與 Step 5d-3 SEC PIT（GAAP）比 beat/miss。市場預期比較（CRM Q4 指引低於 LSEG/分析師預期、SNOW EPS $0.57 低於預期 $0.60）來自 CNBC／Benzinga，屬 B 類。</p>
+<h3 id="s23">10a. 即將公布財報（往後 10 天，NDX 成分股＋相關）</h3>
+<div class="tw"><div class="ts"><table><thead>
+<tr>
+<th style="text-align:left">日期</th>
+<th style="text-align:left">盤前/盤後</th>
+<th style="text-align:left">股票</th>
+<th style="text-align:left">市值估計</th>
+<th style="text-align:left">上季表現</th>
+<th style="text-align:left">台股關注點</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">12/09（三）</td>
+<td style="text-align:left">盤後（TheStreet 列 TBD）</td>
+<td style="text-align:left">AVGO</td>
+<td style="text-align:left">~$1.62T</td>
+<td style="text-align:left">—</td>
+<td style="text-align:left">ASIC 設計服務（世芯/創意 peer）、交換器（智邦）；今日相對抗跌（−0.44%）</td>
+</tr>
+<tr>
+<td style="text-align:left">12/09（三）</td>
+<td style="text-align:left">盤後</td>
+<td style="text-align:left">ADBE</td>
+<td style="text-align:left">—</td>
+<td style="text-align:left">—</td>
+<td style="text-align:left">軟體端，與 CRM 同屬企業軟體需求指標；台股連動低</td>
+</tr>
+<tr>
+<td style="text-align:left">12/09 或 12/14</td>
+<td style="text-align:left">盤後（來源分歧）</td>
+<td style="text-align:left">ORCL（非 NDX）</td>
+<td style="text-align:left">—</td>
+<td style="text-align:left">—</td>
+<td style="text-align:left">OCI 資本支出 → AI 伺服器 ODM；日期待確認</td>
+</tr>
+<tr>
+<td style="text-align:left">12/10（四）</td>
+<td style="text-align:left">盤後</td>
+<td style="text-align:left">COST</td>
+<td style="text-align:left">$483B</td>
+<td style="text-align:left">—</td>
+<td style="text-align:left">消費需求指標；今日接近 52w 高</td>
+</tr>
+<tr>
+<td style="text-align:left">12 月中下旬</td>
+<td style="text-align:left">待確認</td>
+<td style="text-align:left">MU</td>
+<td style="text-align:left">$815B</td>
+<td style="text-align:left">—</td>
+<td style="text-align:left">記憶體報價循環 → 南亞科/華邦電/群聯/力成</td>
+</tr>
+</tbody>
+</table></div></div><p>日期來源：Earnings Whispers／Atlas Stocks／Breakaway 月曆（來源間 ORCL、AVGO 時段不一致，以公司 IR 公告為準）。</p>
+<p>🔭 <strong>下一波關鍵在 12/9 盤後的 AVGO</strong>：今日半導體回吐中 ASIC（MRVL +0.16%、AVGO −0.44%）是最抗跌的子鏈，某種程度可視為 AVGO 財報前的 positioning（C 類推測）。強 AI 營收指引 → 台股 ASIC／交換器鏈（創意、世芯、智邦）有第二波；指引不如預期 → 11/27 以來 AVGO 5 日 +13.05% 的漲幅有回吐風險。同日 12/9 也是 FOMC 決議日（台北 12/10 凌晨），兩個事件疊加。</p>
+<h3 id="s24">10a-2. 特殊訊號掃描 ⚠️</h3>
+<p><strong>特殊訊號 digest</strong>（ingest 2026-12-03 06:11，掃 89 檔，命中 23 檔）</p>
+<div class="tw"><div class="ts"><table><thead>
+<tr>
+<th style="text-align:left">Ticker</th>
+<th style="text-align:left">類別</th>
+<th style="text-align:left">訊號</th>
+<th style="text-align:left">關鍵數值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">AVAV</td>
+<td style="text-align:left">IV/財報</td>
+<td style="text-align:left">歷史財報波動 &gt; 30D IV 單日σ</td>
+<td style="text-align:left">30D單日σ±5.0% vs 歷史財報首日均12.5% (2.52×)</td>
+</tr>
+<tr>
+<td style="text-align:left">AVAV</td>
+<td style="text-align:left">籌碼</td>
+<td style="text-align:left">賣空偏高</td>
+<td style="text-align:left">比例 11.0%、回補 3.9 天（2026-11-13）</td>
+</tr>
+<tr>
+<td style="text-align:left">CBRS</td>
+<td style="text-align:left">籌碼</td>
+<td style="text-align:left">賣空偏高</td>
+<td style="text-align:left">比例 10.1%、回補 1.8 天（2026-11-13）</td>
+</tr>
+<tr>
+<td style="text-align:left">CNXC</td>
+<td style="text-align:left">籌碼</td>
+<td style="text-align:left">賣空偏高</td>
+<td style="text-align:left">比例 12.9%、回補 9.0 天（2026-11-13）</td>
+</tr>
+<tr>
+<td style="text-align:left">COIN</td>
+<td style="text-align:left">籌碼</td>
+<td style="text-align:left">賣空偏高</td>
+<td style="text-align:left">比例 9.3%、回補 3.0 天（2026-11-13）</td>
+</tr>
+<tr>
+<td style="text-align:left">CRDO</td>
+<td style="text-align:left">分析師</td>
+<td style="text-align:left">目標價大幅下修</td>
+<td style="text-align:left">6 家（最大 285→180）</td>
+</tr>
+<tr>
+<td style="text-align:left">IDCC</td>
+<td style="text-align:left">籌碼</td>
+<td style="text-align:left">賣空偏高</td>
+<td style="text-align:left">比例 10.2%、回補 10.8 天（2026-11-13）</td>
+</tr>
+<tr>
+<td style="text-align:left">INTU</td>
+<td style="text-align:left">分析師</td>
+<td style="text-align:left">近期降評</td>
+<td style="text-align:left">1 家下調（近14天）</td>
+</tr>
+<tr>
+<td style="text-align:left">LIN</td>
+<td style="text-align:left">分析師</td>
+<td style="text-align:left">近期升評</td>
+<td style="text-align:left">1 家上調（近14天）</td>
+</tr>
+<tr>
+<td style="text-align:left">MDB</td>
+<td style="text-align:left">IV/財報</td>
+<td style="text-align:left">財報首日波動 &gt; 30D IV 單日σ</td>
+<td style="text-align:left">實際-19.4% vs 30D單日σ±5.1% (3.77×)</td>
+</tr>
+<tr>
+<td style="text-align:left">META</td>
+<td style="text-align:left">分析師</td>
+<td style="text-align:left">近期升評</td>
+<td style="text-align:left">1 家上調（近14天）</td>
+</tr>
+<tr>
+<td style="text-align:left">MRVL</td>
+<td style="text-align:left">分析師</td>
+<td style="text-align:left">目標價大幅下修</td>
+<td style="text-align:left">3 家（最大 450→250）</td>
+</tr>
+<tr>
+<td style="text-align:left">NVDA</td>
+<td style="text-align:left">分析師</td>
+<td style="text-align:left">近期升評</td>
+<td style="text-align:left">3 家上調（近14天）</td>
+</tr>
+<tr>
+<td style="text-align:left">NVDA</td>
+<td style="text-align:left">籌碼</td>
+<td style="text-align:left">大單資金淨流出（Futu capital_flow）</td>
+<td style="text-align:left">-257M（2026-12-02）</td>
+</tr>
+<tr>
+<td style="text-align:left">PANW</td>
+<td style="text-align:left">分析師</td>
+<td style="text-align:left">近期升評</td>
+<td style="text-align:left">1 家上調（近14天）</td>
+</tr>
+<tr>
+<td style="text-align:left">PAYX</td>
+<td style="text-align:left">籌碼</td>
+<td style="text-align:left">賣空偏高</td>
+<td style="text-align:left">比例 5.7%、回補 7.5 天（2026-11-13）</td>
+</tr>
+<tr>
+<td style="text-align:left">PDD</td>
+<td style="text-align:left">分析師</td>
+<td style="text-align:left">近期升評</td>
+<td style="text-align:left">1 家上調（近14天）</td>
+</tr>
+<tr>
+<td style="text-align:left">SNPS</td>
+<td style="text-align:left">IV/財報</td>
+<td style="text-align:left">歷史財報波動 &gt; 30D IV 單日σ</td>
+<td style="text-align:left">30D單日σ±3.6% vs 歷史財報首日均7.3% (2.01×)</td>
+</tr>
+<tr>
+<td style="text-align:left">SWKS</td>
+<td style="text-align:left">籌碼</td>
+<td style="text-align:left">賣空偏高</td>
+<td style="text-align:left">比例 9.3%、回補 4.5 天（2026-11-13）</td>
+</tr>
+<tr>
+<td style="text-align:left">TSLA</td>
+<td style="text-align:left">分析師</td>
+<td style="text-align:left">近期升評</td>
+<td style="text-align:left">1 家上調（近14天）</td>
+</tr>
+<tr>
+<td style="text-align:left">TTD</td>
+<td style="text-align:left">籌碼</td>
+<td style="text-align:left">賣空偏高</td>
+<td style="text-align:left">比例 16.9%、回補 2.7 天（2026-11-13）</td>
+</tr>
+<tr>
+<td style="text-align:left">TXN</td>
+<td style="text-align:left">分析師</td>
+<td style="text-align:left">近期升評</td>
+<td style="text-align:left">1 家上調（近14天）</td>
+</tr>
+<tr>
+<td style="text-align:left">VSH</td>
+<td style="text-align:left">籌碼</td>
+<td style="text-align:left">賣空偏高</td>
+<td style="text-align:left">比例 9.8%、回補 3.7 天（2026-11-13）</td>
+</tr>
+<tr>
+<td style="text-align:left">WDAY</td>
+<td style="text-align:left">籌碼</td>
+<td style="text-align:left">賣空偏高</td>
+<td style="text-align:left">比例 5.2%、回補 6.4 天（2026-11-13）</td>
+</tr>
+<tr>
+<td style="text-align:left">ZS</td>
+<td style="text-align:left">分析師</td>
+<td style="text-align:left">近期降評</td>
+<td style="text-align:left">4 家下調（近14天）</td>
+</tr>
+<tr>
+<td style="text-align:left">ZS</td>
+<td style="text-align:left">分析師</td>
+<td style="text-align:left">目標價大幅上修</td>
+<td style="text-align:left">3 家（最大 250→340）</td>
+</tr>
+</tbody>
+</table></div></div><p>判讀：<strong>MDB 財報首日 −19.4% 為 30D IV 近似區間（單日σ ±5.1%）的 3.77 倍</strong>、<strong>MRVL 3 家目標價大幅下修（最大 450→250）</strong>、<strong>CRDO 6 家下修（最大 285→180）</strong>——AI 連接／ASIC 端財報後的分析師下修集中出現；「±%」為 30D IV 近似區間，非財報事件隱含波動，只陳述倍數量級。NVDA 近 14 天 3 家升評，但 12/02 大單資金淨流出 −257M，與 DOJ 傳票同日。台股含義：MRVL 目標價下修對 ASIC peer（世芯/創意）屬負面情緒訊號，連動程度不確定。</p>
+<h3 id="s25">10b. 經濟數據</h3>
+<div class="tw"><div class="ts"><table><thead>
+<tr>
+<th style="text-align:left">日期</th>
+<th style="text-align:left">數據</th>
+<th style="text-align:left">重要性</th>
+<th style="text-align:left">影響簡述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">12/02（三）已公布</td>
+<td style="text-align:left">ADP 11 月民間就業</td>
+<td style="text-align:left">⭐⭐</td>
+<td style="text-align:left">+7.6 萬；10 月下修至 6.7 萬（StockTitan）</td>
+</tr>
+<tr>
+<td style="text-align:left">12/03（四）08:30 ET</td>
+<td style="text-align:left">初領失業救濟金</td>
+<td style="text-align:left">⭐⭐</td>
+<td style="text-align:left">前值 18.9 萬（11/21 當週，1969 年 9 月以來最低）</td>
+</tr>
+<tr>
+<td style="text-align:left">12/03（四）</td>
+<td style="text-align:left">ISM 服務業 PMI</td>
+<td style="text-align:left">⭐⭐⭐</td>
+<td style="text-align:left">發布日期待確認（WebSearch 無 2026-12 日程結果）</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>12/04（五）08:30 ET</strong></td>
+<td style="text-align:left"><strong>11 月非農就業</strong></td>
+<td style="text-align:left">⭐⭐⭐</td>
+<td style="text-align:left">共識 +9.0 萬、失業率 4.1%（FactSet/Reuters，StockTitan 引）；10 月 +16.5 萬</td>
+</tr>
+<tr>
+<td style="text-align:left">12/08~09</td>
+<td style="text-align:left">FOMC（12/9 決議＋點陣圖）</td>
+<td style="text-align:left">⭐⭐⭐</td>
+<td style="text-align:left">現行 3.75%~4.00%；據 Reuters，市場評估升息幅度</td>
+</tr>
+<tr>
+<td style="text-align:left">待確認</td>
+<td style="text-align:left">PCE（10 月版已於 11/25 公布：整體 3.8%、核心 3.3%）</td>
+<td style="text-align:left">⭐⭐⭐</td>
+<td style="text-align:left">下一期日期待確認</td>
+</tr>
+</tbody>
+</table></div></div><p>今晚（12/03 美股）有初領失業金；本週最大變數是 <strong>12/4 非農</strong>——台股 12/7（週一）開盤才反映。</p>
+<hr>
+<h2 id="s26">🌐 宏觀交叉指標</h2>
+<pre><code>VIX: 18.38（−4.57%，前收 19.26）— 15-20 正常區間，連兩日回落
+DXY: 104.85（+0.12%）— 小幅走強，對亞幣與外資匯率面中性偏逆風
+10Y: 5.08%（+2bp，前收 5.05%）— 維持 5% 上方，成長股估值壓力未解除
+</code></pre>
+<p>來源：<code>tools/macro_close.py</code>（yfinance 日線，^VIX／DX-Y.NYB／^TNX，bar 日＝2026-12-02）。</p>
+<p><strong>台股影響判讀</strong>：VIX 低檔回落＋DXY 小升＋10Y 高檔持平，屬「風險情緒穩定、利率逆風不變」的組合；今日美股的半導體回吐不是 risk-off（醫療、金融、必需同步上漲），對台股是「族群輪動」訊號而非全面避險。</p>
+<hr>
+<h2 id="s27">🇹🇼 台股開盤行動指引</h2>
+<h3 id="s28">⏱️ 時序對齊</h3>
+<ul>
+<li>本報告對應 <strong>2026-12-02（週三）美股 session</strong>（22:30 ~ 05:00 TW，盤後至 12/03 09:00 TW）。</li>
+<li>台股 <strong>12/02 白天</strong>收盤反映的是<strong>前一個</strong> US session（12/01，半導體 +5% 大漲）——12/02 台股記憶體、ASIC peer 11 檔中 10 檔收黑（加權 −288 點，據鉅亨網）。</li>
+<li>本報告這段美股（半導體 −2.5%）→ 台股要到<strong>下個交易日＝12/03（週四）開盤</strong>才反映。</li>
+<li>即：12/03 台股半導體開盤將<strong>首次補上本段美股回吐</strong>；台股 12/02 已先跌的記憶體／ASIC，與今晨美股同方向，兩日疊加的幅度不確定。</li>
+</ul>
+<h3 id="s29">11a. 高確定性</h3>
+<ul>
+<li><strong>TSM ADR → 2330 台積電</strong>：TSM −2.04%（領先半導體族群 0.49pp、落後大盤 2.11pp），全日區間震盪（−1.2%~−3.3%），收在中段偏低，盤後 −0.19%。2330 12/02 收 +1.32%（2,310，外資買超）已反映 12/01 TSM +3.54%；今晨方向偏負面參考，幅度不確定。</li>
+<li><strong>半導體族群一致下跌</strong>：14 檔中 13 檔收黑、SOXX −2.55%，未達「一致移動 &gt;3%」門檻，設備（−3.7%~−4.2%）接近；列中高確定性的「偏弱開盤」參考。</li>
+</ul>
+<h3 id="s30">11b. 主題子鏈（渲染器 <code>us_report.supply_chain_action</code>，06:00 台股未開盤，「今日」欄＝12/02 台股收盤）</h3>
+<h4 id="s31">①a AI GPU/運算 — NVDA −3.16%（法規事件）、AMD −1.28%</h4>
+<p><strong>驅動</strong>：NVDA DOJ 傳票（證人身分）＋族群回吐；AMD 開低後區間震盪。<br>
+<strong>基本面</strong>：NVDA FY2027Q2 營收 YoY +105.9%、TTM P/E 19.2x（✅ fresh）——下跌非基本面數據觸發。</p>
+<ul>
+<li>🟢 <strong>2382 廣達</strong>（tier1｜超額命中 +0.06｜rank 3/27）｜AI伺服器ODM, GB200 NVL 主要代工 | 12/02 −1.1%</li>
+<li>🟢 <strong>3711 日月光投控</strong>（tier1｜超額命中 +0.06｜rank 6/27）｜封測：Apple、Qualcomm、Broadcom、MTK、AMD、NVIDIA | 12/02 −1.2%</li>
+<li>🟢 <strong>2330 台積電</strong>（tier1｜超額命中 +0.06｜rank 5/27）｜最大先進製程客戶, 所有AI晶片由台積電代工 | 12/02 +1.3%</li>
+<li>🟢 <strong>3653 健策</strong>（tier1｜超額命中 +0.05｜rank 4/27）｜客戶：AMD, Intel, NVIDIA（電源/散熱） | 12/02 −2.8%</li>
+<li>🟢 <strong>2345 智邦</strong>（tier2｜超額命中 +0.03｜rank 5/27）｜交換器晶片：Broadcom、NVIDIA (Spectrum) | 12/02 −3.3%</li>
+<li>🟢 <strong>2449 京元電子</strong>（tier1｜超額命中 +0.03｜rank 6/27）｜邏輯 IC 測試：NVIDIA 等 | 12/02 −2.8%</li>
+<li>🟢 <strong>3017 奇鋐</strong>（tier1｜超額命中 +0.03｜rank 3/27）｜散熱模組, GPU伺服器散熱直接受惠 | 12/02 −2.4%</li>
+<li>🟢 <strong>3231 緯創</strong>（tier1｜超額命中 +0.03｜rank 5/27）｜NVIDIA DGX 系統 GPU 基板 | 12/02 −1.2%</li>
+<li>🟡 7711 永擎（+0.04）、4958 臻鼎-KY（+0.03）、2383 台光電（+0.03）、6669 緯穎（+0.02，⚠️連動失效x4）、3533 嘉澤（+0.02）、3037 欣興（+0.01）、2059 川湖（+0.01）等 16 檔 medium</li>
+<li>⚪ 僅市場 beta，不列入行動（25 檔）：和暢科技6825、藍天2362、波若威3163、瑞昱2379、南電8046、甲尚6882、華碩2357、台達電2308、和碩4938、世芯-KY3661 …另 15 檔</li>
+</ul>
+<p>AMD 驅動另列 🟢 8046 南電（+0.06）、🟢 3533 嘉澤（+0.04，CPU socket）、🟢 2454 聯發科（+0.04，sector 關聯）；AMD −1.28% 幅度小，以 NVDA 段為主。前 5 高 excess（廣達/日月光/台積電/健策/永擎）中永擎為 medium、已列。</p>
+<h4 id="s32">③ 半導體設備 — AMAT −4.15%、LRCX −3.88%、KLAC −3.73%、ASML −1.58%</h4>
+<p><strong>驅動</strong>：設備三檔為 14 檔最弱（落後族群 1.2~1.6pp），ASML 相對抗跌。<br>
+<strong>基本面</strong>：AMAT FY2026Q3 營收 YoY +24.8%、P/E 28.6x；LRCX FY2027Q1 +54.4%、29.7x（皆 ✅ fresh）。</p>
+<p>AMAT（沉積/蝕刻）：</p>
+<ul>
+<li>🟢 <strong>8091 翔名</strong>（tier2｜超額命中 +0.05｜rank 5/27）｜耗材/代理，京鼎、AMAT、LRCX 同業 | 12/02 −3.6%</li>
+<li>🟢 <strong>3413 京鼎</strong>（tier1｜超額命中 +0.05｜rank 3/27）｜AMAT 設備代工/零件，營收 8-9 成來自 AMAT（持股 8.4% 二股東，非子公司） | 12/02 −0.2%</li>
+<li>🟢 <strong>1597 直得</strong>（tier1｜超額命中 +0.04｜rank 6/27）｜⚠️運動控制泛用件（泛自動化零件，非設備純曝險）；客戶 AMAT、ASML、KLA、TEL | 12/02 −0.9%</li>
+<li>🟡 6826 和淞（+0.04，AMAT/LRCX 模組代工）、4576 大銀微系統（+0.03，⚠️運動控制泛用件）、8383 千附（+0.02）</li>
+<li>⚪ beta 6 檔：千附精密6829、明遠精密7704、日揚6208、瑞耘6532、天虹6937、公準3178</li>
+</ul>
+<p>KLAC（量測/檢測，無台股 1:1 高確定性對標）：🟢 4576 大銀微系統（+0.05，⚠️運動控制泛用件）、🟢 6488 環球晶（+0.04，⚠️<strong>矽晶圓材料、非設備</strong>，渲染器以 sector 關聯列入，僅統計共動）、🟡 1597 直得。<br>
+LRCX：🟢 8091 翔名（+0.03）、🟡 6488 環球晶（材料）、🟡 6826 和淞（⚠️連動失效x4）。</p>
+<p>ASML（微影/EUV）：</p>
+<ul>
+<li>🟢 <strong>3680 家登</strong>（tier1｜超額命中 +0.06｜rank 2/27）｜EUV pod／pellicle，直接連動 | 12/02 −3.1%</li>
+<li>🟢 <strong>2049 上銀</strong>（tier1｜超額命中 +0.05｜rank 3/27）｜⚠️運動控制泛用件（線性滑軌，泛自動化）</li>
+<li>🟢 <strong>4576 大銀微系統</strong>（+0.04，⚠️運動控制泛用件）、🟢 <strong>6196 帆宣</strong>（+0.04，ASML 設備代理/無塵室工程）、🟢 1597 直得（+0.04，⚠️泛用件）</li>
+<li>🟡 6829 千附精密（+0.03，真空腔體）、1809 中釉（+0.02）</li>
+</ul>
+<p>設備鏈今日驅動以 AMAT/LRCX/KLAC（沉積蝕刻量測）為主，ASML 較輕——點名以京鼎、翔名、和淞（AMAT/LRCX 機制）優先，家登（ASML 機制）次之。</p>
+<h4 id="s33">⑦ 記憶體 — SNDK −4.05%、MU −1.65%</h4>
+<p><strong>驅動</strong>：MU 盤中一度 +2.09% 後尾盤翻黑（持續走弱型態），SNDK 開低 −5.87% 走高仍收 −4.05%；兩檔 5 日仍 +14%~+16%。<br>
+<strong>基本面</strong>：MU FY2026Q4 營收 YoY +379.3%、P/E 9.7x；SNDK FY2027Q1 +377.9%、5.8x（✅ fresh）。</p>
+<ul>
+<li>🟢 <strong>2408 南亞科</strong>（peer｜超額命中 +0.07｜rank 4/27）｜DRAM 報價循環同業 | 12/02 −3.1%</li>
+<li>🟢 <strong>2344 華邦電</strong>（peer｜超額命中 +0.04｜rank 5/27）｜利基 DRAM/NOR 報價循環 | 12/02 −6.6%</li>
+<li>🟢 <strong>6239 力成</strong>（tier1｜超額命中 +0.04｜rank 7/27）｜記憶體封測，Micron 最大客戶 | 12/02 −2.5%</li>
+<li>🟡 5262 立達（+0.05）、1713 國化（+0.04，濕製程化學品）、2337 旺宏（peer，+0.02）、8150 南茂（+0.02，Micron 15%）、3680 家登（+0.00）</li>
+<li>SNDK：🟡 <strong>8299 群聯</strong>（peer｜+0.04｜rank 10/27）｜NAND 控制 IC | 12/02 −3.3%</li>
+<li>⚪ beta 4 檔：晶呈科技4768、景碩3189、健鼎3044、上品4770</li>
+</ul>
+<p>判讀：台股記憶體 12/02 已在美股大漲日逆向下跌（外資賣超華邦電 1.75 萬張、旺宏、力積電，據鉅亨網），今晨美股記憶體轉跌，兩日方向同為負；屬開盤情緒/籌碼面壓力，基本面（PIT 營收 YoY +379%）未見轉弱數據。</p>
+<h4 id="s34">⑧ 晶圓代工成熟製程 — TSM −2.04%</h4>
+<ul>
+<li>🟢 <strong>6770 力積電</strong>（peer｜超額命中 +0.05｜rank 7/27）｜記憶體晶圓代工／成熟製程 | 12/02 −4.0%</li>
+<li>⚪ beta：聯電2303</li>
+</ul>
+<h4 id="s35">CSP 個別映射 — GOOGL −2.78%（單一 CSP，不觸發 CSP 共同供應鏈）</h4>
+<ul>
+<li>🟢 <strong>2345 智邦</strong>（tier1｜超額命中 +0.06｜rank 2/27）｜CSP 800G/AI 加速器模組主要客戶</li>
+<li>🟢 <strong>2421 建準</strong>（tier1｜超額命中 +0.06｜rank 3/27）｜資料中心散熱</li>
+<li>🟡 6416 瑞祺電通（+0.01）；⚪ beta 8 檔（友訊、緯創、宏碁、廣達、宏達電、台燿、健鼎、光寶科）</li>
+</ul>
+<p>GOOGL 下跌主因為法律/反壟斷（B 類），$17B 資料中心投資對硬體供應鏈屬需求面，台股連動方向不確定。</p>
+<p><strong>ASIC（AVGO −0.44%／MRVL +0.16%）</strong>：兩檔未達顯著變動（|chg|&lt;1%），不展開子鏈；MRVL 渲染器全數 ⚪ beta（京元電、世芯、創意、智易）。peer 動態見 11b-2。</p>
+<h3 id="s36">11b-2. peer 映射迭代（tw_quotes.py --daily，2026-12-02 台股收盤）</h3>
+<p>以 12/01 美股 driver 對照 12/02 台股（12/02 是 12/01 美股後第一個台股交易日）。12/01 driver 全為強訊號：MU +5.96%、SKHY +5.12%、SNDK +4.50%、SIMO +6.51%、AVGO +5.41%、MRVL +6.03%、TSM +3.54%、ARM +4.76%。同日台股加權 −288 點（鉅亨網：開高走低、外資賣超記憶體與成熟製程、買超台積電）、0050 −0.61%、2330 +1.32%。</p>
+<div class="tw"><div class="ts"><table><thead>
+<tr>
+<th style="text-align:left">peer</th>
+<th style="text-align:left">driver（12/01）</th>
+<th style="text-align:right">12/02 收盤</th>
+<th style="text-align:left">判定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">2408 南亞科</td>
+<td style="text-align:left">MU +5.96%／SKHY +5.12%</td>
+<td style="text-align:right">−3.12%</td>
+<td style="text-align:left">單日反向（跌幅大於大盤）</td>
+</tr>
+<tr>
+<td style="text-align:left">2344 華邦電</td>
+<td style="text-align:left">MU／SKHY</td>
+<td style="text-align:right">−6.56%</td>
+<td style="text-align:left">單日反向</td>
+</tr>
+<tr>
+<td style="text-align:left">2337 旺宏</td>
+<td style="text-align:left">MU</td>
+<td style="text-align:right">−4.31%</td>
+<td style="text-align:left">單日反向</td>
+</tr>
+<tr>
+<td style="text-align:left">8299 群聯</td>
+<td style="text-align:left">SNDK +4.50%／SIMO +6.51%</td>
+<td style="text-align:right">−3.28%</td>
+<td style="text-align:left">單日反向</td>
+</tr>
+<tr>
+<td style="text-align:left">3661 世芯-KY</td>
+<td style="text-align:left">AVGO +5.41%／MRVL +6.03%</td>
+<td style="text-align:right">−7.09%</td>
+<td style="text-align:left">單日反向</td>
+</tr>
+<tr>
+<td style="text-align:left">3443 創意</td>
+<td style="text-align:left">AVGO／MRVL</td>
+<td style="text-align:right"><strong>+3.74%</strong></td>
+<td style="text-align:left">✅ 同向，續命</td>
+</tr>
+<tr>
+<td style="text-align:left">3035 智原</td>
+<td style="text-align:left">AVGO</td>
+<td style="text-align:right">−3.86%</td>
+<td style="text-align:left">單日反向</td>
+</tr>
+<tr>
+<td style="text-align:left">2454 聯發科</td>
+<td style="text-align:left">AVGO</td>
+<td style="text-align:right">−5.65%</td>
+<td style="text-align:left">單日反向</td>
+</tr>
+<tr>
+<td style="text-align:left">2303 聯電</td>
+<td style="text-align:left">TSM +3.54%</td>
+<td style="text-align:right">−2.00%</td>
+<td style="text-align:left">單日反向</td>
+</tr>
+<tr>
+<td style="text-align:left">6770 力積電</td>
+<td style="text-align:left">TSM</td>
+<td style="text-align:right">−4.00%</td>
+<td style="text-align:left">單日反向</td>
+</tr>
+<tr>
+<td style="text-align:left">6533 晶心科</td>
+<td style="text-align:left">ARM +4.76%</td>
+<td style="text-align:right">−3.10%</td>
+<td style="text-align:left">單日反向</td>
+</tr>
+</tbody>
+</table></div></div><p>已寫入 <code>last_reversal: 2026-12-02</code>＋note（含加權/0050/2330 當日漲跌）；<strong>單日反向紀錄，非映射失效證據</strong>，不續命、confidence 不動。背景：12/01 台股記憶體／ASIC 已先大漲（南亞科 +9.01%、創意 +9.92%、世芯 +7.09%），12/02 外資調節，屬同日多檔同向的籌碼面事件。長期失效仍由 <code>comovement_sentinel</code> 判定。</p>
+<h3 id="s37">11b-3. 🔵 題材連動（觀察用，非方向斷言）</h3>
+<blockquote><p>此段為題材級鬆散連動，信心 medium/low；tier1/peer 仍以上方為準。台股 06:00 未開盤，籃子漲跌待開盤，下面只列籃子成員。今日無美股題材均漲 &gt;2%，以下為均跌 &gt;3% 的題材。</p>
+</blockquote><p>▌電源管理 IC（美股 9 檔均 −4.08%；MTSI −1.56%、STM −2.55%、TXN −3.44% 為跌幅最小三檔）<br>
+└🔵[high] 台股·類比與功率 IC：矽力*-KY 6415、致新 8081、台半 5425、富鼎 8261</p>
+<p>▌晶圓廠設備龍頭（美股 6 檔均 −3.25%；ONTO −1.55%、GLW −2.06%、KLAC −3.73%）<br>
+└🔵[high] 台股·晶圓廠設備：家登 3680、京鼎 3413、瑞耘 6532、世禾 3551（與 11b 設備段重疊，不重複喊方向）<br>
+└🔵[high] 封裝製程機台：弘塑 3131、均豪 5443、群翊 6664、易發 6425</p>
+<p>▌工業與車用 IC（美股 9 檔均 −3.16%；ALGM +0.41%、LFUS −1.98%、NXPI −2.50%）<br>
+└🔵[high] MCU 嵌入式 IC：新唐 4919、盛群 6202、松翰 5471、凌陽 2401</p>
+<h3 id="s38">11c. 宏觀疊加</h3>
+<ul>
+<li><strong>10Y 5.08% 持在 5% 上方</strong>：台股高本益比 AI 族群（ASIC、散熱、伺服器）估值壓力延續，可能放大半導體回吐幅度。</li>
+<li><strong>VIX 18.38 回落</strong>：今日美股非 risk-off，台股開盤壓力以半導體族群為主，非全面性。</li>
+<li><strong>DXY 104.85 小升</strong>：外資匯率面中性偏逆風；12/02 外資已賣超記憶體與成熟製程。</li>
+<li><strong>12/4 非農、12/9 FOMC＋AVGO</strong>：本週後段宏觀與財報事件可能壓過供應鏈訊號。</li>
+</ul>
+<h3 id="s39">11d. 低確定性 / 觀察</h3>
+<ul>
+<li><strong>CRM 盤後 −9.55%／SNOW +8.27%</strong>：企業軟體指引分歧，台股無 YAML 映射，僅觀察（資服/軟體股連動程度不確定）。</li>
+<li><strong>WMB 盤後 +5.41%（Project Argo 2.5GW 燃氣發電）</strong>：AI 電力題材，台股重電/電源未在 YAML，連動程度不確定。</li>
+<li><strong>ALAB −8.30%、CRDO −3.42%（AI 高速連接）</strong>：台股高速傳輸相關股無映射，僅觀察。</li>
+<li><strong>醫療/生技領漲（XBI +2.45%、ARGX、SMMT）</strong>：crosswalk 裁定生技無台股連動，不延伸。</li>
+</ul>
+<h3 id="s40">11e. 🔄 peer 映射透明度</h3>
+<p>🔄 peer 映射更新：AVGO→創意、MRVL→創意 <code>last_validated</code> 續命為 2026-12-02；14 筆 peer（MU／SKHY→南亞科、華邦電；MU→旺宏；SNDK／SIMO→群聯；AVGO→世芯、智原、聯發科；MRVL→世芯；TSM→聯電、力積電；ARM→晶心科）寫入 <code>last_reversal: 2026-12-02</code>（單日反向，12/02 外資調節記憶體/ASIC 的同日事件）<br>
+🔍 待確認 peer：無<br>
+♻️ 老化提醒：同一日多數 peer 同步反向屬籌碼面單一事件；若 12/03~12/04 持續反向，再由哨兵評估，現階段不提案降評</p>
+<hr>
+<h2 id="s41">📌 數據觀察</h2>
+<p><strong>1. 半導體獨跌、廣度過半</strong></p>
+<p>半導體 14 檔 13 檔收黑（等權 −2.47%），SOXX −2.55%；同時官方收盤列上漲比 61.3%、中位數 +0.529%，Mega 層上漲比 66.7%。S&amp;P −0.04% 的平盤是 NVDA（−115.5B）、Alphabet（−98.4B）、TSM（−39.2B）權值拖累與醫療/金融/必需上漲相抵的結果。</p>
+<p><strong>2. 設備最弱、ASIC 最強</strong></p>
+<p>AMAT −4.15%、LRCX −3.88%、KLAC −3.73%（落後族群 1.2~1.6pp），半導體設備產業 11 檔上漲比 0%；MRVL +0.16%、AVGO −0.44% 領先族群 2.1~2.7pp。同是半導體回吐，子鏈強弱差距約 4pp。</p>
+<p><strong>3. 半導體尾盤再殺、成交向尾段集中</strong></p>
+<p>半導體 14 檔均值 04:30 −1.48% → 05:00 −2.46%（最後 30 分鐘 −0.98pp），MU 由盤中高點 +2.09% 收 −1.65%；同時段全場上漲比 59.2%→55.9%。尾段 03:00-05:00 占全日成交 40.8%。</p>
+<p><strong>4. 權值下跌未放量</strong></p>
+<p>NVDA −3.16% 量比 0.69、GOOGL −2.78% 量比 0.85、MU −1.65% 量比 0.82（官方暫定量）；TOP 15 量比 &gt;1 只有 MRVL 1.52、AMZN 1.24。暫定量次日可能上修 1~3%，結論需定稿量複核。</p>
+<p><strong>5. 防禦族群創高</strong></p>
+<p>市值 &gt;10B 接近 52w 高的 10 檔全為支付、必需、醫藥、保險、媒體（V、MA、COST、PG、AMGN、DIS…），無半導體；接近 52w 低只有 BURL 1 檔。ETF 面 XBI +2.45%、XLV +1.69%、XLU +1.39%、XLP +1.27% 領漲。</p>
+<p><strong>6. 12/01→12/02 台股 peer 普遍反向</strong></p>
+<p>12/01 美股記憶體/ASIC/代工 driver 皆漲 3.5%~6.5%，12/02 台股對應 11 檔 peer 中 10 檔收黑（創意 +3.74% 例外），加權 −288 點、0050 −0.61%、2330 +1.32%。今晨美股該族群轉跌，台股連兩日同方向壓力的幅度需要更多天資料才能判斷。</p>
+<hr>
+<blockquote><p>產出時間：2026-12-03 06:13（台北）｜快照 92 輪（PRE 9／RTH 79／AFTER 4）｜EOD warn／provisional</p>
+</blockquote></article>
+<footer class="r-others">同一天：<a href="../../tw/2026-12-02/">台股</a><a href="../../flight/2026-12-02/">機票</a></footer>
+</main></div>
+</div></body>
+</html>
