@@ -59,4 +59,5 @@ export function build({ vault = VAULT, out, now = Date.now() }) {
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const r = build({ out: resolve(process.argv[2] || join(HERE, '../docs')) })
   console.log(r.skipped ? `… ${r.skipped}` : `✓ 報告 ${r.total} 篇，更新 ${r.written} 頁，移除 ${r.removed} 篇`)
+  if (r.skipped) process.exitCode = 75 // 排程看到會稍後重試
 }
