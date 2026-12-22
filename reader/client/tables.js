@@ -57,7 +57,7 @@ function charts(tr, code) {
   const nodes = []
   if (own) nodes.push(own.content.cloneNode(true))
   if (trace) nodes.push(...[...trace.children].slice(0, own ? 1 : 2).map((n) => n.cloneNode(true)))
-  else if (path?.content.querySelector('.ch')) nodes.push(path.content.cloneNode(true))
+  else if (path?.content?.querySelector('.ch')) nodes.push(path.content.cloneNode(true))
   return nodes
 }
 
