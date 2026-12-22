@@ -59,8 +59,9 @@ export function parse(text, reportDate = '', header = '') {
 const CODE_HEADER = /^(?:股票)?(?:代碼|代號)|^ticker$|^#$/i
 const NAME_HEADER = /^(?:名稱|ticker|股票|公司)/i
 const RANK_HEADER = /名次|排名|rank/i
-const CHANGE_HEADER = /漲跌(?:幅|%|$)|(?:開盤|收盤|YTD|日|中位數|快照|\d\d:\d\d)%/i
+const CHANGE_HEADER = /漲跌(?:幅|%|$)|(?:[開收]盤?|YTD|日|中位數|快照|\d\d:\d\d)%/i
 
+export const isChange = (h) => CHANGE_HEADER.test(h) && !RANK_HEADER.test(h)
 export const isCodeHeader = (h) => CODE_HEADER.test(clean(h))
 export const isNameHeader = (h) => NAME_HEADER.test(clean(h))
 

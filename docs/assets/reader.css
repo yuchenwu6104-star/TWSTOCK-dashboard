@@ -133,6 +133,13 @@ a.r-card:hover { border-color: var(--accent); }
 .ch path, .sp path { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
 .ch .b, .sp .b { stroke: var(--dim); stroke-width: 1; stroke-dasharray: 3 4; opacity: .6; }
 .ch circle, .sp circle { fill: var(--accent); }
+.ch path.up { stroke: var(--up); }
+.ch path.down { stroke: var(--down); }
+.ch circle.up { fill: var(--up); }
+.ch circle.down { fill: var(--down); }
+.g-tri { filter: hue-rotate(130deg); }
+.g-dn { filter: hue-rotate(-75deg); }
+.g-up { filter: hue-rotate(-125deg); }
 .ch text { font-size: 12px; fill: var(--ink); font-variant-numeric: tabular-nums; paint-order: stroke; stroke: var(--bg); stroke-width: 3px; }
 .ch .t { font-size: 10.5px; fill: var(--dim); }
 .ch .e { font-size: 13px; font-weight: 700; }
@@ -173,7 +180,7 @@ a.r-card:hover { border-color: var(--accent); }
 .etf { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 2px 20px; margin: 6px 0; font-variant-numeric: tabular-nums; }
 .etf > span { position: relative; display: flex; justify-content: space-between; padding: 3px 0 7px; }
 .etf b { font-weight: 500; }
-.etf i { position: absolute; left: 0; bottom: 2px; height: 4px; border-radius: 2px; background: var(--accent); }
+.etf i { position: absolute; left: 0; bottom: 2px; height: 4px; border-radius: 2px; background: currentColor; }
 
 /* 找股票 */
 .r-sheet input { width: 100%; margin: 12px 0 6px; padding: 10px 12px; font: inherit; font-size: 16px; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; }
@@ -229,7 +236,7 @@ a.r-card:hover { border-color: var(--accent); }
 .go button { all: unset; display: block; width: 14px; text-align: right; color: var(--accent); }
 .go button::before { content: '›'; font-size: 1.3rem; font-weight: 700; }
 .go button:focus-visible { outline: 2px solid var(--accent); }
-.tw .bar { display: block; padding-bottom: 7px; background: linear-gradient(var(--accent), var(--accent)) no-repeat left bottom / var(--w) 5px, linear-gradient(var(--line), var(--line)) no-repeat left bottom / 100% 5px; }
+.tw .bar { display: block; padding-bottom: 7px; background: linear-gradient(var(--k, var(--accent)), var(--k, var(--accent))) no-repeat left bottom / var(--w) 5px, linear-gradient(var(--line), var(--line)) no-repeat left bottom / 100% 5px; }
 .tw small i { font-style: normal; }
 .tb tr.on td { background: var(--head); }
 
@@ -298,3 +305,6 @@ html:has(dialog[open]) { overflow: hidden; }
 
 .r-doc .up { color: var(--up); }
 .r-doc .down { color: var(--down); }
+.tw .up .bar, .tw .bar.up { --k: var(--up); }
+.tw .down .bar, .tw .bar.down { --k: var(--down); }
+.r-doc .bar.up, .r-doc .bar.down { color: inherit; }
