@@ -1,7 +1,7 @@
 // 表格互動：點表頭排序、點列看完整資料。整頁共用一個監聽器與一個浮動視窗，內容點開時才產生。
 import { columnKind, compare, parse } from './values.js'
 
-const cells = (tr) => [...tr.cells].filter((c) => !c.classList.contains('go'))
+const cells = (tr) => [...tr.cells].filter((c) => !/\b(?:go|vz)\b/.test(c.className))
 const label = (th) => th.textContent.trim()
 const states = new WeakMap()
 
@@ -47,17 +47,32 @@ const button = (text, name, onClick) => {
   return b
 }
 
+// 這一列自己的圖，加上同一檔股票在本篇其他段落的走勢圖
+function charts(tr, code) {
+  const own = tr.querySelector('template')
+  const article = tr.closest('article')
+  const path = !own && code && [...article.querySelectorAll('template')].find((t) => t.closest('tr').querySelector('.id small')?.firstChild.textContent === code)
+  const trace = code && [...article.querySelectorAll('.chs[data-code]')].find((c) => c.dataset.code === code)
+  // 逐時軌跡已含名次，就不重複放 30 分鐘的名次圖
+  const nodes = []
+  if (own) nodes.push(own.content.cloneNode(true))
+  if (trace) nodes.push(...[...trace.children].slice(0, own ? 1 : 2).map((n) => n.cloneNode(true)))
+  else if (path?.content.querySelector('.ch')) nodes.push(path.content.cloneNode(true))
+  return nodes
+}
+
 function createSheet() {
   let current
   const title = el('h2')
   const list = el('dl')
+  const chart = el('div', 'r-chart')
   const step = (way) => {
     const next = way < 0 ? current.previousElementSibling : current.nextElementSibling
     if (next) show(next)
   }
   const prev = button('‹', '上一列', () => step(-1))
   const next = button('›', '下一列', () => step(1))
-  const dialog = el('dialog', 'r-row', el('header', '', title, prev, next, button('✕', '關閉', () => dialog.close())), list)
+  const dialog = el('dialog', 'r-row', el('header', '', title, prev, next, button('✕', '關閉', () => dialog.close())), chart, list)
 
   dialog.tabIndex = -1
 
@@ -72,9 +87,11 @@ function createSheet() {
     const subText = sub?.textContent
     sub?.prepend(' ')
     title.replaceChildren(...name.childNodes)
-    list.replaceChildren(...cells(tr).filter((td) => !td.classList.contains('id') && td.textContent !== subText).map((td) => {
+    chart.replaceChildren(...charts(tr, subText))
+    const all = cells(tr)
+    list.replaceChildren(...all.filter((td) => !td.classList.contains('id') && td.textContent !== subText).map((td) => {
       const value = el('dd', [...td.classList].filter((c) => c === 'up' || c === 'down').join(' '), ...td.cloneNode(true).childNodes)
-      const name = label(ths[td.cellIndex])
+      const name = label(ths[all.indexOf(td)])
       return el('div', name.length + value.textContent.length > 17 ? 'wide' : '', el('dt', '', name), value)
     }))
     prev.disabled = !tr.previousElementSibling
