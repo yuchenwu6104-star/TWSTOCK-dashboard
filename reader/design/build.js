@@ -1,11 +1,11 @@
-// 產生三個設計方案的預覽：node reader/design/build.js
+// 產生設計方案的預覽（C、C1、C2 為主，A、B 保留）：node reader/design/build.js
 // 只讀 docs/ 裡已經產生好的頁面（文章、報告、首頁、list.json），輸出到 docs/design/。不需要裝套件。
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
-const DOCS = join(HERE, '../../docs')
+const DOCS = process.env.DESIGN_DOCS || join(HERE, '../../docs') // 測極端情況時指到另一份 docs
 const ARTICLE = 'ryNtGGI-Xe'
 const REPORT = '2026-12-22'
 
@@ -68,7 +68,9 @@ const aHref = (id) => (id === ARTICLE ? 'article/' : `${UP}a/${id}/`)
 const rHref = (cat, date) => (cat === 'tw' && date === REPORT ? 'report/' : `${UP}r/${cat}/${date}/`)
 
 // ── 共用零件 ─────────────────────────────────────────
-const NAMES = { a: '盤面', b: '書頁', c: '日曆' }
+const NAMES = { a: '盤面', b: '書頁', c: '日曆', c1: '頭版', c2: '磚牆' }
+const MAIN = ['c', 'c1', 'c2']
+const ALL = [...MAIN, 'a', 'b']
 const page = ({ v, kind, title, script, body }) => {
   const depth = kind === 'home' ? '../' : '../../'
   const sub = kind === 'home' ? '' : `${kind}/`
@@ -84,7 +86,7 @@ const page = ({ v, kind, title, script, body }) => {
 <script type="module" src="${script === 'report.js' ? `${depth}assets/` : `${depth}../assets/`}${script}"></script>
 </head>
 <body class="k-${kind}">
-<nav class="dz" aria-label="切換設計方案">方案${'abc'.split('').map((x) =>
+<nav class="dz" aria-label="切換設計方案">方案${[...new Set([...MAIN, v])].map((x) =>
   `<a href="${depth}${x}/${sub}"${x === v ? ' aria-current="page"' : ''} title="${NAMES[x]}">${x.toUpperCase()}</a>`).join('')}<a href="${depth}">方案比較</a></nav>
 <div class="r-app">
 ${body}
@@ -104,6 +106,18 @@ const filters = `<div class="r-filters">
 <div class="r-month"><button type="button" data-step="1" aria-label="較早的月份">‹</button><select aria-label="月份">${months.map((m) => `<option value="${m.id}">${m.id.slice(0, 4)} 年 ${+m.id.slice(5)} 月</option>`).join('')}</select><button type="button" data-step="-1" aria-label="較晚的月份">›</button></div>
 </div>`
 const none = '<p class="r-dim r-none" hidden>這個月沒有這類報告。</p>'
+// C、C2 的月曆格
+const calendar = () => lists((m) => {
+  const [y, mo] = m.id.split('-').map(Number)
+  const pad = new Date(Date.UTC(y, mo - 1, 1)).getUTCDay()
+  const n = new Date(Date.UTC(y, mo, 0)).getUTCDate()
+  return Array.from({ length: pad }, () => '<li class="pad" aria-hidden="true"><span></span></li>').join('') + Array.from({ length: n }, (_, i) => {
+    const date = `${m.id}-${String(i + 1).padStart(2, '0')}`
+    const d = m.days.find((x) => x.date === date)
+    return `<li${d ? '' : ' class="off"'}><time datetime="${date}">${i + 1}</time><span>${d ? slots(d) : ''}</span></li>`
+  }).join('')
+})
+const WEEK = `<div class="wk" aria-hidden="true">${[...'日一二三四五六'].map((w) => `<span>${w}</span>`).join('')}</div>`
 const lists = (inner) => months.map((m, i) => `<ul class="r-days" data-month="${m.id}"${i ? ' hidden' : ''}>${inner(m)}</ul>`).join('\n')
 const rLink = (cat, date, text) => `<a href="${rHref(cat, date)}" data-cat="${cat}"${text === undefined ? '' : ` aria-label="${CATS.find((c) => c.id === cat).short} ${md(date)}"`}>${text ?? CATS.find((c) => c.id === cat).short}</a>`
 const slots = (d) => CATS.map((c) => (d.cats.includes(c.id) ? rLink(c.id, d.date) : '<i></i>')).join('')
@@ -122,6 +136,24 @@ const days = (min) => {
   return out
 }
 const SITE = '收盤觀察與日報'
+
+// ── C1、C2 共用：依篇數排版 ───────────────────────────
+// 把 n 篇平均分成每列最多 4 篇，不留只剩一篇的尾巴
+const rowsOf = (n) => {
+  const k = Math.ceil(n / 4)
+  return Array.from({ length: k }, (_, i) => Math.floor((n + k - 1 - i) / k))
+}
+const story = (a, cls) => tile(a).replace('class="tile"', `class="tile ${cls}"`)
+const oldReports = (date) => {
+  const cats = months.flatMap((m) => m.days).find((d) => d.date === date)?.cats || []
+  return CATS.filter((c) => cats.includes(c.id) && latest[c.id].date !== date)
+}
+// 手機兩欄：成對排，落單的那篇佔整列
+const pair = (i, n) => (n % 2 && i === n - 1 ? 'mw' : i % 2 ? 'mr' : 'ml')
+const stamp = (date) => `<time datetime="${date}"><b>${+date.slice(8)}</b><span><i>${+date.slice(5, 7)}</i> 月</span><span>星期${week(date)}</span></time>`
+const heat = (q) => `${sign(q.pct)}${Math.abs(parseFloat(q.pct.replace('−', '-'))) >= 1 ? ' hi' : ''}`
+const cells = (id) => (quotes[id].length ? `<span class="cells n${quotes[id].length}">${quotes[id].map((q) =>
+  `<span class="cell ${heat(q)}"><span>${q.name}</span><em>${q.pct}</em>${q.value ? `<small>${q.value}</small>` : ''}</span>`).join('')}</span>` : '')
 
 // ── 首頁 ─────────────────────────────────────────────
 const homes = {
@@ -182,17 +214,95 @@ ${old.length ? `<p class="old">這天的報告${old.map((c) => rLink(c.id, date)
 }).join('\n')}
 <p class="all"><a href="${UP}a/">看更早的文章</a></p>
 <section class="arch" id="archive"><h2>歷史報告</h2>${filters}
-<div class="wk" aria-hidden="true">${[...'日一二三四五六'].map((w) => `<span>${w}</span>`).join('')}</div>
-${lists((m) => {
-  const [y, mo] = m.id.split('-').map(Number)
-  const pad = new Date(Date.UTC(y, mo - 1, 1)).getUTCDay()
-  const n = new Date(Date.UTC(y, mo, 0)).getUTCDate()
-  return Array.from({ length: pad }, () => '<li class="pad" aria-hidden="true"><span></span></li>').join('') + Array.from({ length: n }, (_, i) => {
-    const date = `${m.id}-${String(i + 1).padStart(2, '0')}`
-    const d = m.days.find((x) => x.date === date)
-    return `<li${d ? '' : ' class="off"'}><time datetime="${date}">${i + 1}</time><span>${d ? slots(d) : ''}</span></li>`
-  }).join('')
-})}
+${WEEK}
+${calendar()}
+${none}
+<nav class="r-legacy" aria-label="漲停分類"><b>漲停分類</b><div>${LIMITUP}</div></nav></section>
+</main>`
+  },
+
+  // C1 頭版：報頭、行情欄、頭條與次條、三欄報告，全部用欄線分格
+  c1: () => {
+    const strip = CATS.map((c) => `<a href="#new-${c.id}"><b>${c.short}</b><time datetime="${latest[c.id].date}">${md(latest[c.id].date)}</time><span>${c.id === 'flight'
+      ? flights.slice(0, 2).map((f) => `<span>${f[1].split('→').pop().trim()} <em>${f[2]}</em></span>`).join('')
+      : quotes[c.id].map((q) => `<span>${q.name} <em class="${sign(q.pct)}">${q.pct}</em></span>`).join('') || '看報告'}</span></a>`).join('')
+    const front = (items) => {
+      const [lead, ...rest] = items
+      const side = rest.splice(0, 2)
+      const out = [story(lead, `lead mw f ${side.length ? 'g7' : 'g12 l'}${side.length > 1 ? ' r2' : ''}`)]
+      const total = side.length + rest.length
+      side.forEach((a, i) => out.push(story(a, `side g5 l${i ? ' u' : ''} ${pair(i, total)}`)))
+      let at = 0
+      for (const k of rowsOf(rest.length)) for (let i = 0; i < k; i++, at++) out.push(story(rest[at], `u g${12 / k}${i ? '' : ' f'}${i === k - 1 ? ' l' : ''} ${pair(side.length + at, total)}`))
+      return out.join('\n')
+    }
+    const plain = (items) => {
+      let at = 0
+      return rowsOf(items.length).flatMap((k, row) => Array.from({ length: k }, (_, i) =>
+        story(items[at], `g${12 / k}${row ? ' u' : ''}${i ? '' : ' f'}${i === k - 1 ? ' l' : ''} ${pair(at++, items.length)}`))).join('\n')
+    }
+    const dayOf = ({ date, items }, first) => {
+      const old = oldReports(date)
+      return `<section class="day${first ? ' first' : ''}"><h2 class="leaf">${stamp(date)}${ago(date)}</h2><div class="sheet"><div class="tiles">${first ? front(items) : plain(items)}</div>${old.length ? `<p class="old">這天的報告${old.map((c) => rLink(c.id, date)).join('')}</p>` : ''}</div></section>`
+    }
+    const [now, ...before] = days(8)
+    return `<header class="mast"><h1>${SITE}</h1><nav><a href="${UP}a/" aria-label="全部文章">文章</a><a href="#archive" aria-label="歷史報告">歷史</a></nav></header>
+<nav class="strip" aria-label="最新報告">${strip}</nav>
+<main class="home">
+${dayOf(now, true)}
+<section class="belt" aria-label="最新報告">
+${CATS.map((c) => `<a class="rep r-${c.id}" id="new-${c.id}" href="${rHref(c.id, latest[c.id].date)}"><h2>${c.name}</h2><p class="dated"><time datetime="${latest[c.id].date}">${day(latest[c.id].date)}</time>${ago(latest[c.id].date)}</p>${c.id === 'flight' ? fares : quote(c.id) + points(c.id)}</a>`).join('\n')}
+</section>
+${before.map((d) => dayOf(d)).join('\n')}
+<p class="all"><a href="${UP}a/">看更早的文章</a></p>
+<section class="arch" id="archive"><h2>歷史報告</h2>${filters}
+${lists((m) => m.days.map((d) => `<li><time datetime="${d.date}"><b>${+d.date.slice(8)}</b> ${week(d.date)}</time><span>${slots(d)}</span></li>`).join(''))}
+${none}
+<nav class="r-legacy" aria-label="漲停分類"><b>漲停分類</b><div>${LIMITUP}</div></nav></section>
+</main>`
+  },
+
+  // C2 磚牆：日期、指數、機票、文章都是磚，同一張牆；指數磚的顏色深淺就是漲跌幅度
+  c2: () => {
+    const when = (id) => `<span class="when"><time datetime="${latest[id].date}">${md(latest[id].date)}</time>${ago(latest[id].date)}</span>`
+    const spans = { 1: [4], 2: [2, 2], 3: [2, 1, 1], 4: [1, 1, 1, 1] }
+    const wall = (items, extra = 0) => {
+      let at = 0
+      return rowsOf(items.length).flatMap((k, row) => (row % 2 ? [...spans[k]].reverse() : spans[k]).map((w) => {
+        const i = at++
+        return story(items[i], `w${w} ${pair(i + extra, items.length + extra)}`)
+      })).join('\n')
+    }
+    const older = ({ date, items }) => {
+      const old = oldReports(date)
+      const first = items.slice(0, 3)
+      const w = { 1: [3], 2: [2, 1], 3: [1, 1, 1] }[first.length]
+      const n = items.length + 1
+      return `<section class="wall day"><h2 class="leaf">${stamp(date)}${ago(date)}${old.length ? `<span class="old">${old.map((c) => rLink(c.id, date)).join('')}</span>` : ''}</h2>
+${first.map((a, i) => story(a, `w${w[i]} ${pair(i + 1, n)}`)).join('\n')}
+${wall(items.slice(3), 4)}</section>`
+    }
+    const [now, ...before] = days(8)
+    const [lead, ...rest] = now.items
+    const idx = (id) => `<a class="idx i-${id}" href="${rHref(id, latest[id].date)}"><span class="cap"><b>${CATS.find((c) => c.id === id).short}</b>${when(id)}</span>${cells(id) || '<span class="cells"><span class="cell"><span>看報告</span></span></span>'}</a>`
+    const pts = (id) => `<a class="rep" id="new-${id}" href="${rHref(id, latest[id].date)}"><h2>${CATS.find((c) => c.id === id).name}${when(id)}</h2>${points(id)}</a>`
+    return `<header class="top"><h1>${SITE}</h1><nav aria-label="頁內"><a href="#new-tw">報告</a><a href="#archive">月曆</a><a href="${UP}a/" aria-label="全部文章">文章</a></nav></header>
+<main class="home">
+<section class="wall now">
+<h2 class="leaf">${stamp(now.date)}${ago(now.date)}</h2>
+${idx('tw')}
+${story(lead, 'lead')}
+${wall(rest)}
+${pts('tw')}
+${idx('us')}
+${pts('us')}
+<a class="rep fly" id="new-flight" href="${rHref('flight', latest.flight.date)}"><h2>機票日報${when('flight')}</h2>${fares}</a>
+</section>
+${before.map(older).join('\n')}
+<p class="all"><a href="${UP}a/">看更早的文章</a></p>
+<section class="arch" id="archive"><h2>歷史報告</h2>${filters}
+${WEEK}
+${calendar()}
 ${none}
 <nav class="r-legacy" aria-label="漲停分類"><b>漲停分類</b><div>${LIMITUP}</div></nav></section>
 </main>`
@@ -228,7 +338,7 @@ function article(v) {
   const { open, html } = inner('article')
   const s = sections(titles(html))
   const toc = tocOf('article')
-  const date = articles.find((a) => a.id === ARTICLE).date
+  const { date, minutes } = articles.find((a) => a.id === ARTICLE)
   const more = rebase(between(src.article, '<nav class="a-more">', '</nav>'), `a/${ARTICLE}`)
   const step = rebase(between(src.article, '<span class="r-step">', '</span>'), `a/${ARTICLE}`)
   const body = `<nav class="r-bar"><a href="../" class="r-back">‹ 首頁</a><span class="r-step">${step}</span><button type="button" class="r-tocbtn">目錄</button><i class="a-bar"></i></nav>
@@ -238,6 +348,8 @@ function article(v) {
   const nav = `<nav class="a-more" aria-label="前後篇">${more}</nav>`
   if (v === 'a') return `${body}<div class="r-layout"><aside>${toc}</aside><main>${doc(s.head)}</main>${nav}</div>`
   if (v === 'b') return `${body}<div class="r-layout"><main>${doc(s.head)}${nav}</main><aside>${toc}</aside></div>`
+  if (v === 'c1') return `${body}<div class="c1-main"><p class="leaf" aria-hidden="true">${stamp(date)}</p><main>${doc(`<div class="intro">${s.head}</div>`)}${nav}</main><aside><b>目錄</b>${toc}</aside></div>`
+  if (v === 'c2') return `${body}<div class="c2-main"><div class="tag" aria-hidden="true"><p class="leaf">${stamp(date)}</p><p class="mins"><b>${minutes}</b> 分鐘</p></div><main>${doc(`<div class="intro">${s.head}</div>`)}${nav}</main><aside>${toc}</aside></div>`
   return `${body}<main class="c-main"><p class="leaf" aria-hidden="true"><b>${+date.slice(8)}</b><span>${+date.slice(5, 7)} 月</span><span>星期${week(date)}</span></p>${doc(`<div class="intro">${s.head}</div>`)}${nav}</main>`
 }
 
@@ -256,6 +368,8 @@ function report(v) {
   const doc = `${open}<div class="intro">${s.head}</div>${runs}</article>`
   if (v === 'a') return `${bar}<div class="r-layout"><aside>${toc}</aside><main>${doc}${foot}</main></div>`
   if (v === 'b') return `${bar}<div class="r-layout"><main>${doc}${foot}</main><aside>${toc}</aside></div>`
+  if (v === 'c1') return `${bar}<div class="r-layout"><aside>${toc}</aside><main><div class="dateline" aria-hidden="true"><p class="leaf">${stamp(REPORT)}</p>${quote('tw')}</div>${doc}${foot}</main></div>`
+  if (v === 'c2') return `${bar}<div class="r-layout"><div class="tag" aria-hidden="true"><p class="leaf">${stamp(REPORT)}</p><div class="idx">${cells('tw')}</div></div><aside>${toc}</aside><main>${doc}${foot}</main></div>`
   return `${bar}<div class="r-layout"><aside><p class="leaf" aria-hidden="true"><b>${+REPORT.slice(8)}</b><span>${+REPORT.slice(5, 7)} 月</span><span>星期${week(REPORT)}</span></p>${toc}</aside><main>${doc}${foot}</main></div>`
 }
 
@@ -263,7 +377,9 @@ function report(v) {
 const INFO = {
   a: { line: '一個畫面看完：文章方塊在左，指數和報告重點在右。', cost: '資訊最密，字最小；讀長文的氣氛最弱。' },
   b: { line: '把文章當書讀：一篇主文帶頭，內文用明體、段首縮排。', cost: '首頁最長，一眼看到的篇數最少；沒有明體的手機會退回黑體。' },
-  c: { line: '一天一張日曆：文章和報告都掛在當天的日期下，歷史就是月曆。', cost: '美股報告的日期常比台股早一天，會排在第二張。' },
+  c: { line: '一天一張日曆：文章和報告都掛在當天的日期下，歷史就是月曆。', cost: '黃色面積大；美股報告的日期常比台股早一天，會排在第二張。' },
+  c1: { line: '像報紙頭版：報頭下先看行情，頭條最大、次條其次，三份報告並排成三欄。', cost: '最安靜，靠字的大小分輕重；日期不像日曆那麼搶眼，歷史報告是清單不是月曆。' },
+  c2: { line: '一面大小磚：日期、指數、機票、文章各是一塊，指數磚用漲跌色的深淺表示幅度。', cost: '色塊最多；大漲大跌的日子畫面會明顯偏紅或偏綠。' },
 }
 const TOKENS = [['--bg', '底色'], ['--panel', '卡片'], ['--ink', '文字'], ['--dim', '次要文字'], ['--line', '線'], ['--mass', '主色塊'], ['--accent', '強調'], ['--up', '漲'], ['--down', '跌']]
 function swatches(v) {
@@ -276,34 +392,42 @@ function swatches(v) {
   return `<table><thead><tr><th></th>${TOKENS.map(([, n]) => `<th>${n}</th>`).join('')}</tr></thead><tbody>${row('淺色', light)}${row('深色', dark)}</tbody></table>`
 }
 const shot = (v, n, alt) => (existsSync(join(DOCS, `design/shots/${v}-${n}.jpg`)) ? `<img src="shots/${v}-${n}.jpg" alt="${alt}" loading="lazy">` : '')
+const thumbs = (v) => `<a class="shots" href="${v}/" tabindex="-1">${shot(v, 'desktop', `方案 ${v.toUpperCase()} 電腦版首頁`)}${shot(v, 'mobile', `方案 ${v.toUpperCase()} 手機版首頁`)}</a>`
+const entry = (v) => `<section>
+<h2>${v.toUpperCase()}　${NAMES[v]}</h2>
+<p>${INFO[v].line}</p>
+<p class="cost">取捨：${INFO[v].cost}</p>
+<nav><a href="${v}/">首頁</a><a href="${v}/article/">文章</a><a href="${v}/report/">台股報告</a></nav>
+${thumbs(v)}
+<div class="sw">${swatches(v)}</div>
+</section>`
 const compare = () => `<!doctype html>
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>三個設計方案</title>
+<title>設計方案比較</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="assets/index.css">
 </head>
 <body>
-<h1>三個設計方案</h1>
-<p>三個方案用同一批文章和報告。每頁最上面都能切換 A、B、C。深色跟著手機或電腦的系統設定走。</p>
-${'abc'.split('').map((v) => `<section>
-<h2>${v.toUpperCase()}　${NAMES[v]}</h2>
-<p>${INFO[v].line}</p>
-<p class="cost">取捨：${INFO[v].cost}</p>
-<nav><a href="${v}/">首頁</a><a href="${v}/article/">文章</a><a href="${v}/report/">台股報告</a></nav>
-<a class="shots" href="${v}/" tabindex="-1">${shot(v, 'desktop', `方案 ${v.toUpperCase()} 電腦版首頁`)}${shot(v, 'mobile', `方案 ${v.toUpperCase()} 手機版首頁`)}</a>
-<div class="sw">${swatches(v)}</div>
-</section>`).join('\n')}
+<h1>C、C1、C2 怎麼選</h1>
+<p>C1、C2 都從 C 延伸，三個方案用同一批文章和報告。每頁最上面可以直接切換。深色跟著手機或電腦的系統設定走。</p>
+<div class="three">
+${MAIN.map(entry).join('\n')}
+</div>
+<h2 class="past">先前的 A、B</h2>
+<div class="two">
+${['a', 'b'].map(entry).join('\n')}
+</div>
 </body>
 </html>
 `
 
 // ── 輸出 ─────────────────────────────────────────────
 const base = readFileSync(join(HERE, 'base.css'), 'utf8')
-for (const v of 'abc') {
+for (const v of ALL) {
   write(`assets/${v}.css`, `${base}\n${readFileSync(join(HERE, `${v}.css`), 'utf8')}`)
   write(`${v}/index.html`, page({ v, kind: 'home', title: SITE, script: 'home.js', body: homes[v]() }))
   write(`${v}/article/index.html`, page({ v, kind: 'article', title: esc(articles.find((a) => a.id === ARTICLE).title), script: 'article.js', body: article(v) }))
