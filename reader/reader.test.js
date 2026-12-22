@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { describe, expect, it } from 'vitest'
 import { parse, direction, columnKind } from './client/values.js'
-import { render } from './markdown.js'
+import { phrase, render } from './markdown.js'
 import { lineChart, timeline } from './charts.js'
 import { parseNote } from './articles.js'
 import { recolor, tintMarks } from './dots.js'
@@ -308,5 +308,26 @@ describe('漲紅跌綠', () => {
 it('HackMD 筆記：標題、影片出處、AI 聲明分開排，內文不動', () => {
   const n = parseNote('---\ntype: x\n---\n\n# 標題\n\n> 原始影片：[A [b] | C](https://youtu.be/x) | 頻道 | 2026-12-21\n\n第一段\n\n## 小標\n\n第二段\n\n---\n\n*本文根據 YouTube 影片內容由 AI 整理生成，僅供參考。*\n')
   expect(n).toEqual({ heading: '標題', video: { title: 'A [b] | C', url: 'https://youtu.be/x', from: ['頻道', '2026-12-21'] }, body: '第一段\n\n## 小標\n\n第二段', note: '本文根據 YouTube 影片內容由 AI 整理生成，僅供參考。' })
+  expect(parseNote('---\n\ntype: x\nyoutube\\_url: y\n------\n\n# 甲\n\n> 原始影片:片名 | 頻道\n\n文\n\n本文根據節目由 AI 整理。')).toEqual({ heading: '甲', video: { title: '片名', url: '', from: ['頻道'] }, body: '文', note: '本文根據節目由 AI 整理。' })
+  expect(parseNote('# [甲](https://youtu.be/x)\n\n文\n</content>\n</invoke>')).toEqual({ heading: '甲', video: { title: '甲', url: 'https://youtu.be/x', from: [] }, body: '文', note: '' })
+  expect(parseNote('# 甲\n\n> 原始影片：[[片](https://a.b/x)](https://a.b/x) | 台').video).toEqual({ title: '片', url: 'https://a.b/x', from: ['台'] })
+  expect(parseNote('---\ntype: x\n---\n## 前情提要\n\n說明\n\n# 甲\n\n文').body).toBe('## 前情提要\n\n說明\n\n# 甲\n\n文')
   expect(parseNote('沒有標題\n\n內文').body).toBe('沒有標題\n\n內文')
+})
+
+it('文章公版：獨立引言有標記、逐字稿型不標；內文大標降級；圖片只收 https', () => {
+  const few = render('「一句」\n\n甲\n\n乙\n\n丙\n\n# 又一個大標\n\n![圖](https://a.b/c.png)![壞](javascript:x)', { article: true })
+  expect(few.html).toContain('<p class="q">')
+  expect(few.html.replaceAll('<wbr>', '')).toContain('<h2 id="s1">又一個大標</h2>')
+  expect(few.html.match(/<img/g)).toHaveLength(1)
+  expect(render('「一」\n\n「二」\n\n甲', { article: true }).html).not.toContain('class="q"')
+  expect(render('---\n\n留著\n\n---\n\n文', { article: true }).html).toContain('留著')
+  expect(render('![圖](https://a.b/c.png)').html).not.toContain('<img')
+})
+
+it('標題斷詞：標點不落單、特殊字元有跳脫、文字不變', () => {
+  const t = 'Apple 用「勇氣」拿掉耳機孔，<b>十年後'
+  expect(phrase(t)).toContain('「勇氣」')
+  expect(phrase(t)).not.toMatch(/<wbr>[，」]|<b>/)
+  expect(phrase(t).replaceAll('<wbr>', '')).toBe('Apple 用「勇氣」拿掉耳機孔，&lt;b&gt;十年後')
 })

@@ -48,7 +48,7 @@ export function build({ vault = VAULT, out, now = Date.now() }) {
       }))
     })
   }
-  write('index.html', homePage({ items, latest, articles: existsSync(join(out, 'a/index.html')) }))
+  write('index.html', homePage({ items, latest, articles: existsSync(join(out, 'a/list.json')) ? JSON.parse(readFileSync(join(out, 'a/list.json'), 'utf8')) : [] }))
   write('404.html', notFoundPage())
   stale.forEach((k) => rmSync(join(root, k), { recursive: true }))
   rmSync(join(out, 'assets'), { recursive: true, force: true })

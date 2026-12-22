@@ -1,4 +1,5 @@
 // 頁面樣板。連結一律用相對路徑，放在網域根目錄或子路徑下都能用。
+import { phrase } from './markdown.js'
 import MarkdownIt from 'markdown-it'
 import { tintMarks } from './dots.js'
 import { CATEGORIES } from './source.js'
@@ -50,6 +51,8 @@ ${others.length ? `<footer class="r-others">同一天：${others.map((r) => `<a 
   })
 }
 
+const tile = (a, root) => `<a class="r-card a-tile" href="${root}${a.id}/"><small>${esc(a.from || '文章')}</small><b>${phrase(a.title)}</b><span>${esc(a.summary)}</span><i>${dayLabel(a.date)} · ${a.minutes} 分鐘</i></a>`
+
 export function articlePage({ title, heading, date, minutes, video, note, url, html, toc, summary, older, newer }) {
   const step = (a, label, mark) => (a ? `<a href="../${a.id}/" aria-label="${label}：${esc(a.title)}">${mark}</a>` : '<i></i>')
   const list = tocList(toc)
@@ -60,14 +63,16 @@ export function articlePage({ title, heading, date, minutes, video, note, url, h
 <a href="../" class="r-back">‹ 文章</a>
 <span class="r-step">${step(older, '前一篇', '‹')}<b>${dayLabel(date)}</b>${step(newer, '後一篇', '›')}</span>
 ${toc.length ? '<button type="button" class="r-tocbtn">目錄</button>' : '<i class="r-tocbtn"></i>'}
-</nav>
+<i class="a-bar"></i></nav>
 <dialog class="r-sheet"><div><header><b>目錄</b><button type="button">關閉</button></header>${list}</div></dialog>
-<div class="r-layout"><aside>${list}</aside><main>
+<div class="r-layout a-layout"><aside>${list}</aside><main>
 <article class="r-doc a-doc">
-<h1>${esc(title)}</h1>
+<header>
+<h1>${phrase(title)}</h1>
 ${heading && heading !== title ? `<p class="a-sub">${esc(heading)}</p>` : ''}
 <p class="a-meta">${date} · 約 ${minutes} 分鐘</p>
-${video ? `<a class="a-video" href="${esc(video.url)}" target="_blank" rel="noopener noreferrer"><small>▶ 原始影片${video.from.length ? `　${esc(video.from.join(' · '))}` : ''}</small>${esc(video.title)}</a>` : ''}
+${video ? `<${video.url ? `a href="${esc(video.url)}" target="_blank" rel="noopener noreferrer"` : 'div'} class="a-video"><small>▶ 原始影片${video.from.length ? `　${esc(video.from.join(' · '))}` : ''}</small>${esc(video.title)}</${video.url ? 'a' : 'div'}>` : ''}
+</header>
 ${html}
 <p class="a-end">${note ? `${esc(note)}<br>` : ''}<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">在 HackMD 看原文</a></p>
 </article>
@@ -83,13 +88,13 @@ export function articleIndex({ items, total }) {
 <main class="a-index">
 <input class="a-find" type="search" placeholder="找標題、頻道、摘要" aria-label="找文章" autocomplete="off">
 ${items.length < total ? `<p class="r-dim">預覽版：先放 ${items.length} 篇，HackMD 上公開的共 ${total.toLocaleString('en-US')} 篇。</p>` : ''}
-<ul class="a-list">${items.map((a) => `<li><a href="${a.id}/"><small>${dayLabel(a.date)}${a.video?.from[0] ? ` · ${esc(a.video.from[0])}` : ''}</small><b>${esc(a.title)}</b><span>${esc(a.summary)}</span></a></li>`).join('\n')}</ul>
+<div class="a-tiles a-list">${items.map((a) => tile(a, '')).join('\n')}</div>
 <p class="r-dim r-none" hidden>沒有符合的文章。</p>
 </main>`,
   })
 }
 
-export function homePage({ items, latest, articles }) {
+export function homePage({ items, latest, articles = [] }) {
   const months = [...new Set(items.map((r) => r.date.slice(0, 7)))].sort().reverse()
   const cards = CATEGORIES.map((c) => {
     const l = latest[c.id]
@@ -106,12 +111,15 @@ export function homePage({ items, latest, articles }) {
   }
   return page({
     root: '', title: '收盤觀察與日報', description: '台股收盤觀察、美股收盤觀察、機票日報', script: 'home.js',
-    body: `<header class="r-home"><h1>報告</h1></header>
-<main>
+    body: `<main class="r-home">
+<h1>最新文章與報告</h1>
+${articles.length ? `<section class="r-top" aria-label="最新文章"><header><h2>文章</h2><a href="a/">全部文章 ›</a></header>
+<div class="a-tiles">${articles.slice(0, 3).map((a) => tile(a, 'a/')).join('\n')}</div></section>
+` : ''}<h2 class="r-h">報告</h2>
 <section class="r-latest" aria-label="最新報告">
 ${cards}
 </section>
-${articles ? '<nav class="r-legacy" aria-label="文章"><b>文章</b><a href="a/">訪談摘錄</a></nav>\n' : ''}<nav class="r-legacy" aria-label="漲停分類"><b>漲停分類</b>
+<nav class="r-legacy" aria-label="漲停分類"><b>漲停分類</b>
 <a href="limitup/index.html">漲停族群</a><a href="limitup/nextday.html">隔日表現</a><a href="limitup/stats.html">統計分析</a></nav>
 <section class="r-archive">
 <h2>歷史報告</h2>

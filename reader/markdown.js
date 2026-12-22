@@ -195,6 +195,31 @@ function layoutTable(tokens, start, { category, date, used }) {
   tokens.splice(start, 0, raw(figure + (chart.fold ? `<details class="fold"><summary><b>逐時數字</b> ${body.length} 列</summary>` : ''), 'html_block'))
 }
 
+// 標題只在詞與詞之間換行，不把「晶圓代工」切成兩半；標點跟著前一個詞、開引號跟著後一個詞
+const words = new Intl.Segmenter('zh-Hant', { granularity: 'word' })
+export function phrase(text) {
+  const out = []
+  for (const { segment } of words.segment(text)) {
+    const last = out.at(-1)
+    if (last !== undefined && (/^[^\p{L}\p{N}「『《（【“(]/u.test(segment) || /[「『《（【“(]$/.test(last))) out[out.length - 1] += segment
+    else out.push(segment)
+  }
+  return out.map(esc).join('<wbr>')
+}
+
+// 文章公版：內文多出來的大標降一級；整段都是引言時標記，但逐字稿型（引言太多）不標，免得整頁都是線
+md.core.ruler.push('article', ({ tokens, env }) => {
+  if (!env.article) return
+  for (const t of tokens) if (/^heading_/.test(t.type) && t.tag === 'h1') t.tag = 'h2'
+  tokens.forEach((t, i) => {
+    if (t.type !== 'heading_open') return
+    for (const c of tokens[i + 1].children) if (c.type === 'text') { c.type = 'html_inline'; c.content = phrase(c.content) }
+  })
+  const paras = tokens.filter((t) => t.type === 'paragraph_open' && !t.level)
+  const quotes = paras.filter((p) => /^\**[「『][^」』]*[」』][。]?\**$/.test(tokens[tokens.indexOf(p) + 1].content))
+  if (quotes.length <= paras.length / 4) quotes.forEach((p) => p.attrJoin('class', 'q'))
+})
+
 md.core.ruler.after('inline', 'parens', ({ tokens }) => {
   for (const t of tokens) {
     if (t.type === 'inline' && t.meta?.paren) t.children.push(raw(`<details class="pn"><summary>註</summary>${esc(t.meta.paren)}</details>`))
@@ -242,6 +267,10 @@ R.blockquote_close = (t, i) => (t[i].meta ? (t[i].meta.fold ? '</details>' : '</
 R.table_open = (t, i) => `<div class="${t[i].meta}"><table class="tb">`
 R.td_close = (t, i) => `</td>${t[i].meta || ''}`
 R.th_close = (t, i) => `</th>${t[i].meta || ''}`
+R.image = (t, i) => {
+  const src = t[i].attrGet('src') || ''
+  return /^https:/.test(src) ? `<img src="${esc(src)}" alt="${esc(t[i].content)}" loading="lazy">` : esc(t[i].content)
+}
 R.table_close = () => '</table>'
 R.tr_close = (t, i) => `${t[i].meta || ''}</tr>\n`
 R.link_open = (t, i, opts, env, self) => {
@@ -253,12 +282,13 @@ R.link_open = (t, i, opts, env, self) => {
 }
 
 // category、date 用來判斷紅綠與跨年日期
-export function render(source, { category = '', date = '' } = {}) {
-  const text = source
-    .replace(/^---\n[\s\S]*?\n---\n/, '') // frontmatter
+export function render(source, { category = '', date = '', article = false } = {}) {
+  // 文章的檔頭在 parseNote 已經拿掉，開頭的 --- 是內文的分隔線
+  const text = (article ? source : source.replace(/^---\n[\s\S]*?\n---\n/, ''))
     .replace(/<!--[\s\S]*?-->/g, '')
     .replace(/!?\[\[([^\]|\n]+)(?:\\?\|([^\]\n]+))?\]\]/g, (_, page, alias) => alias || page)
-  const tokens = md.parse(text, { category, date, used: new Set() })
+  md[article ? 'enable' : 'disable']('image')
+  const tokens = md.parse(text, { category, date, article, used: new Set() })
   const toc = []
   tokens.forEach((t, i) => {
     if (t.type !== 'heading_open') return
