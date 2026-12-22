@@ -1,4 +1,6 @@
 import MarkdownIt from 'markdown-it'
+import { columnKind, direction, isCodeHeader, isNameHeader, parse } from './client/values.js'
+import { plan } from './columns.js'
 
 // html:false → 報告裡的 <ticker>、<NA> 會照字面顯示，也不會執行任何內嵌 HTML
 const md = new MarkdownIt({ html: false, breaks: true, linkify: false }).disable('image')
@@ -7,6 +9,8 @@ const LABEL = {
   tldr: '摘要', summary: '摘要', abstract: '摘要', note: '備註', info: '資訊',
   warning: '注意', caution: '注意', danger: '警示', question: '疑問', tip: '提示',
 }
+// 每天都一樣長的口徑說明預設收合，讓摘要出現在第一個畫面
+const FOLDED = /^資料新鮮度/
 const esc = md.utils.escapeHtml
 
 md.inline.ruler.before('autolink', 'br', (state, silent) => {
@@ -47,6 +51,7 @@ md.core.ruler.after('block', 'callout', ({ tokens }) => {
     const m = /^\[!([\w-]+)\]([+-]?)[ \t]*([^\n]*)(?:\n([\s\S]*))?$/.exec(inline.content)
     if (!m) continue
     const meta = { type: m[1].toLowerCase(), fold: m[2], title: m[3].trim() }
+    if (FOLDED.test(meta.title)) meta.fold ||= '-'
     tokens[i].meta = meta
     tokens[matchingClose(tokens, i)].meta = meta
     if (m[4]?.trim()) inline.content = m[4]
@@ -67,6 +72,81 @@ md.core.ruler.after('callout', 'fold', ({ tokens }) => {
   }
 })
 
+// ── 表格：欄位取捨、型別、紅綠都在這裡算好，瀏覽器只負責排序與點開 ──
+const raw = (content, type = 'html_inline') => Object.assign(new md.core.State.prototype.Token(type, '', 0), { content })
+const cellText = (inline) => inline.children.map((t) => (/break$/.test(t.type) ? ' ' : t.content)).join('').trim()
+const TONE = { 1: 'up', [-1]: 'down' }
+const SIGNED_PCT = /(?<![\w.~～–-])[+\-−]\d[\d,]*(?:\.\d+)?%/g
+
+// 文字欄裡夾帶的漲跌幅（例：「假跌停 −9.34%」）只替數字那段上色
+const tint = (children) => children.map((t) => (t.type !== 'text' ? t : raw(
+  esc(t.content).replace(SIGNED_PCT, (m) => (parseFloat(m.slice(1)) ? `<span class="${m[0] === '+' ? 'up' : 'down'}">${m}</span>` : m)),
+)))
+// 表頭只在括號前、斜線與箭頭後換行，不會把「漲跌%」拆開
+const softHead = (children) => children.map((t) => (t.type !== 'text' ? t : raw(
+  esc(t.content).replace(/(?=[（(])|(?<=[/→])/g, '<wbr>'),
+)))
+
+function readTable(tokens, start) {
+  const rows = []
+  let i = start + 1
+  for (; tokens[i].type !== 'table_close'; i++) {
+    if (tokens[i].type === 'tr_open') rows.push({ cells: [] })
+    if (tokens[i].type === 'tr_close') rows.at(-1).close = tokens[i]
+    if (/^t[hd]_open$/.test(tokens[i].type)) rows.at(-1).cells.push({ open: tokens[i], inline: tokens[i + 1] })
+  }
+  return { head: rows[0], body: rows.slice(1), end: i }
+}
+
+function layoutTable(tokens, start, { category, date }) {
+  const { head, body, end } = readTable(tokens, start)
+  const headers = head.cells.map((c) => cellText(c.inline))
+  const texts = headers.map((_, c) => body.map((r) => cellText(r.cells[c].inline)))
+  const parsed = headers.map((h, c) => texts[c].map((t) => parse(t, date, h)))
+  const kinds = headers.map((h, c) => columnKind(h, parsed[c]))
+  const { id, sub, cols, hidden } = plan(headers, texts, kinds)
+
+  const cls = cols.map((col, c) => [
+    kinds[c] === 'num' ? 'num' : col.long ? 'long' : 'txt', col.wrap && 'wrap', col.level !== 's' && col.level, c === id && 'id',
+  ].filter(Boolean).join(' '))
+  head.cells.forEach(({ open, inline }, c) => {
+    open.attrs = [['class', cls[c]], ['aria-sort', 'none']]
+    inline.children = [raw('<button type="button">'), ...softHead(inline.children), raw('</button>')]
+  })
+  body.forEach((row, r) => row.cells.forEach(({ open, inline }, c) => {
+    const cell = parsed[c][r]
+    const tone = category === 'flight' ? '' : TONE[direction(cell, headers[c])]
+    open.attrs = [['class', tone ? `${cls[c]} ${tone}` : cls[c]]]
+    if (category !== 'flight' && !tone && cell.kind === 'text' && !/量對帳/.test(texts[c][r])) inline.children = tint(inline.children)
+  }))
+
+  // 只有一兩列又放不下的統計表（例：漲跌分布）在手機上直接轉成直式，不必點開
+  const stock = isCodeHeader(headers[0]) || isNameHeader(headers[0])
+  const flip = hidden.s && body.length > 0 && body.length <= 2 && !stock && !cols.some((c) => c.long)
+  const extra = []
+  if (flip) {
+    const line = (c) => `<tr><th>${esc(headers[c])}</th>${body.map((r) =>
+      `<td class="${r.cells[c].open.attrGet('class').replace(/\b(?:wrap|[mlx]|id)\b/g, '').trim()}">${md.renderer.render(r.cells[c].inline.children, md.options, {})}</td>`).join('')}</tr>`
+    extra.push(raw(`<table class="flip"><tbody>${headers.map((_, c) => line(c)).join('')}</tbody></table>`, 'html_block'))
+  }
+
+  body.forEach((row, r) => row.cells.forEach(({ inline }, c) => {
+    if (cols[c].long && hidden.s) inline.children = [raw('<div class="cl">'), ...inline.children, raw('</div>')]
+    if (c === id && sub >= 0 && texts[sub][r]) inline.children.push(raw(`<small>${esc(texts[sub][r])}</small>`))
+  }))
+  if (hidden.s) {
+    head.close.meta = '<th class="go"></th>'
+    body.forEach((row, r) => { row.close.meta = `<td class="go"><button type="button" aria-label="${esc(texts[id][r])} 完整資料"></button></td>` })
+  }
+  const flags = ['s', 'm', 'l'].filter((t) => hidden[t]).map((t) => `h${t}`)
+  tokens[start].meta = ['tw', ...(flip ? ['flips'] : []), ...flags].join(' ')
+  tokens.splice(end, 1, tokens[end], ...extra, raw('</div>', 'html_block'))
+}
+
+md.core.ruler.after('inline', 'tables', ({ tokens, env }) => {
+  for (let i = 0; i < tokens.length; i++) if (tokens[i].type === 'table_open') layoutTable(tokens, i, env)
+})
+
 const R = md.renderer.rules
 R.blockquote_open = (t, i) => {
   const c = t[i].meta
@@ -83,8 +163,9 @@ R.paragraph_open = (t, i, opts, env, self) => (t[i].meta
   ? `<details class="fold"><summary><b>${t[i].meta.label}</b> ${esc(t[i].meta.brief)}</summary><p>`
   : self.renderToken(t, i, opts))
 R.paragraph_close = (t, i, opts, env, self) => (t[i].meta ? '</p></details>' : self.renderToken(t, i, opts))
-R.table_open = () => '<div class="tw"><div class="ts"><table>'
-R.table_close = () => '</table></div></div>'
+R.table_open = (t, i) => `<div class="${t[i].meta}"><table class="tb">`
+R.table_close = () => '</table>'
+R.tr_close = (t, i) => `${t[i].meta || ''}</tr>\n`
 R.link_open = (t, i, opts, env, self) => {
   if (/^https?:/i.test(t[i].attrGet('href') || '')) {
     t[i].attrSet('target', '_blank')
@@ -93,12 +174,13 @@ R.link_open = (t, i, opts, env, self) => {
   return self.renderToken(t, i, opts)
 }
 
-export function render(source) {
+// category、date 用來判斷紅綠與跨年日期
+export function render(source, { category = '', date = '' } = {}) {
   const text = source
     .replace(/^---\n[\s\S]*?\n---\n/, '') // frontmatter
     .replace(/<!--[\s\S]*?-->/g, '')
     .replace(/!?\[\[([^\]|\n]+)(?:\\?\|([^\]\n]+))?\]\]/g, (_, page, alias) => alias || page)
-  const tokens = md.parse(text, {})
+  const tokens = md.parse(text, { category, date })
   const toc = []
   tokens.forEach((t, i) => {
     if (t.type !== 'heading_open') return
