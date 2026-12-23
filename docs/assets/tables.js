@@ -7,12 +7,16 @@ const states = new WeakMap()
 
 function sortState(table, date) {
   if (states.has(table)) return states.get(table)
-  const headers = cells(table.tHead.rows[0]).map(label)
+  const ths = cells(table.tHead.rows[0])
+  const headers = ths.map(label)
   const rows = [...table.tBodies[0].rows].map((tr) => ({
     tr, values: cells(tr).map((td, c) => parse(td.textContent, date, headers[c])),
   }))
   const kinds = headers.map((h, c) => columnKind(h, rows.map((r) => r.values[c])))
-  const state = { rows, kinds, col: -1, dir: 0 }
+  // 有些表產生時就排好了（四象限依成交額），還原時回到那個順序
+  const col = ths.findIndex((th) => th.getAttribute('aria-sort') === 'descending')
+  const initial = { col, dir: col < 0 ? 0 : -1 }
+  const state = { rows, kinds, initial, ...initial }
   states.set(table, state)
   return state
 }
@@ -25,9 +29,9 @@ function sortBy(table, th, date) {
   const first = state.kinds[col] === 'num' ? -1 : 1
   if (state.col !== col) Object.assign(state, { col, dir: first })
   else if (state.dir === first) state.dir = -first
-  else Object.assign(state, { col: -1, dir: 0 })
+  else Object.assign(state, state.initial)
   const order = state.dir
-    ? [...state.rows].sort((a, b) => compare(a.values[col], b.values[col], state.dir))
+    ? [...state.rows].sort((a, b) => compare(a.values[state.col], b.values[state.col], state.dir))
     : state.rows
   table.tBodies[0].append(...order.map((r) => r.tr))
   ths.forEach((h, c) => h.setAttribute('aria-sort', c !== state.col ? 'none' : state.dir > 0 ? 'ascending' : 'descending'))
