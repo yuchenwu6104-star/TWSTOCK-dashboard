@@ -42,7 +42,9 @@ const heading = (text) => clause(phrase(text))
 const headings = (html) => html.replace(/(<h[12][^>]*>)(.*?)(<\/h[12]>)/gs, (all, a, b, c) => (/<(?!wbr>)/.test(b) ? all : a + clause(b) + c))
 
 const stamp = (date) => `<time datetime="${date}"><b>${+date.slice(8)}</b><span><i>${+date.slice(5, 7)}</i> 月</span><span>星期${week(date)}</span></time>`
-const tile = (a, root, cls = '', from = esc(a.from || '文章')) => `<a class="tile ${cls}" href="${root}${a.id}/"><b class="t">${heading(a.title)}</b><span class="sum">${esc(a.summary)}</span><small><span>${from}</span><i>${a.minutes} 分鐘</i></small></a>`
+// 發布時間寫出日期，不只寫幾點，單獨看一塊磚也不會誤會
+const posted = (a) => `<time datetime="${a.date}T${a.time}+08:00">${md(a.date)} ${a.time}</time>`
+const tile = (a, root, cls = '') => `<a class="tile ${cls}" href="${root}${a.id}/"><b class="t">${heading(a.title)}</b><span class="sum">${esc(a.summary)}</span><small><span>${esc(a.from || '文章')}</span><i>${posted(a)}</i></small></a>`
 
 const sign = (s) => (!/[1-9]/.test(s) ? '' : /^\+/.test(s) ? 'up' : /^−/.test(s) ? 'down' : '')
 const tint = (html) => html.replace(/(?<![\d～~–])[+−]\d[\d,.]*%/g, (n) => `<span class="${sign(n)}">${n}</span>`)
@@ -82,13 +84,13 @@ ${others.length ? `<footer class="r-others">同一天：${others.map((r) => `<a 
 }
 
 // ── 文章 ─────────────────────────────────────────────
-export function articlePage({ title, heading: sub, date, minutes, video, note, url, html, toc, summary, older, newer }) {
+export function articlePage({ title, heading: sub, date, time, minutes, video, note, url, html, toc, summary, older, newer }) {
   const step = (a, label, mark) => (a ? `<a href="../${a.id}/" aria-label="${label}：${esc(a.title)}">${mark}</a>` : '<i></i>')
   const more = (a, label) => (a ? `<a href="../${a.id}/"><small>${label}</small>${esc(a.title)}</a>` : '')
   const head = `<header>
 <h1>${phrase(title)}</h1>
 ${sub && sub !== title ? `<p class="a-sub">${esc(sub)}</p>` : ''}
-<p class="a-meta">${date} · 約 ${minutes} 分鐘</p>
+<p class="a-meta"><time datetime="${date}T${time}+08:00">${date} ${time}</time> 發布 · 閱讀約 ${minutes} 分鐘</p>
 ${video ? `<${video.url ? `a href="${esc(video.url)}" target="_blank" rel="noopener noreferrer"` : 'div'} class="a-video"><small>▶ 原始影片${video.from.length ? `　${esc(video.from.join(' · '))}` : ''}</small>${esc(video.title)}</${video.url ? 'a' : 'div'}>` : ''}
 </header>
 `
@@ -140,17 +142,16 @@ export function homePage({ latest, days, articles = [] }) {
     shown.push({ date, items: articles.filter((a) => a.date === date) })
   }
   const [now, ...before] = shown
-  // 日期磚是全站最新的一天；當天還沒有文章時，文章磚各自標上自己的日期
+  // 日期磚是全站最新的一天；當天還沒有文章時，看文章磚自己的發布時間
   const today = [now?.date, ...CATEGORIES.map((c) => latest[c.id].date)].filter(Boolean).sort().at(-1)
-  const label = (a) => (now.date === today ? undefined : `${md(a.date)}　${esc(a.from || '文章')}`)
 
   const link = (id, date) => `<a href="r/${id}/${date}/" data-cat="${id}">${CAT[id].short}</a>`
   const when = (id) => `<span class="when"><time datetime="${latest[id].date}">${md(latest[id].date)}</time>${ago(latest[id].date)}</span>`
-  const wall = (items, extra, from = () => undefined) => {
+  const wall = (items, extra) => {
     let at = 0
     return rowsOf(items.length).flatMap((k, row) => (row % 2 ? [...SPANS[k]].reverse() : SPANS[k]).map((w) => {
       const i = at++
-      return tile(items[i], 'a/', `w${w} ${pair(i + extra, items.length + extra)}`, from(items[i]))
+      return tile(items[i], 'a/', `w${w} ${pair(i + extra, items.length + extra)}`)
     })).join('\n')
   }
   const older = ({ date, items }) => {
@@ -182,8 +183,8 @@ ${wall(items.slice(3), 4)}</section>`
 <section class="wall now">
 <h2 class="leaf">${stamp(today)}${ago(today)}</h2>
 ${idx('tw')}
-${now ? tile(now.items[0], 'a/', 'lead', label(now.items[0])) : ''}
-${now ? wall(now.items.slice(1), 0, label) : ''}
+${now ? tile(now.items[0], 'a/', 'lead') : ''}
+${now ? wall(now.items.slice(1), 0) : ''}
 ${report('tw')}
 ${idx('us')}
 ${report('us')}

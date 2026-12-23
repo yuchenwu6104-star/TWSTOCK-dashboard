@@ -62,7 +62,8 @@ export async function sync({ store = STORE, source = remote, since = SINCE } = {
 
 export const stored = (store = STORE) => readdirSync(store).filter((f) => f.endsWith('.json')).map((f) => JSON.parse(readFileSync(join(store, f), 'utf8')))
 
-const taipei = (iso) => new Date(Date.parse(iso) + 8 * 3600_000).toISOString().slice(0, 10)
+// 文章的日期與時間一律是 HackMD 的發布時間（publishedAt），換成台北時間
+const taipei = (iso) => new Date(Date.parse(iso) + 8 * 3600_000).toISOString()
 const plain = (s) => s.replace(/\[(.+)\]\(https?:[^)\s]*\)/g, '$1').replace(/[*_`\\]/g, '').trim()
 
 // HackMD 自動摘要有時把影片出處也抓進來，還帶著跳脫字元
@@ -108,7 +109,7 @@ export function build(notes = stored(), out = OUT) {
     const { body, ...rest } = parseNote(n.source)
     const title = n.title.trim()
     return {
-      id: n.shortId, date: taipei(n.publishedAt), summary: tidy(n.content), url: n.publishLink,
+      id: n.shortId, date: taipei(n.publishedAt).slice(0, 10), time: taipei(n.publishedAt).slice(11, 16), summary: tidy(n.content), url: n.publishLink,
       // 標題忘了改、還是檔名時，用內文的大標
       title: (/^\d{4}-\d\d-\d\d_\S+$/.test(title) && rest.heading) || title.replace(/^#+ /, ''),
       minutes: Math.max(1, Math.round(body.length / 500)), from: rest.video?.from[0] || '', ...rest, ...render(body, { article: true }),
@@ -119,7 +120,7 @@ export function build(notes = stored(), out = OUT) {
     writeFileSync(join(out, rel), text)
   }
   items.forEach((a, i) => write(`a/${a.id}/index.html`, articlePage({ ...a, newer: items[i - 1], older: items[i + 1] })))
-  const list = items.map(({ id, title, date, summary, minutes, from }) => ({ id, title, date, summary, minutes, from }))
+  const list = items.map(({ id, title, date, time, summary, from }) => ({ id, title, date, time, summary, from }))
   write('a/list.json', JSON.stringify(list)) // 產生首頁時讀這份
   write('a/index.html', articleIndex(list))
   writeHome(out, write)

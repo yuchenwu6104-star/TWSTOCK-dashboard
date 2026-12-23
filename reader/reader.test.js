@@ -361,9 +361,14 @@ it('文章同步：只收新發布的、單篇失敗不影響其他篇、按天�
   writeFileSync(join(dir, 'r/list.json'), JSON.stringify({ latest, days: { '2027-01-02': ['tw', 'us', 'flight'], '2026-12-31': ['tw'] } }))
   buildArticles(stored(store), dir)
   const home = readFileSync(join(dir, 'index.html'), 'utf8')
-  // 日期磚是最新的一天，文章比較舊時自己標日期
+  // 日期磚是最新的一天，每塊文章磚標 HackMD 的發布時間（台北時間）
   expect(home).toMatch(/<h2 class="leaf"><time datetime="2027-01-02">/)
-  expect(home).toContain('1/1　文章')
+  for (const html of [home, index]) {
+    expect(html).toContain('<time datetime="2027-01-01T09:00+08:00">1/1 09:00</time>')
+    expect(html).toContain('12/31 23:00</time>')
+    expect(html).not.toMatch(/\d+ 分鐘/)
+  }
+  expect(readFileSync(join(dir, 'a/c/index.html'), 'utf8')).toMatch(/2026-12-31 23:00<\/time> 發布 · 閱讀約 1 分鐘/)
   expect(home.match(/class="tile [^"]*" href="a\/[bcd]\/"/g)).toHaveLength(3)
   expect(home).toContain('<span class="up">+1.2%</span>')
   expect(home).toContain('href="r/tw/2026-12-31/"')
