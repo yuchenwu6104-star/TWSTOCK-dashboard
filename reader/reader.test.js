@@ -164,13 +164,36 @@ describe('四象限', () => {
   const row = (n, x) => `| ${n} | 股${n} | 電子零組件-其他 | ${x}× | ${x}× | +86 | +1.69 | +7.24 | 38.5 | 1,210 | 41.9 |\n`
   const table = (name, note) => `### ${name}\n\n${head}${row(1, 12)}${row(2, 6)}${row(3, 3)}\n> [!note] ${name}\n> ${note}\n\n`
   const shown = (t) => [...t.tHead.rows[0].cells].filter((c) => !/\b(?:m|l|x|go)\b/.test(c.className)).map((c) => c.textContent)
-  it('每張多帶一欄呼應備註，彼此不重複；放不下的接在小字', () => {
+  it('成交額固定一欄，呼應備註的欄位接在小字且彼此不重複', () => {
     const root = mount(table('📈 量增漲', '名次 136→50') + table('🔻 量增跌', '開 +0.76% 收 −1.51%') + table('📉 量縮跌', '族群欄為 PCB') + table('🔇 量縮漲', '鎖停'))
     const [a, b, c, d] = root.querySelectorAll('.tb')
-    expect(shown(a)).toContain('Δ名次')
-    expect(shown(b)).toContain('開盤%')
+    for (const t of [a, b, c, d]) expect(shown(t)).toEqual(['名稱', '量比（自身）', '收盤%', '成交(億)'])
+    expect(a.querySelector('small').textContent).toBe('1 · Δ名次 +86')
+    expect(b.querySelector('small').textContent).toBe('1 · 開盤% +1.69')
     expect(c.querySelector('small').textContent).toBe('1 · 電子零組件-其他')
-    expect(shown(d)).toContain('當沖%')
+    expect(d.querySelector('small').textContent).toBe('1 · 當沖% 41.9')
+  })
+  it('預設依成交額由大到小，點別欄再還原會回到這個順序', () => {
+    const line = (n, turnover, close) => `| ${n} | 股${n} | 甲 | 1→2 | ${close} | ${turnover} |\n`
+    const body = line(1, '38.5', '+3') + line(2, '1,210', '+1') + line(3, '—', '+4') + line(4, '96', '+2')
+    const root = mount(`### 📈 量增漲\n\n| 代碼 | 名稱 | 族群 | 名次 開→收 | 收盤% | 成交(億) |\n${'|--'.repeat(6)}|\n${body}`)
+    const t = root.querySelector('.tb')
+    const names = () => [...t.tBodies[0].rows].map((r) => r.cells[1].firstChild.textContent).join('')
+    const th = (name) => [...t.tHead.rows[0].cells].find((c) => c.textContent === name)
+    expect(names()).toBe('股2股4股1股3')
+    expect(th('成交(億)').getAttribute('aria-sort')).toBe('descending')
+    for (const want of ['股3股1股4股2', '股2股4股1股3', '股2股4股1股3']) {
+      th('收盤%').firstChild.click()
+      expect(names()).toBe(want)
+    }
+    expect(th('成交(億)').getAttribute('aria-sort')).toBe('descending')
+    th('成交(億)').firstChild.click()
+    expect(names()).toBe('股1股4股2股3')
+  })
+  it('象限標題底下的其他表不重排', () => {
+    const root = mount('### 量增跌\n\n| 時間 | 名次 | 累計成交(億) |\n|--|--|--|\n| 09:30 | 3 | 10 |\n| 10:00 | 2 | 20 |')
+    expect(root.querySelector('.tb tbody td').textContent).toBe('09:30')
+    expect(root.querySelector('[aria-sort=descending]')).toBeNull()
   })
   it('量比長條依倍數縮放，量縮時滿格為 1 倍', () => {
     const widths = (src) => [...mount(src).querySelectorAll('.bar')].map((x) => x.style.getPropertyValue('--w'))

@@ -1,5 +1,5 @@
 import MarkdownIt from 'markdown-it'
-import { columnKind, direction, isChange, isCodeHeader, isNameHeader, parse } from './client/values.js'
+import { columnKind, compare, direction, isChange, isCodeHeader, isNameHeader, parse } from './client/values.js'
 import { plan, quadrantRule } from './columns.js'
 import { isCrosswalk, crosswalk } from './crosswalk.js'
 import { tintMarks } from './dots.js'
@@ -110,9 +110,24 @@ function sectionOf(tokens, at) {
   return { heading: tokens[i + 1]?.content || '', note }
 }
 
+// 依某一欄由大到小重排資料列；同值維持原順序
+function sortRows(tokens, start, col, value) {
+  const { body } = readTable(tokens, start)
+  if (body.length < 2) return
+  const blocks = body.map((row) => {
+    const from = tokens.indexOf(row.cells[0].open) - 1
+    return { from, tokens: tokens.slice(from, tokens.indexOf(row.close) + 1), value: value(cellText(row.cells[col].inline)) }
+  })
+  const sorted = [...blocks].sort((a, b) => compare(a.value, b.value, -1)).flatMap((b) => b.tokens)
+  tokens.splice(blocks[0].from, sorted.length, ...sorted)
+}
+
 function layoutTable(tokens, start, { category, date, used }) {
+  const headers = readTable(tokens, start).head.cells.map((c) => cellText(c.inline))
+  const { heading, note } = sectionOf(tokens, start)
+  const quadrant = quadrantRule(heading, note, headers, used)
+  if (quadrant) sortRows(tokens, start, quadrant.sort, (t) => parse(t, date, headers[quadrant.sort]))
   const { head, body, end } = readTable(tokens, start)
-  const headers = head.cells.map((c) => cellText(c.inline))
   const texts = headers.map((_, c) => body.map((r) => cellText(r.cells[c].inline)))
   if (isCrosswalk(headers) && body.length) {
     const rows = body.map((r) => r.cells.map((c) => cellText(c.inline)))
@@ -121,9 +136,8 @@ function layoutTable(tokens, start, { category, date, used }) {
   }
   const parsed = headers.map((h, c) => texts[c].map((t) => parse(t, date, h)))
   const kinds = headers.map((h, c) => columnKind(h, parsed[c]))
-  const { heading, note } = sectionOf(tokens, start)
   const visual = rowVisual(headers, texts)
-  const { id, sub, tail, bars, cols, hidden } = plan(headers, texts, kinds, visual?.rule || quadrantRule(heading, note, headers, used), visual?.reserve)
+  const { id, sub, tail, bars, cols, hidden } = plan(headers, texts, kinds, visual?.rule || quadrant, visual?.reserve)
   // 倍數滿格至少代表 1 倍，量縮的表才看得出離常態多遠；金額類的幾欄共用同一把尺
   const size = (c, r) => (parsed[c][r].kind === 'num' ? Math.abs(parsed[c][r].value) : 0)
   const full = Math.max(bars.some((c) => /量比|相對市場/.test(headers[c])) ? 1 : 0, ...bars.flatMap((c) => body.map((_, r) => size(c, r))))
@@ -132,7 +146,7 @@ function layoutTable(tokens, start, { category, date, used }) {
     kinds[c] === 'num' ? 'num' : col.long ? 'long' : 'txt', col.wrap && 'wrap', col.level !== 's' && col.level, c === id && 'id',
   ].filter(Boolean).join(' '))
   head.cells.forEach(({ open, inline }, c) => {
-    open.attrs = [['class', cls[c]], ['aria-sort', 'none']]
+    open.attrs = [['class', cls[c]], ['aria-sort', c === quadrant?.sort ? 'descending' : 'none']]
     inline.children = [raw('<button type="button">'), ...softHead(inline.children), raw('</button>')]
   })
   body.forEach((row, r) => row.cells.forEach(({ open, inline }, c) => {
@@ -168,7 +182,8 @@ function layoutTable(tokens, start, { category, date, used }) {
     }
     if (c === id && sub >= 0 && texts[sub][r]) {
       const unit = tail < 0 ? '' : /[(（](.+)[)）]/.exec(headers[tail])?.[1] || ''
-      const more = tail < 0 || parsed[tail][r].kind === 'empty' ? '' : `<i> · ${esc(texts[tail][r])}${esc(unit)}</i>`
+      const name = tail < 0 || /^族群/.test(headers[tail]) ? '' : `${headers[tail].replace(/[(（].*/, '')} `
+      const more = tail < 0 || parsed[tail][r].kind === 'empty' ? '' : `<i> · ${esc(name + texts[tail][r])}${esc(unit)}</i>`
       inline.children.push(raw(`<small>${esc(texts[sub][r])}${more}</small>`))
     }
   }))

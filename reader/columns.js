@@ -54,22 +54,25 @@ export const SCORES = [
 ]
 const OTHER = 40
 
-// 四象限的四張表欄位相同，手機上各多帶一欄：先看當天備註提到什麼，沒提到就用預設，四張不重複
+// 四象限的四張表欄位相同，成交額固定有自己的一欄。手機上主體小字各多帶一項：先看當天備註提到什麼，沒提到就用預設，四張不重複
 const QUADRANTS = [['量增漲', /^Δ名次/], ['量增跌', /^開盤%/], ['量縮跌', /^族群$/], ['量縮漲', /^當沖%/]]
 const ECHOES = [
   [/名次|Δ/, /^Δ名次/], [/開 ?[+−-]?\d|開盤|開[高低]/, /^開盤%/], [/族群/, /^族群$/], [/當沖/, /^當沖%/], [/振幅/, /^振幅/], [/市值/, /^市值/],
 ]
 
+export const turnoverColumn = (headers) => headers.findIndex((h) => /^成交/.test(clean(h)))
+
+// sort = 預設由大到小排序的欄位
 // heading = 表格所屬標題，note = 該段備註，used = 這篇報告前面幾張已用掉的欄位
 export function quadrantRule(heading, note, headers, used) {
   const quadrant = QUADRANTS.find(([name]) => heading.includes(name))
-  if (!quadrant || !headers.some((h) => /^量比/.test(clean(h)))) return undefined
+  if (!quadrant || !isCodeHeader(headers[0]) || turnoverColumn(headers) < 0) return undefined
   const free = (re) => !used.has(String(re)) && headers.some((h) => re.test(clean(h)))
   const echoed = ECHOES.filter(([said, col]) => said.test(note) && free(col)).map(([, col]) => col)
   const isDefault = (re) => String(re) === String(quadrant[1])
   const extra = echoed.find(isDefault) || echoed[0] || (free(quadrant[1]) ? quadrant[1] : ECHOES.map(([, col]) => col).find(free))
   if (extra) used.add(String(extra))
-  return { lead: [/^量比/, /收盤%|漲跌/, extra, /^成交/].filter(Boolean), tail: [extra, /^成交/].filter(Boolean) }
+  return { lead: [/^量比/, /^收.*%/, /^成交/, extra].filter(Boolean), tail: [extra].filter(Boolean), sort: turnoverColumn(headers) }
 }
 
 // 倍數欄畫長條，一張表只畫一欄（優先畫手機上看得到的那欄）
