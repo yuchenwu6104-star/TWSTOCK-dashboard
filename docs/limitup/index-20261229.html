@@ -1,0 +1,2303 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>台股漲停股AI族群分類 2026/12/29 | 戰情儀表板</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --up: #ED4B9E;
+  --down: #31D0AA;
+  --teal: #1FC7D4;
+  --purple: #7645D9;
+  --bg: #F3EFFF;
+  --card: #FFFFFF;
+  --card-hover: #F6F1FF;
+  --border: #E7E3EB;
+  --text: #280D5F;
+  --muted: #7A6EAA;
+  --disabled: #B8ADD2;
+}
+body { background: linear-gradient(139.73deg, #E5FDFF 0%, #F3EFFF 100%); background-attachment: fixed; color: var(--text); font-family: 'Kanit', -apple-system, 'Noto Sans TC', 'Segoe UI', sans-serif; }
+.container { max-width: 1200px; margin: 0 auto; padding: 16px; }
+header { text-align: center; padding: 16px 0 12px; border-bottom: 1px solid var(--border); margin-bottom: 16px; position: relative; }
+header h1 { font-size: 22px; margin-bottom: 2px; }
+header h1 .rabbit { font-size: 26px; }
+header .subtitle { color: var(--muted); font-size: 13px; }
+header .cta-hint {
+  position: absolute; top: 16px; right: 20px;
+  background: #1FC7D4;
+  border: none; border-radius: 16px;
+  padding: 8px 12px; color: #fff; font-size: 11px; font-weight: 600;
+  cursor: pointer; min-width: 180px; text-align: center;
+  transition: all 0.2s; box-shadow: 0 2px 8px rgba(31,199,212,0.3);
+}
+header .cta-hint:hover {
+  background: #17b3bf;
+  transform: translateY(-1px); box-shadow: 0 4px 16px rgba(31,199,212,0.4);
+}
+.date-nav { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 8px; }
+.date-nav .nav-btn {
+  background: var(--card); border: 1px solid var(--border); color: var(--muted);
+  padding: 4px 10px; border-radius: 16px; cursor: pointer; font-size: 11px; transition: all 0.2s;
+}
+.date-nav .nav-btn:hover:not(:disabled) { background: var(--card-hover); color: var(--text); }
+.date-nav .nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.date-nav .date { color: var(--teal); font-size: 15px; font-weight: 600; min-width: 100px; }
+.section-title { font-size: 16px; margin: 16px 0 10px; padding-left: 8px; border-left: 3px solid var(--teal); color: var(--text); }
+.concept-section { margin-bottom: 32px; }
+.concept-title {
+  font-size: 14px; margin: 12px 0 8px; padding: 8px 12px;
+  background: var(--card); border-radius: 8px; border-left: 3px solid var(--teal);
+  display: flex; align-items: center; gap: 8px;
+  box-shadow: 0 1px 4px rgba(40,13,95,0.06);
+}
+.concept-title .icon { font-size: 16px; }
+.concept-title .count { color: var(--muted); font-size: 12px; margin-left: auto; }
+.concept-reason { color: var(--muted); font-size: 11px; margin: 0 12px 8px 12px; font-style: italic; }
+.stock-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+.stock-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; position: relative; transition: all 0.2s ease; box-shadow: 0 2px 8px rgba(40,13,95,0.06); }
+.stock-card .reason-tip {
+  display: none; position: absolute; left: 0; right: 0; bottom: 100%;
+  background: #FFFFFF; border: 1px solid var(--border); border-radius: 10px;
+  padding: 8px 10px; font-size: 12px; color: var(--text); line-height: 1.5;
+  z-index: 100; pointer-events: none; box-shadow: 0 4px 20px rgba(40,13,95,0.15);
+}
+.stock-card .reason-tip .tip-cta { color: var(--teal); font-size: 11px; margin-top: 4px; }
+.stock-card:hover .reason-tip { display: block; }
+.stock-card a { text-decoration: none; color: inherit; display: block; padding: 10px 12px; transition: all 0.2s ease; border-radius: 16px; }
+.stock-card a:hover { background: var(--card-hover); }
+.stock-header { display: flex; justify-content: space-between; align-items: center; }
+.stock-name { font-size: 14px; font-weight: 600; }
+.stock-code { color: var(--muted); font-size: 12px; margin-left: 6px; }
+.stock-price { text-align: right; }
+.stock-close { font-size: 14px; font-weight: 600; }
+.stock-change { font-size: 11px; margin-top: 1px; }
+.up { color: var(--up); }
+.down { color: var(--down); }
+.stock-meta { display: flex; justify-content: space-between; margin-top: 6px; font-size: 11px; color: var(--muted); }
+.badge { display: inline-block; padding: 2px 10px; border-radius: 4px; font-size: 11px; font-weight: 600; }
+.badge.up { background: rgba(237,75,158,0.12); color: var(--up); }
+
+/* Nav pills */
+nav.topnav {
+  background: #FFFFFF; border-bottom: 1px solid var(--border);
+  padding: 8px 12px; display: flex; align-items: center; justify-content: center;
+  gap: 8px; position: sticky; top: 0; z-index: 999;
+  box-shadow: 0 2px 8px rgba(40,13,95,0.06);
+}
+nav.topnav a.pill {
+  padding: 8px 20px; border-radius: 20px; font-size: 16px; font-weight: 600;
+  text-decoration: none; color: var(--muted); background: var(--card-hover); transition: all 0.2s;
+}
+nav.topnav a.pill.active { background: var(--teal); color: #fff; box-shadow: 0 2px 8px rgba(31,199,212,0.3); }
+nav.topnav a.pill:hover:not(.active) { color: var(--text); background: var(--border); }
+#stock-search {
+  width: 72px; padding: 5px 8px; border-radius: 16px;
+  border: 1px solid var(--teal); background: #FFFFFF;
+  color: var(--text); font-size: 16px; outline: none;
+}
+
+/* Tables */
+table { width: 100%; border-collapse: collapse; }
+th { text-align: right; padding: 3px 4px; font-size: 10px; color: var(--muted); border-bottom: 1px solid var(--border); white-space: nowrap; background: #EDE9FF; }
+th:first-child { text-align: left; }
+td { padding: 4px 4px; font-size: 11px; border-bottom: 1px solid var(--border); text-align: right; font-variant-numeric: tabular-nums; }
+td:first-child { text-align: left; font-size: 11px; white-space: nowrap; }
+tr:nth-child(even) { background: #F6F1FF; }
+tr:hover { background: var(--card-hover); }
+.net { font-weight: 600; }
+
+/* Disposal */
+.disp-stat { padding: 4px 14px; border-radius: 16px; font-size: 13px; font-weight: 600; display: inline-block; }
+.disp-stat.danger { background: rgba(237,75,158,0.12); color: var(--up); }
+.disp-stat.warn { background: rgba(241,196,15,0.15); color: #d68910; }
+.disp-stat.info { background: rgba(118,69,217,0.12); color: var(--purple); }
+.mkt { padding: 2px 6px; border-radius: 3px; font-size: 10px; font-weight: 600; }
+.mkt-twse { background: rgba(31,199,212,0.15); color: var(--teal); }
+.mkt-tpex { background: rgba(118,69,217,0.12); color: var(--purple); }
+.badge-danger { color: var(--up); font-weight: 700; }
+.badge-warn { color: #d68910; font-weight: 600; }
+.badge-info { color: var(--teal); }
+.threshold-cell { text-align: center; font-size: 12px; }
+.threshold-cell .progress { font-weight: 700; }
+.threshold-cell .gap { font-size: 10px; display: block; }
+.disposal-table { background: #FFFFFF; border-radius: 8px; overflow: hidden; border: 1px solid var(--border); }
+.disposal-table th { background: #EDE9FF; padding: 8px 10px; font-size: 11px; color: var(--purple); }
+.disposal-table td { padding: 6px 10px; font-size: 12px; border-bottom: 1px solid var(--border); }
+.disposal-table tr:nth-child(even) { background: #F6F1FF; }
+.disposal-table tr:hover { background: var(--card-hover); }
+
+/* Perf cards */
+.perf-grid, .perf-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; padding: 20px 0; }
+.perf-card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 24px;
+  padding: 20px 16px; text-align: center;
+  box-shadow: 0 4px 16px rgba(40,13,95,0.08);
+}
+.perf-card .ptitle, .perf-card .title { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+.perf-card .pvalue, .perf-card .value { font-size: 24px; font-weight: 800; }
+.perf-card .psub, .perf-card .sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+/* Condition cards */
+.cond-card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+  padding: 10px 14px; margin-bottom: 6px;
+  display: flex; gap: 10px; align-items: baseline;
+  box-shadow: 0 1px 4px rgba(40,13,95,0.05);
+}
+.cond-name { font-weight: 700; font-size: 13px; white-space: nowrap; }
+.cond-desc { font-size: 12px; color: var(--muted); }
+
+footer { text-align: center; padding: 32px 0 24px; color: var(--disabled); font-size: 12px; border-top: 1px solid var(--border); margin-top: 32px; background: rgba(255,255,255,0.6); }
+footer a { color: var(--teal); text-decoration: none; }
+
+/* Autocomplete search dropdown */
+.search-wrap { position: relative; display: flex; align-items: center; }
+#search-dropdown {
+  display: none; position: fixed; top: 42px;
+  background: #fff; border: 1px solid var(--border); border-radius: 10px;
+  max-height: 280px; overflow-y: auto; min-width: 180px;
+  box-shadow: 0 4px 20px rgba(40,13,95,0.15); z-index: 10001;
+}
+#search-dropdown .sd-item {
+  padding: 7px 12px; font-size: 12px; cursor: pointer;
+  border-bottom: 1px solid var(--border); display: flex; gap: 8px; align-items: center;
+}
+#search-dropdown .sd-item:last-child { border-bottom: none; }
+#search-dropdown .sd-item:hover { background: var(--card-hover); }
+#search-dropdown .sd-name { flex: 1; }
+#search-dropdown .sd-code { color: var(--muted); font-size: 11px; white-space: nowrap; }
+/* Back to top */
+#back-to-top {
+  position: fixed; bottom: 24px; right: 20px;
+  width: 40px; height: 40px; border-radius: 50%;
+  background: var(--teal); color: #fff; border: none;
+  font-size: 20px; line-height: 1; cursor: pointer; z-index: 9999;
+  display: none; align-items: center; justify-content: center;
+  box-shadow: 0 4px 16px rgba(31,199,212,0.4); transition: opacity 0.3s, transform 0.2s;
+}
+#back-to-top:hover { transform: translateY(-2px); }
+/* Concept collapse */
+.concept-section.collapsed .concept-reason,
+.concept-section.collapsed .stock-grid { display: none; }
+.concept-title { cursor: pointer; user-select: none; }
+.concept-title .chevron {
+  transition: transform 0.2s; font-size: 11px; color: var(--muted);
+  margin-left: 4px; display: inline-block; line-height: 1;
+}
+.concept-section.collapsed .concept-title .chevron { transform: rotate(-90deg); }
+.section-title-wrap { display: flex; align-items: center; justify-content: space-between; margin: 16px 0 10px; }
+.section-title-wrap .section-title { margin: 0; }
+.collapse-all-btn {
+  background: var(--card); border: 1px solid var(--border); color: var(--muted);
+  padding: 4px 10px; border-radius: 16px; cursor: pointer; font-size: 11px; transition: all 0.2s;
+}
+.collapse-all-btn:hover { background: var(--card-hover); color: var(--text); }
+@media (min-width: 1025px) {
+  .container { padding: 0 24px; }
+  header h1 { font-size: 28px; }
+  nav.topnav { padding: 6px 24px; }
+  .concept-title { max-width: 1200px; }
+}
+@media (max-width: 900px) { .stock-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; } .perf-grid, .perf-cards { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 700px) {
+  .container { padding: 6px; }
+  .stock-grid { grid-template-columns: repeat(2, 1fr); gap: 4px; }
+  header .cta-hint { position: static; margin: 8px auto 0; min-width: auto; width: fit-content; font-size: 10px; padding: 6px 10px; }
+  .date-nav .nav-btn { padding: 3px 8px; font-size: 10px; }
+  .date-nav .date { font-size: 13px; }
+  .perf-grid, .perf-cards { grid-template-columns: repeat(2, 1fr); }
+  nav.topnav { gap: 4px; padding: 6px 4px; }
+  nav.topnav a.pill { padding: 6px 12px; font-size: 14px; }
+  #stock-search { width: 58px; padding: 4px 6px; font-size: 14px; }
+  /* 個股頁 */
+  .stock-info-bar { flex-direction: column !important; text-align: center !important; gap: 8px !important; }
+  .stock-info-right { text-align: center !important; }
+  .inst-grid, .margin-grid { grid-template-columns: repeat(2, 1fr) !important; }
+  .broker-dual { flex-direction: column !important; gap: 8px !important; }
+  .broker-dual > div { min-width: 100% !important; }
+  /* 長條圖：手機保持左右排列，只縮矮 */
+  .bar-chart-inner { height: 300px !important; }
+}
+</style>
+</head>
+<body>
+<nav class="topnav">
+  <a href="../index.html" class="pill">‹ 報告</a>
+  <a href="index-20261229.html" class="pill active">漲停族群AI分類</a>
+  <a href="nextday-20261229.html" class="pill ">隔日表現</a>
+  <a href="stats.html" class="pill ">統計分析</a>
+  <div class="search-wrap">
+    <input id="stock-search" type="text" inputmode="decimal" placeholder="🔍股號" />
+    <div id="search-dropdown"></div>
+  </div>
+</nav>
+
+<div class="container">
+  
+  <header>
+    <div class="cta-hint" onclick="document.getElementById('stocks-section').scrollIntoView({behavior:'smooth',block:'start'})">
+      💡 點股票看分點明細
+    </div>
+    <h1><span class="rabbit">🐰</span> 漲停族群AI分類</h1>
+    <div class="subtitle">AI 分類族群 • 智能解析漲停原因 • 每日收盤自動更新</div>
+    <div class="date-nav">
+      
+      <button class="nav-btn" onclick="navigateDate('20261229', -1)">◀ 前一天</button>
+      
+      <div class="date">2026/12/29</div>
+      
+      <button class="nav-btn" disabled>後一天 ▶</button>
+      
+    </div>
+  </header>
+
+  <div class="content-wrapper">
+    <div class="section-title-wrap">
+      <div class="section-title" id="stocks-section">🔴 漲停 (86)</div>
+      <button class="collapse-all-btn" onclick="toggleAllConcepts(this)">全部收合</button>
+    </div>
+
+    
+    <div class="concept-section">
+      <div class="concept-title" onclick="toggleConcept(this)">
+        <span class="icon">💼</span>
+        <span>資訊服務</span>
+        <span class="count">13檔</span>
+        <span class="chevron">▼</span>
+      </div>
+      
+      <div class="concept-reason">資訊服務族群今日集體漲停，多屬中小型軟體、資安與系統整合概念股，族群內資金輪動明顯，呈現題材面帶動的族群性買盤。</div>
+      
+      <div class="stock-grid">
+        
+        <div class="stock-card" data-code="6614">
+          
+          <div class="reason-tip">資拓宏宇為資訊服務與系統整合業者，屬族群內中小型股，今日漲停推測受族群買盤帶動。<div class="tip-cta">點擊查看籌碼分析 ↓</div></div>
+          
+          <a href="stock/20261229/6614.html">
+            <div class="stock-header">
+              <div><span class="stock-name">資拓宏宇</span><span class="stock-code">6614</span></div>
+              <div class="stock-price">
+                <div class="stock-close up">$80.4</div>
+                <div class="stock-change up">+7.30 (9.99%)</div>
+              </div>
+            </div>
+            <div class="stock-meta">
+              <span>成交量 2,768張</span>
+              <span class="badge up">漲停</span>
+            </div>
+          </a>
+        </div>
+        
+        <div class="stock-card" data-code="6902">
+          
+          <div class="reason-tip">GOGOLOOK 主力為行動應用與數位服務相關業務，今日漲停推測受族群題材與短線資金推動。<div class="tip-cta">點擊查看籌碼分析 ↓</div></div>
+          
+          <a href="stock/20261229/6902.html">
+            <div class="stock-header">
+              <div><span class="stock-name">GOGOLOOK</span><span class="stock-code">6902</span></div>
+              <div class="stock-price">
+                <div class="stock-close up">$161.0</div>
+                <div class="stock-change up">+14.50 (9.90%)</div>
+              </div>
+            </div>
+            <div class="stock-meta">
+              <span>成交量 3,849張</span>
+              <span class="badge up">漲停</span>
+            </div>
+          </a>
+        </div>
+        
+        <div class="stock-card" data-code="7765">
+          
+          <div class="reason-tip">中華資安專注資訊安全服務與解決方案，為台股資安概念股代表之一，今日漲停推測受資安題材升溫帶動。<div class="tip-cta">點擊查看籌碼分析 ↓</div></div>
+          
+          <a href="stock/20261229/7765.html">
+            <div class="stock-header">
+              <div><span class="stock-name">中華資安</span><span class="stock-code">7765</span></div>
+              <div class="stock-price">
+                <div class="stock-close up">$707.0</div>
+                <div class="stock-change up">+64.00 (9.95%)</div>
+              </div>
+            </div>
+            <div class="stock-meta">
+              <span>成交量 14,649張</span>
+              <span class="badge up">漲停</span>
+            </div>
+          </a>
+        </div>
+        
+        <div class="stock-card" data-code="7823">
+          
+          <div class="reason-tip">奧義賽博為資安與數位鑑識相關業者，今日漲停推測受資安族群資金追捧影響。<div class="tip-cta">點擊查看籌碼分析 ↓</div></div>
+          
+          <a href="stock/20261229/7823.html">
+            <div class="stock-header">
+              <div><span class="stock-name">奧義賽博-KY創</span><span class="stock-code">7823</span></div>
+              <div class="stock-price">
+                <div class="stock-close up">$149.5</div>
+                <div class="stock-change up">+13.50 (9.93%)</div>
+              </div>
+            </div>
+            <div class="stock-meta">
+              <span>成交量 1,707張</span>
+              <span class="badge up">漲停</span>
+            </div>
+          </a>
+        </div>
+        
+        <div class="stock-card" data-code="8454">
+          
+          <div class="reason-tip">富邦媒為電視購物與數位通路相關業者，今日漲停推測與族群內資金輪動有關。<div class="tip-cta">點擊查看籌碼分析 ↓</div></div>
+          
+          <a href="stock/20261229/8454.html">
+            <div class="stock-header">
+              <div><span class="stock-name">富邦媒</span><span class="stock-code">8454</span></div>
+              <div class="stock-price">
+                <div class="stock-close up">$223.0</div>
+                <div class="stock-change up">+20.00 (9.85%)</div>
+              </div>
+            </div>
+            <div class="stock-meta">
+              <span>成交量 829張</span>
+              <span class="badge up">漲停</span>
+            </div>
+          </a>
+        </div>
+        
+        <div class="stock-card" data-code="6140">
+          
+          <div class="reason-tip">訊達屬資訊服務與軟體業者，今日漲停推測受族群買盤與題材延續帶動。<div class="tip-cta">點擊查看籌碼分析 ↓</div></div>
+          
+          <a href="stock/20261229/6140.html">
+            <div class="stock-header">
+              <div><span class="stock-name">訊達</span><span class="stock-code">6140</span></div>
+              <div class="stock-price">
+                <div class="stock-close up">$32.2</div>
+                <div class="stock-change up">+2.90 (9.90%)</div>
+              </div>
+            </div>
+            <div class="stock-meta">
+              <span>成交量 3,221張</span>
+              <span class="badge up">漲停</span>
+            </div>
+          </a>
+        </div>
+        
+        <div class="stock-card" data-code="6221">
+          
+          <div class="reason-tip">晉泰為資訊服務與系統整合業者，今日漲停推測受族群買氣帶動。<div class="tip-cta">點擊查看籌碼分析 ↓</div></div>
+          
+          <a href="stock/20261229/6221.html">
+            <div class="stock-header">
+              <div><span class="stock-name">晉泰</span><span class="stock-code">6221</span></div>
+              <div class="stock-price">
+                <div class="stock-close up">$42.2</div>
+                <div class="stock-change up">+3.80 (9.90%)</div>
+              </div>
+            </div>
+            <div class="stock-meta">
+              <span>成交量 6,272張</span>
+              <span class="badge up">漲停</span>
+            </div>
+          </a>
+        </div>
+        
+        <div class="stock-card" data-code="6590">
+          
+          <div class="reason-tip">普鴻為資訊服務相關業者，今日漲停推測與族群題材及短線資金推升有關。<div class="tip-cta">點擊查看籌碼分析 ↓</div></div>
+          
+          <a href="stock/20261229/6590.html">
+            <div class="stock-header">
+              <div><span class="stock-name">普鴻</span><span class="stock-code">6590</span></div>
+              <div class="stock-price">
+                <div class="stock-close up">$208.0</div>
+                <div class="stock-change up">+18.50 (9.76%)</div>
+              </div>
+            </div>
+            <div class="stock-meta">
+              <span>成交量 802張</span>
+              <span class="badge up">漲停</span>
+            </div>
+          </a>
+        </div>
+        
+        <div class="stock-card" data-code="6690">
+          
+          <div class="reason-tip">安碁資訊為資安服務與資訊安全業者，今日漲停推測受資安題材帶動。<div class="tip-cta">點擊查看籌碼分析 ↓</div></div>
+          
+          <a href="stock/20261229/6690.html">
+            <div class="stock-header">
+              <div><span class="stock-name">安碁資訊</span><span class="stock-code">6690</span></div>
+              <div class="stock-price">
+                <div class="stock-close up">$372.0</div>
+                <div class="stock-change up">+33.50 (9.90%)</div>
+              </div>
+            </div>
+            <div class="stock-meta">
+              <span>成交量 7,607張</span>
+              <span class="badge up">漲停</span>
+            </div>
+          </a>
+        </div>
+        
+        <div class="stock-card" data-code="7767">
+          
+          <div class="reason-tip">仁大資訊為資訊服務與系統整合業者，今日漲停推測受族群資金輪動影響。<div class="tip-cta">點擊查看籌碼分析 ↓</div></div>
+          
+          <a href="stock/20261229/7767.html">
+            <div class="stock-header">
+              <div><span class="stock-name">仁大資訊</span><span class="stock-code">7767</span></div>
+              <div class="stock-price">
+                <div class="stock-close up">$85.5</div>
+                <div class="stock-change up">+7.70 (9.90%)</div>
+              </div>
+            </div>
+            <div class="stock-meta">
+              <span>成交量 5,891張</span>
+              <span class="badge up">漲停</span>
+            </div>
+          </a>
+        </div>
+        
+        <div class="stock-card" data-code="8099">
+          
+          <div class="reason-tip">大世科主要從事資訊設備與系統服務相關業務，今日漲停推測與族群買盤有關。<div class="tip-cta">點擊查看籌碼分析 ↓</div></div>
+          
+          <a href="stock/20261229/8099.html">
+            <div class="stock-header">
+              <div><span class="stock-name">大世科</span><span class="stock-code">8099</span></div>
+              <div class="stock-price">
+                <div class="stock-close up">$195.5</div>
+                <div class="stock-change up">+17.50 (9.83%)</div>
+              </div>
+            </div>
+            <div class="stock-meta">
+              <span>成交量 5,315張</span>
+              <span class="badge up">漲停</span>
+            </div>
+          </a>
+        </div>
+        
+        <div class="stock-card" data-code="8272">
+          
+          <div class="reason-tip">全景軟體為軟體與資訊服務業者，今日漲停推測受族群題材與資金追捧推動。<div class="tip-cta">點擊查看籌碼分析 ↓</div></div>
+          
+          <a href="stock/20261229/8272.html">
+            <div class="stock-header">
+              <div><span class="stock-name">全景軟體</span><span class="stock-code">8272</span></div>
+              <div class="stock-price">
+                <div class="stock-close up">$228.0</div>
+                <div class="stock-change up">+20.50 (9.88%)</div>
+              </div>
+            </div>
+            <div class="stock-meta">
+              <span>成交量 2,381張</span>
+              <span class="badge up">漲停</span>
+            </div>
+          </a>
+        </div>
+        
+        <div class="stock-card" data-code="8416">
+          
+          <div class="reason-tip">實威為系統整合與資訊服務業者，今日漲停推測受族群買盤帶動。<div class="tip-cta">點擊查看籌碼分析 ↓</div></div>
+          
+          <a href="stock/20261229/8416.html">
+            <div class="stock-header">
+              <div><span class="stock-name">實威</span><span class="stock-code">8416</span></div>
+              <div class="stock-price">
+                <div class="stock-close up">$187.0</div>
+                <div class="stock-change up">+17.00 (10.00%)</div>
+              </div>
+            </div>
+            <div class="stock-meta">
+              <span>成交量 108張</span>
+              <span class="badge up">漲停</span>
+            </div>
+          </a>
+        </div>
+        
+      </div>
+    </div>
+    
+    <div class="concept-section">
+      <div class="concept-title" onclick="toggleConcept(this)">
+        <span class="icon">🖥️</span>
+        <span>AI伺服器／零組件</span>
+        <span class="count">9檔</span>
+        <span class="chevron">▼</span>
+      </div>
+      
+      <div class="concept-reason">AI伺服器與零組件族群同步強勢，多檔股票一併漲停，顯示資金集中追逐AI基礎建設相關題材。</div>
+      
+      <div class="stock-grid">
+        
+        <div class="stock-card" data-code="2059">
+          
+          <div class="reason-tip">川湖為伺服器滑軌與機構件供應商，是AI伺服器機櫃組裝的關鍵零組件，族群買盤帶動股價漲停，推測與AI伺服器出貨預期升溫有關。<div class="tip-cta">點擊查看籌碼分析 ↓</div></div>
+          
+          <a href="stock/20261229/2059.html">
+            <div class="stock-header">
+              <div><span class="stock-name">川湖</span><span class="stock-code">2059</span></div>
+              <div class="stock-price">
+                <div class="stock-close up">$6455.0</div>
+                <div class="stock-change up">+585.00 (9.97%)</div>
+              </div>
+            </div>
+            <div class="stock-meta">
+              <span>成交量 311張</span>
+              <span class="badge up">漲停</span>
+            </div>
+          </a>
+        </div>
+        
+        <div class="stock-card" data-code="6743">
+          
+          <div class="reason-tip">安普新為連接器與線材相關廠商，供應AI伺服器高速傳輸零組件，隨族群資金追捧而漲停，推測反映市場對AI伺服器需求的追價情緒。<div class="tip-cta">點擊查看籌碼分析 ↓</div></div>
+          
+          <a href="stock/20261229/6743.html">
+            <div class="stock-header">
+              <div><span class="stock-name">安普新</span><span class="stock-code">6743</span></div>
+              <div class="stock-price">
+                <div class="stock-close up">$36.0</div>
+                <div class="stock-change up">+3.25 (9.92%)</div>
+              </div>
+            </div>
+            <div class="stock-meta">
+              <span>成交量 1,352張</span>
+              <span class="badge up">漲停</span>
+            </div>
+          </a>
+        </div>
+        
+        <div class="stock-card" data-code="6805">
+          
+          <div class="reason-tip">富世達專注於伺服器機構與精密組件，屬AI伺服器供應鏈，股價漲停推測與族群題材發酵及資金集中有關。<div class="tip-cta">點擊查看籌碼分析 ↓</div></div>
+          
+          <a href="stock/20261229/6805.html">
+            <div class="stock-header">
+              <div><span class="stock-name">富世達</span><span class="stock-code">6805</span></div>
+              <div class="stock-price">
+                <div class="stock-close up">$1335.0</div>
+                <div class="stock-change up">+120.00 (9.88%)</div>
+              </div>
+            </div>
+            <div class="stock-meta">
+              <span>成交量 1,557張</span>
+              <span class="badge up">漲停</span>
+            </div>
+          </a>
+        </div>
+        
+        <div class="stock-card" data-code="3323">
+          
+          <div class="reason-tip">加百裕為伺服器相關零組件廠，位於AI伺服器供應鏈，漲停推測受族群同步走強帶動。<div class="tip-cta">點擊查看籌碼分析 ↓</div></div>
+          
+          <a href="stock/20261229/3323.html">
+            <div class="stock-header">
+              <div><span class="stock-name">加百裕</span><span class="stock-code">3323</span></div>
+              <div class="stock-price">
+                <div class="stock-close up">$23.15</div>
+                <div class="stock-change up">+2.10 (9.98%)</div>
+              </div>
+            </div>
+            <div class="stock-meta">
+              <span>成交量 544張</span>
+              <span class="badge up">漲停</span>
+            </div>
+          </a>
+        </div>
+        
+        <div class="stock-card" data-code="3324">
+          
+          <div class="reason-tip">雙鴻為散熱模組廠商，是AI伺服器散熱需求的主要受惠者之一，漲停推測與散熱題材受市場關注有關。<div class="tip-cta">點擊查看籌碼分析 ↓</div></div>
+          
+          <a href="stock/20261229/3324.html">
+            <div class="stock-header">
+              <div><span class="stock-name">雙鴻</span><span class="stock-code">3324</span></div>
+              <div class="stock-price">
+                <div class="stock-close up">$880.0</div>
+                <div class="stock-change up">+80.00 (10.00%)</div>
+              </div>
+            </div>
+            <div class="stock-meta">
+              <span>成交量 5,703張</span>
+              <span class="badge up">漲停</span>
+            </div>
+          </a>
+        </div>
+        
+        <div class="stock-card" data-code="3693">
+          
+          <div class="reason-tip">營邦為伺服器相關板卡與模組廠，供應AI伺服器產品，漲停推測與族群資金輪動及需求預期升溫相關。<div class="tip-cta">點擊查看籌碼分析 ↓</div></div>
+          
+          <a href="stock/20261229/3693.html">
+            <div class="stock-header">
+              <div><span class="stock-name">營邦</span><span class="stock-code">3693</span></div>
+              <div class="stock-price">
+                <div class="stock-close up">$496.5</div>
+                <div class="stock-change up">+45.00 (9.97%)</div>
+              </div>
+            </div>
+            <div class="stock-meta">
+              <span>成交量 822張</span>
+              <span class="badge up">漲停</span>
+            </div>
+          </a>
+        </div>
+        
+        <div class="stock-card" data-code="5355">
+          
+          <div class="reason-tip">佳總為電源與伺服器相關零組件廠，屬AI伺服器供應鏈，漲停推測反映族群買盤推升而股價強勢。<div class="tip-cta">點擊查看籌碼分析 ↓</div></div>
+          
+          <a href="stock/20261229/5355.html">
+            <div class="stock-header">
+              <div><span class="stock-name">佳總</span><span class="stock-code">5355</span></div>
+              <div class="stock-price">
+                <div class="stock-close up">$12.5</div>
+                <div class="stock-change up">+1.10 (9.65%)</div>
+              </div>
+            </div>
+            <div class="stock-meta">
+              <span>成交量 155張</span>
+              <span class="badge up">漲停</span>
+            </div>
+          </a>
+        </div>
+        
+        <div class="stock-card" data-code="5464">
+          
+          <div class="reason-tip">霖宏為伺服器與資料中心相關零組件廠，位於AI基礎建設供應鏈，漲停推測與族群題材帶動有關。<div class="tip-cta">點擊查看籌碼分析 ↓</div></div>
+          
+          <a href="stock/20261229/5464.html">
+            <div class="stock-header">
+              <div><span class="stock-name">霖宏</span><span class="stock-code">5464</span></div>
+              <div class="stock-price">
+                <div class="stock-close up">$26.0</div>
+                <div class="stock-change up">+2.35 (9.94%)</div>
+              </div>
+            </div>
+            <div class="stock-meta">
+              <span>成交量 333張</span>
+              <span class="badge up">漲停</span>
+            </div>
+          </a>
+        </div>
+        
+        <div class="stock-card" data-code="5490">
+          
+          <div class="reason-tip">同亨為伺服器零組件與精密加工廠商，屬AI伺服器供應鏈，漲停推測受族群同步上攻影響。<div class="tip-cta">點擊查看籌碼分析 ↓</div></div>
+          
+          <a href="stock/20261229/5490.html">
+            <div class="stock-header">
+              <div><span class="stock-name">同亨</span><span class="stock-code">5490</span></div>
+              <div class="stock-price">
+                <div class="stock-close up">$51.9</div>
+                <div class="stock-change up">+4.70 (9.96%)</div>
+              </div>
+            </div>
+            <div class="stock-meta">
+              <span>成交量 10,535張</span>
+              <span class="badge up">漲停</span>
+            </div>
+          </a>
+        </div>
+        
+      </div>
+    </div>
+    
+    <div class="concept-section">
+      <div class="concept-title" onclick="toggleConcept(this)">
+        <span class="icon">🌐</span>
+        <span>網通</span>
+        <span class="count">7檔</span>
+        <span class="chevron">▼</span>
+      </div>
+      
+      <div class="concept-reason">網通族群同日齊漲停，多為網通設備、光通訊與被動元件相關個股，族群性資金輪動推升整體股價，推測與近期 AI 資料中心與網路基礎建設題材升溫有關。</div>
+      
+      <div class="stock-grid">
+        
+        <div class="stock-card" data-code="2321">
+          
+          <div class="reason-tip">東訊為電話交換與網通設備廠，屬網通供應鏈。今日漲停推測隨族群同步走強，受網通題材資金帶動。<div class="tip-cta">點擊查看籌碼分析 ↓</div></div>
+          
+          <a href="stock/20261229/2321.html">
+            <div class="stock-header">
+              <div><span class="stock-name">東訊</span><span class="stock-code">2321</span></div>
+              <div class="stock-price">
+                <div class="stock-close up">$36.45</div>
+                <div class="stock-change up">+3.30 (9.95%)</div>
+              </div>
+            </div>
+            <div class="stock-meta">
+              <span>成交量 26張</span>
+              <span class="badge up">漲停</span>
+            </div>
+          </a>
+        </div>
+        
+        <div class="stock-card" data-code="2424">
+          
+          <div class="reason-tip">隴華為網通與通訊零組件相關業者。今日漲停推測為族群共振帶動，跟隨網通題材買盤走強。<div class="tip-cta">點擊查看籌碼分析 ↓</div></div>
+          
+          <a href="stock/20261229/2424.html">
+            <div class="stock-header">
+              <div><span class="stock-name">隴華</span><span class="stock-code">2424</span></div>
+              <div class="stock-price">
+                <div class="stock-close up">$10.15</div>
+                <div class="stock-change up">+0.85 (9.14%)</div>
+              </div>
+            </div>
+            <div class="stock-meta">
+              <span>成交量 22張</span>
+              <span class="badge up">漲停</span>
+            </div>
+          </a>
+        </div>
+        
+        <div class="stock-card" data-code="2455">
+          
+          <div class="reason-tip">全新為光通訊與網通元件供應商，居光模組與寬頻相關供應鏈位置。今日漲停推測受 AI 網路與光通訊題材推動。<div class="tip-cta">點擊查看籌碼分析 ↓</div></div>
+          
+          <a href="stock/20261229/2455.html">
+            <div class="stock-header">
+              <div><span class="stock-name">全新</span><span class="stock-code">2455</span></div>
+              <div class="stock-price">
+                <div class="stock-close up">$284.0</div>
+                <div class="stock-change up">+25.50 (9.86%)</div>
+              </div>
+            </div>
+            <div class="stock-meta">
+              <span>成交量 8,144張</span>
+              <span class="badge up">漲停</span>
+            </div>
+          </a>
+        </div>
+        
+        <div class="stock-card" data-code="4977">
+          
+          <div class="reason-tip">眾達-KY 為光纖與網通連接器相關廠商，屬網通零組件供應鏈。今日漲停推測為族群同步上攻，帶動本股資金追價。<div class="tip-cta">點擊查看籌碼分析 ↓</div></div>
+          
+          <a href="stock/20261229/4977.html">
+            <div class="stock-header">
+              <div><span class="stock-name">眾達-KY</span><span class="stock-code">4977</span></div>
+              <div class="stock-price">
+                <div class="stock-close up">$141.5</div>
+                <div class="stock-change up">+12.50 (9.69%)</div>
+              </div>
+            </div>
+            <div class="stock-meta">
+              <span>成交量 6,046張</span>
+              <span class="badge up">漲停</span>
+            </div>
+          </a>
+        </div>
+        
+        <div class="stock-card" data-code="3163">
+          
+          <div class="reason-tip">波若威為光通訊被動元件廠，主力產品位於光網路傳輸供應鏈。今日漲停推測受光通訊題材與資料中心需求預期帶動。<div class="tip-cta">點擊查看籌碼分析 ↓</div></div>
+          
+          <a href="stock/20261229/3163.html">
+            <div class="stock-header">
+              <div><span class="stock-name">波若威</span><span class="stock-code">3163</span></div>
+              <div class="stock-price">
+                <div class="stock-close up">$355.0</div>
+                <div class="stock-change up">+32.00 (9.91%)</div>
+              </div>
+            </div>
+            <div class="stock-meta">
+              <span>成交量 4,379張</span>
+              <span class="badge up">漲停</span>
+            </div>
+          </a>
+        </div>
+        
+        <div class="stock-card" data-code="4908">
+          
+          <div class="reason-tip">前鼎為網通與通訊設備零組件廠商。今日漲停推測為族群輪動，資金集中於網通概念股。<div class="tip-cta">點擊查看籌碼分析 ↓</div></div>
+          
+          <a href="stock/20261229/4908.html">
+            <div class="stock-header">
+              <div><span class="stock-name">前鼎</span><span class="stock-code">4908</span></div>
+              <div class="stock-price">
+                <div class="stock-close up">$131.0</div>
+                <div class="stock-change up">+11.50 (9.62%)</div>
+              </div>
+            </div>
+            <div class="stock-meta">
+              <span>成交量 1,004張</span>
+              <span class="badge up">漲停</span>
+            </div>
+          </a>
+        </div>
+        
+        <div class="stock-card" data-code="8089">
+          
+          <div class="reason-tip">康全電訊為通訊連接器與網通配件廠商。今日漲停推測隨網通族群齊漲，屬跟漲性質的買盤推升。<div class="tip-cta">點擊查看籌碼分析 ↓</div></div>
+          
+          <a href="stock/20261229/8089.html">
+            <div class="stock-header">
+              <div><span class="stock-name">康全電訊</span><span class="stock-code">8089</span></div>
+              <div class="stock-price">
+                <div class="stock-close up">$23.4</div>
+                <div class="stock-change up">+2.10 (9.86%)</div>
+              </div>
+            </div>
+            <div class="stock-meta">
+              <span>成交量 685張</span>
+              <span class="badge up">漲停</span>
+            </div>
+          </a>
+        </div>
+        
+      </div>
+    </div>
+    
+    <div class="concept-section">
+      <div class="concept-title" onclick="toggleConcept(this)">
+        <span class="icon">💻</span>
+        <span>電腦及週邊</span>
+        <span class="count">6檔</span>
+        <span class="chevron">▼</span>
+      </div>
+      
+      <div class="concept-reason">電腦及週邊族群本日出現6檔漲停，多為PC周邊、工控與電腦相關中小型股，族群屬性偏向資金輪動與題材股走強，推測與AI伺服器、邊緣運算及工業電腦相關需求有關。</div>
+      
+      <div class="stock-grid">
+        
+        <div class="stock-card" data-code="2380">
+          
+          <div class="reason-tip">虹光為掃描器與影像週邊設備大廠，產品線涵蓋文件掃描與商用影像設備。今日漲停推測受惠於族群資金輪動與辦公週邊相關題材買盤推升。<div class="tip-cta">點擊查看籌碼分析 ↓</div></div>
+          
+          <a href="stock/20261229/2380.html">
+            <div class="stock-header">
+              <div><span class="stock-name">虹光</span><span class="stock-code">2380</span></div>
+              <div class="stock-price">
+                <div class="stock-close up">$13.45</div>
+                <div class="stock-change up">+1.20 (9.80%)</div>
+              </div>
+            </div>
+            <div class="stock-meta">
+              <span>成交量 570張</span>
+              <span class="badge up">漲停</span>
+            </div>
+          </a>
+        </div>
+        
+        <div class="stock-card" data-code="5258">
+          
+          <div class="reason-tip">虹堡主要從事電腦周邊與相關零組件業務。今日漲停推測為族群同步走強，帶動低價位中小型股的追價買盤。<div class="tip-cta">點擊查看籌碼分析 ↓</div></div>
+          
+          <a href="stock/20261229/5258.html">
+            <div class="stock-header">
+              <div><span class="stock-name">虹堡</span><span class="stock-code">5258</span></div>
+              <div class="stock-price">
+                <div class="stock-close up">$56.3</div>
+                <div class="stock-change up">+5.10 (9.96%)</div>
+              </div>
+            </div>
+            <div class="stock-meta">
+              <span>成交量 1,665張</span>
+              <span class="badge up">漲停</span>
+            </div>
+          </a>
+        </div>
+        
+        <div class="stock-card" data-code="6166">
+          
+          <div class="reason-tip">凌華為工業電腦與嵌入式運算平台供應商，產品應用於工控、測試量測與邊緣運算。今日漲停推測與邊緣AI與工控題材升溫有關。<div class="tip-cta">點擊查看籌碼分析 ↓</div></div>
+          
+          <a href="stock/20261229/6166.html">
+            <div class="stock-header">
+              <div><span class="stock-name">凌華</span><span class="stock-code">6166</span></div>
+              <div class="stock-price">
+                <div class="stock-close up">$140.5</div>
+                <div class="stock-change up">+12.50 (9.77%)</div>
+              </div>
+            </div>
+            <div class="stock-meta">
+              <span>成交量 7,823張</span>
+              <span class="badge up">漲停</span>
+            </div>
+          </a>
+        </div>
+        
+        <div class="stock-card" data-code="1569">
+          
+          <div class="reason-tip">濱川為電腦機殼、散熱與電腦週邊相關業者。今日漲停推測受惠於伺服器與電腦週邊散熱題材帶動的族群買盤。<div class="tip-cta">點擊查看籌碼分析 ↓</div></div>
+          
+          <a href="stock/20261229/1569.html">
+            <div class="stock-header">
+              <div><span class="stock-name">濱川</span><span class="stock-code">1569</span></div>
+              <div class="stock-price">
+                <div class="stock-close up">$65.5</div>
+                <div class="stock-change up">+5.90 (9.90%)</div>
+              </div>
+            </div>
+            <div class="stock-meta">
+              <span>成交量 1,836張</span>
+              <span class="badge up">漲停</span>
+            </div>
+          </a>
+        </div>
+        
+        <div class="stock-card" data-code="4924">
+          
+          <div class="reason-tip">欣厚-KY為電腦週邊與相關精密零組件業者。今日漲停推測為族群資金輪動下的短線買盤集中所致。<div class="tip-cta">點擊查看籌碼分析 ↓</div></div>
+          
+          <a href="stock/20261229/4924.html">
+            <div class="stock-header">
+              <div><span class="stock-name">欣厚-KY</span><span class="stock-code">4924</span></div>
+              <div class="stock-price">
+                <div class="stock-close up">$16.95</div>
+                <div class="stock-change up">+1.50 (9.71%)</div>
+              </div>
+            </div>
+            <div class="stock-meta">
+              <span>成交量 242張</span>
+              <span class="badge up">漲停</span>
+            </div>
+          </a>
+        </div>
+        
+        <div class="stock-card" data-code="4931">
+          
+          <div class="reason-tip">新盛力為電腦與工業電腦相關零組件供應商，屬高價位族群指標之一。今日漲停推測與族群題材升溫及資金追捧有關。<div class="tip-cta">點擊查看籌碼分析 ↓</div></div>
+          
+          <a href="stock/20261229/4931.html">
+            <div class="stock-header">
+              <div><span class="stock-name">新盛力</span><span class="stock-code">4931</span></div>
+              <div class="stock-price">
+                <div class="stock-close up">$146.0</div>
+                <div class="stock-change up">+13.00 (9.77%)</div>
+              </div>
+            </div>
+            <div class="stock-meta">
+              <span>成交量 3,027張</span>
+              <span class="badge up">漲停</span>
+            </div>
+          </a>
+        </div>
+        
+      </div>
+    </div>
+    
+    <div class="concept-section">
+      <div class="concept-title" onclick="toggleConcept(this)">
+        <span class="icon">⚙️</span>
+        <span>半導體設備／材料</span>
+        <span class="count">6檔</span>
+        <span class="chevron">▼</span>
+      </div>
+      
+      <div class="concept-reason">半導體設備／材料族群今日集體漲停，6 檔股票涵蓋矽晶圓、化合物半導體基板、特殊材料與功率元件等環節，族群性買盤推升，推測與半導體供應鏈景氣回溫、資金輪動至上游材料有關。</div>
+      
+      <div class="stock-grid">
+        
+        <div class="stock-card" data-code="3016">
+          
+          <div class="reason-tip">嘉晶為磊晶片廠，主要供應功率元件與化合物半導體所需磊晶晶圓，屬半導體上游材料。今日隨族群同步漲停，推測受惠於功率半導體與化合物半導體材料需求預期升溫的族群買盤。<div class="tip-cta">點擊查看籌碼分析 ↓</div></div>
+          
+          <a href="stock/20261229/3016.html">
+            <div class="stock-header">
+              <div><span class="stock-name">嘉晶</span><span class="stock-code">3016</span></div>
+              <div class="stock-price">
+                <div class="stock-close up">$78.4</div>
+                <div class="stock-change up">+7.10 (9.96%)</div>
+              </div>
+            </div>
+            <div class="stock-meta">
+              <span>成交量 8,718張</span>
+              <span class="badge up">漲停</span>
+            </div>
+          </a>
+        </div>
+        
+        <div class="stock-card" data-code="3532">
+          
+          <div class="reason-tip">台勝科為矽晶圓廠，產品供應半導體晶圓代工與記憶體等應用，屬半導體基礎材料。今日漲停，推測受矽晶圓報價與供需面改善預期帶動，並帶動族群買盤。<div class="tip-cta">點擊查看籌碼分析 ↓</div></div>
+          
+          <a href="stock/20261229/3532.html">
+            <div class="stock-header">
+              <div><span class="stock-name">台勝科</span><span class="stock-code">3532</span></div>
+              <div class="stock-price">
+                <div class="stock-close up">$202.0</div>
+                <div class="stock-change up">+18.00 (9.78%)</div>
+              </div>
+            </div>
+            <div class="stock-meta">
+              <span>成交量 2,033張</span>
+              <span class="badge up">漲停</span>
+            </div>
+          </a>
+        </div>
+        
+        <div class="stock-card" data-code="4971">
+          
+          <div class="reason-tip">IET-KY 為半導體與光電相關材料及元件供應商，在半導體設備與材料供應鏈中具一定地位。今日漲停，推測為族群資金輪動下的追價買盤，並反映市場對先進製程材料需求的樂觀預期。<div class="tip-cta">點擊查看籌碼分析 ↓</div></div>
+          
+          <a href="stock/20261229/4971.html">
+            <div class="stock-header">
+              <div><span class="stock-name">IET-KY</span><span class="stock-code">4971</span></div>
+              <div class="stock-price">
+                <div class="stock-close up">$276.5</div>
+                <div class="stock-change up">+25.00 (9.94%)</div>
+              </div>
+            </div>
+            <div class="stock-meta">
+              <span>成交量 711張</span>
+              <span class="badge up">漲停</span>
+            </div>
+          </a>
+        </div>
+        
+        <div class="stock-card" data-code="4991">
+          
+          <div class="reason-tip">環宇-KY 為半導體設備與材料相關的特殊氣體與設備供應商，屬晶圓廠製程的上游支援環節。今日漲停，推測受半導體設備與材料族群整體買氣帶動。<div class="tip-cta">點擊查看籌碼分析 ↓</div></div>
+          
+          <a href="stock/20261229/4991.html">
+            <div class="stock-header">
+              <div><span class="stock-name">環宇-KY</span><span class="stock-code">4991</span></div>
+              <div class="stock-price">
+                <div class="stock-close up">$227.0</div>
+                <div class="stock-change up">+20.50 (9.93%)</div>
+              </div>
+            </div>
+            <div class="stock-meta">
+              <span>成交量 1,816張</span>
+              <span class="badge up">漲停</span>
+            </div>
+          </a>
+        </div>
+        
+        <div class="stock-card" data-code="5483">
+          
+          <div class="reason-tip">中美晶為矽晶圓及太陽能材料供應商，產品涵蓋半導體與功率元件用晶圓，是全球主要矽晶圓廠之一。今日漲停，推測受矽晶圓需求回溫與族群資金輪動帶動。<div class="tip-cta">點擊查看籌碼分析 ↓</div></div>
+          
+          <a href="stock/20261229/5483.html">
+            <div class="stock-header">
+              <div><span class="stock-name">中美晶</span><span class="stock-code">5483</span></div>
+              <div class="stock-price">
+                <div class="stock-close up">$163.0</div>
+                <div class="stock-change up">+14.50 (9.76%)</div>
+              </div>
+            </div>
+            <div class="stock-meta">
+              <span>成交量 14,225張</span>
+              <span class="badge up">漲停</span>
+            </div>
+          </a>
+        </div>
+        
+        <div class="stock-card" data-code="6182">
+          
+          <div class="reason-tip">合晶為半導體磊晶矽晶圓及功率元件相關材料供應商，位於功率半導體供應鏈上游。今日漲停，推測受功率半導體材料需求預期升溫及族群買盤推動。<div class="tip-cta">點擊查看籌碼分析 ↓</div></div>
+          
+          <a href="stock/20261229/6182.html">
+            <div class="stock-header">
+              <div><span class="stock-name">合晶</span><span class="stock-code">6182</span></div>
+              <div class="stock-price">
+                <div class="stock-close up">$60.8</div>
+                <div class="stock-change up">+5.50 (9.95%)</div>
+              </div>
+            </div>
+            <div class="stock-meta">
+              <span>成交量 5,683張</span>
+              <span class="badge up">漲停</span>
+            </div>
+          </a>
+        </div>
+        
+      </div>
+    </div>
+    
+    <div class="concept-section">
+      <div class="concept-title" onclick="toggleConcept(this)">
+        <span class="icon">⚙️</span>
+        <span>電機機械</span>
+        <span class="count">5檔</span>
+        <span class="chevron">▼</span>
+      </div>
+      
+      <div class="concept-reason">電機機械族群今日集體漲停，屬於同一族群內的資金聚集表態。此類族群同步強勢通常反映產業面或題材面的正向預期，帶動成交量放大與追價買盤。</div>
+      
+      <div class="stock-grid">
+        
+        <div class="stock-card" data-code="1519">
+          
+          <div class="reason-tip">華城為台灣重電與電動車驅動相關設備的代表廠商，產品涵蓋變壓器、輸配電及儲能相關領域，屬於電力基礎設施供應鏈。今日漲停推測受惠於族群資金輪動與重電題材買盤帶動。<div class="tip-cta">點擊查看籌碼分析 ↓</div></div>
+          
+          <a href="stock/20261229/1519.html">
+            <div class="stock-header">
+              <div><span class="stock-name">華城</span><span class="stock-code">1519</span></div>
+              <div class="stock-price">
+                <div class="stock-close up">$671.0</div>
+                <div class="stock-change up">+61.00 (10.00%)</div>
+              </div>
+            </div>
+            <div class="stock-meta">
+              <span>成交量 4,545張</span>
+              <span class="badge up">漲停</span>
+            </div>
+          </a>
+        </div>
+        
+        <div class="stock-card" data-code="6558">
+          
+          <div class="reason-tip">興能高主要生產工業電源與電機相關零組件，在電機機械族群中屬於中小型標的。今日漲停推測為族群同步走強，帶動短線資金跟進。<div class="tip-cta">點擊查看籌碼分析 ↓</div></div>
+          
+          <a href="stock/20261229/6558.html">
+            <div class="stock-header">
+              <div><span class="stock-name">興能高</span><span class="stock-code">6558</span></div>
+              <div class="stock-price">
+                <div class="stock-close up">$18.45</div>
+                <div class="stock-change up">+1.65 (9.82%)</div>
+              </div>
+            </div>
+            <div class="stock-meta">
+              <span>成交量 403張</span>
+              <span class="badge up">漲停</span>
+            </div>
+          </a>
+        </div>
+        
+        <div class="stock-card" data-code="8996">
+          
+          <div class="reason-tip">高力為台灣老牌電機與電動工具馬達、散熱及電源相關製造商，股價基期高、流通籌碼相對集中。今日漲停推測受族群買盤推升，並伴隨高價股的資金追逐。<div class="tip-cta">點擊查看籌碼分析 ↓</div></div>
+          
+          <a href="stock/20261229/8996.html">
+            <div class="stock-header">
+              <div><span class="stock-name">高力</span><span class="stock-code">8996</span></div>
+              <div class="stock-price">
+                <div class="stock-close up">$1245.0</div>
+                <div class="stock-change up">+110.00 (9.69%)</div>
+              </div>
+            </div>
+            <div class="stock-meta">
+              <span>成交量 2,126張</span>
+              <span class="badge up">漲停</span>
+            </div>
+          </a>
+        </div>
+        
+        <div class="stock-card" data-code="6609">
+          
+          <div class="reason-tip">瀧澤科專注於精密電機與馬達相關零組件，屬於電機機械細分領域。今日漲停推測為族群題材延燒，個股跟隨類股走強。<div class="tip-cta">點擊查看籌碼分析 ↓</div></div>
+          
+          <a href="stock/20261229/6609.html">
+            <div class="stock-header">
+              <div><span class="stock-name">瀧澤科</span><span class="stock-code">6609</span></div>
+              <div class="stock-price">
+                <div class="stock-close up">$43.1</div>
+                <div class="stock-change up">+3.90 (9.95%)</div>
+              </div>
+            </div>
+            <div class="stock-meta">
+              <span>成交量 806張</span>
+              <span class="badge up">漲停</span>
+            </div>
+          </a>
+        </div>
+        
+        <div class="stock-card" data-code="8431">
+          
+          <div class="reason-tip">匯鑽科為台灣電機零件與精密加工相關廠商，規模較小、籌碼彈性高。今日漲停推測為族群內小型股的題材性買盤，放大了短線波動。<div class="tip-cta">點擊查看籌碼分析 ↓</div></div>
+          
+          <a href="stock/20261229/8431.html">
+            <div class="stock-header">
+              <div><span class="stock-name">匯鑽科</span><span class="stock-code">8431</span></div>
+              <div class="stock-price">
+                <div class="stock-close up">$51.7</div>
+                <div class="stock-change up">+4.70 (10.00%)</div>
+              </div>
+            </div>
+            <div class="stock-meta">
+              <span>成交量 1,945張</span>
+              <span class="badge up">漲停</span>
+            </div>
+          </a>
+        </div>
+        
+      </div>
+    </div>
+    
+    <div class="concept-section">
+      <div class="concept-title" onclick="toggleConcept(this)">
+        <span class="icon">💡</span>
+        <span>LED／光電</span>
+        <span class="count">5檔</span>
+        <span class="chevron">▼</span>
+      </div>
+      
+      <div class="concept-reason">LED／光電族群今日集體漲停，屬於同一題材下的族群性走強，個股皆與LED照明、光電元件或相關材料與設備有關聯。</div>
+      
+      <div class="stock-grid">
+        
+        <div class="stock-card" data-code="2426">
+          
+          <div class="reason-tip">鼎元為LED照明與光電相關公司，屬於族群同步走強的一員；今日漲停推測主要受族群題材帶動，資金追捧同類股所致。<div class="tip-cta">點擊查看籌碼分析 ↓</div></div>
+          
+          <a href="stock/20261229/2426.html">
+            <div class="stock-header">
+              <div><span class="stock-name">鼎元</span><span class="stock-code">2426</span></div>
+              <div class="stock-price">
+                <div class="stock-close up">$57.7</div>
+                <div class="stock-change up">+5.20 (9.90%)</div>
+              </div>
+            </div>
+            <div class="stock-meta">
+              <span>成交量 5,550張</span>
+              <span class="badge up">漲停</span>
+            </div>
+          </a>
+        </div>
+        
+        <div class="stock-card" data-code="2491">
+          
+          <div class="reason-tip">吉祥全為光電與顯示相關零組件供應商，屬於LED／光電族群；今日漲停推測為族群題材延續，帶動股價跟漲。<div class="tip-cta">點擊查看籌碼分析 ↓</div></div>
+          
+          <a href="stock/20261229/2491.html">
+            <div class="stock-header">
+              <div><span class="stock-name">吉祥全</span><span class="stock-code">2491</span></div>
+              <div class="stock-price">
+                <div class="stock-close up">$26.25</div>
+                <div class="stock-change up">+2.35 (9.83%)</div>
+              </div>
+            </div>
+            <div class="stock-meta">
+              <span>成交量 309張</span>
+              <span class="badge up">漲停</span>
+            </div>
+          </a>
+        </div>
+        
+        <div class="stock-card" data-code="5243">
+          
+          <div class="reason-tip">乙盛-KY為LED與光電相關製程設備及材料的供應商，屬於族群成員；今日漲停推測與同族群資金集中買進有關。<div class="tip-cta">點擊查看籌碼分析 ↓</div></div>
+          
+          <a href="stock/20261229/5243.html">
+            <div class="stock-header">
+              <div><span class="stock-name">乙盛-KY</span><span class="stock-code">5243</span></div>
+              <div class="stock-price">
+                <div class="stock-close up">$78.6</div>
+                <div class="stock-change up">+7.10 (9.93%)</div>
+              </div>
+            </div>
+            <div class="stock-meta">
+              <span>成交量 1,767張</span>
+              <span class="badge up">漲停</span>
+            </div>
+          </a>
+        </div>
+        
+        <div class="stock-card" data-code="6706">
+          
+          <div class="reason-tip">惠特為LED與光電相關的設備及製程業者，位於光電供應鏈上游；今日漲停推測受族群題材與股價波動帶動，買盤追價明顯。<div class="tip-cta">點擊查看籌碼分析 ↓</div></div>
+          
+          <a href="stock/20261229/6706.html">
+            <div class="stock-header">
+              <div><span class="stock-name">惠特</span><span class="stock-code">6706</span></div>
+              <div class="stock-price">
+                <div class="stock-close up">$102.0</div>
+                <div class="stock-change up">+9.20 (9.91%)</div>
+              </div>
+            </div>
+            <div class="stock-meta">
+              <span>成交量 1,417張</span>
+              <span class="badge up">漲停</span>
+            </div>
+          </a>
+        </div>
+        
+        <div class="stock-card" data-code="3339">
+          
+          <div class="reason-tip">泰谷為LED與光電相關零組件及照明產品廠商；今日漲停推測為族群同步上攻，屬於跟漲型走勢。<div class="tip-cta">點擊查看籌碼分析 ↓</div></div>
+          
+          <a href="stock/20261229/3339.html">
+            <div class="stock-header">
+              <div><span class="stock-name">泰谷</span><span class="stock-code">3339</span></div>
+              <div class="stock-price">
+                <div class="stock-close up">$25.95</div>
+                <div class="stock-change up">+2.35 (9.96%)</div>
+              </div>
+            </div>
+            <div class="stock-meta">
+              <span>成交量 328張</span>
+              <span class="badge up">漲停</span>
+            </div>
+          </a>
+        </div>
+        
+      </div>
+    </div>
+    
+    <div class="concept-section">
+      <div class="concept-title" onclick="toggleConcept(this)">
+        <span class="icon">🔬</span>
+        <span>光通訊／矽光子</span>
+        <span class="count">5檔</span>
+        <span class="chevron">▼</span>
+      </div>
+      
+      <div class="concept-reason">光通訊／矽光子族群今日集體漲停，屬於AI資料中心高速傳輸需求帶動的題材延續。本族群涵蓋光收發模組、光通訊元件與光纖主動元件等環節，為AI算力擴張下的主要受惠鏈之一。</div>
+      
+      <div class="stock-grid">
+        
+        <div class="stock-card" data-code="6451">
+          
+          <div class="reason-tip">訊芯-KY專注光通訊模組與光收發元件，位於光模組供應鏈中段。今日漲停推測為族群資金追捧下的同步跟漲，帶動短線買盤進場。<div class="tip-cta">點擊查看籌碼分析 ↓</div></div>
+          
+          <a href="stock/20261229/6451.html">
+            <div class="stock-header">
+              <div><span class="stock-name">訊芯-KY</span><span class="stock-code">6451</span></div>
+              <div class="stock-price">
+                <div class="stock-close up">$195.5</div>
+                <div class="stock-change up">+17.50 (9.83%)</div>
+              </div>
+            </div>
+            <div class="stock-meta">
+              <span>成交量 1,043張</span>
+              <span class="badge up">漲停</span>
+            </div>
+          </a>
+        </div>
+        
+        <div class="stock-card" data-code="3234">
+          
+          <div class="reason-tip">光環為光通訊與網通元件供應商，在光模組相關鏈中具一定地位。今日漲停推測反映市場對光通訊族群的整體追價，帶動跟進買盤。<div class="tip-cta">點擊查看籌碼分析 ↓</div></div>
+          
+          <a href="stock/20261229/3234.html">
+            <div class="stock-header">
+              <div><span class="stock-name">光環</span><span class="stock-code">3234</span></div>
+              <div class="stock-price">
+                <div class="stock-close up">$118.0</div>
+                <div class="stock-change up">+10.50 (9.77%)</div>
+              </div>
+            </div>
+            <div class="stock-meta">
+              <span>成交量 2,453張</span>
+              <span class="badge up">漲停</span>
+            </div>
+          </a>
+        </div>
+        
+        <div class="stock-card" data-code="3363">
+          
+          <div class="reason-tip">上詮為光通訊主動元件與光纖相關廠商，屬於光通訊產業鏈的關鍵零組件環節。今日漲停推測為族群題材延燒，吸引資金轉向此類標的。<div class="tip-cta">點擊查看籌碼分析 ↓</div></div>
+          
+          <a href="stock/20261229/3363.html">
+            <div class="stock-header">
+              <div><span class="stock-name">上詮</span><span class="stock-code">3363</span></div>
+              <div class="stock-price">
+                <div class="stock-close up">$244.0</div>
+                <div class="stock-change up">+22.00 (9.91%)</div>
+              </div>
+            </div>
+            <div class="stock-meta">
+              <span>成交量 2,692張</span>
+              <span class="badge up">漲停</span>
+            </div>
+          </a>
+        </div>
+        
+        <div class="stock-card" data-code="4979">
+          
+          <div class="reason-tip">華星光為光纖與光通訊元件廠商，供應光模組與光纖連接相關產品。今日漲停推測受矽光子與高速光傳輸題材帶動，族群買盤集中湧入。<div class="tip-cta">點擊查看籌碼分析 ↓</div></div>
+          
+          <a href="stock/20261229/4979.html">
+            <div class="stock-header">
+              <div><span class="stock-name">華星光</span><span class="stock-code">4979</span></div>
+              <div class="stock-price">
+                <div class="stock-close up">$294.5</div>
+                <div class="stock-change up">+26.50 (9.89%)</div>
+              </div>
+            </div>
+            <div class="stock-meta">
+              <span>成交量 9,820張</span>
+              <span class="badge up">漲停</span>
+            </div>
+          </a>
+        </div>
+        
+        <div class="stock-card" data-code="7717">
+          
+          <div class="reason-tip">萊德光電-KY為光通訊相關元件廠商，股價基期較高，屬於族群內的高價指標股。今日漲停推測為光通訊族群強勢表態下，資金集中追逐的結果。<div class="tip-cta">點擊查看籌碼分析 ↓</div></div>
+          
+          <a href="stock/20261229/7717.html">
+            <div class="stock-header">
+              <div><span class="stock-name">萊德光電-KY</span><span class="stock-code">7717</span></div>
+              <div class="stock-price">
+                <div class="stock-close up">$748.0</div>
+                <div class="stock-change up">+68.00 (10.00%)</div>
+              </div>
+            </div>
+            <div class="stock-meta">
+              <span>成交量 329張</span>
+              <span class="badge up">漲停</span>
+            </div>
+          </a>
+        </div>
+        
+      </div>
+    </div>
+    
+    <div class="concept-section">
+      <div class="concept-title" onclick="toggleConcept(this)">
+        <span class="icon">🏭</span>
+        <span>半導體</span>
+        <span class="count">4檔</span>
+        <span class="chevron">▼</span>
+      </div>
+      
+      <div class="concept-reason">半導體族群4支漲停，多屬化合物半導體與半導體設備/特殊材料相關個股，族群同步走強，推測為市場對半導體景氣與相關題材的資金追捧所致。</div>
+      
+      <div class="stock-grid">
+        
+        <div class="stock-card" data-code="3450">
+          
+          <div class="reason-tip">聯鈞為LED與光通訊元件廠，主力產品包含光通訊與感測相關元件，屬半導體光電供應鏈。今日漲停推測與光通訊及半導體族群同步轉強、資金輪動有關。<div class="tip-cta">點擊查看籌碼分析 ↓</div></div>
+          
+          <a href="stock/20261229/3450.html">
+            <div class="stock-header">
+              <div><span class="stock-name">聯鈞</span><span class="stock-code">3450</span></div>
+              <div class="stock-price">
+                <div class="stock-close up">$273.0</div>
+                <div class="stock-change up">+24.50 (9.86%)</div>
+              </div>
+            </div>
+            <div class="stock-meta">
+              <span>成交量 3,686張</span>
+              <span class="badge up">漲停</span>
+            </div>
+          </a>
+        </div>
+        
+        <div class="stock-card" data-code="6854">
+          
+          <div class="reason-tip">錼創科技-KY創為微型LED顯示技術公司，技術源自友達與聚錠等概念，屬新型顯示與半導體光電領域。今日漲停推測與微型LED題材受市場關注、族群資金湧入有關。<div class="tip-cta">點擊查看籌碼分析 ↓</div></div>
+          
+          <a href="stock/20261229/6854.html">
+            <div class="stock-header">
+              <div><span class="stock-name">錼創科技-KY創</span><span class="stock-code">6854</span></div>
+              <div class="stock-price">
+                <div class="stock-close up">$56.8</div>
+                <div class="stock-change up">+5.10 (9.86%)</div>
+              </div>
+            </div>
+            <div class="stock-meta">
+              <span>成交量 224張</span>
+              <span class="badge up">漲停</span>
+            </div>
+          </a>
+        </div>
+        
+        <div class="stock-card" data-code="3105">
+          
+          <div class="reason-tip">穩懋為砷化鎵晶圓代工龍頭，主要服務射頻元件客戶，在化合物半導體領域地位領先。今日漲停推測與族群走強及射頻與化合物半導體需求題材的資金追捧有關。<div class="tip-cta">點擊查看籌碼分析 ↓</div></div>
+          
+          <a href="stock/20261229/3105.html">
+            <div class="stock-header">
+              <div><span class="stock-name">穩懋</span><span class="stock-code">3105</span></div>
+              <div class="stock-price">
+                <div class="stock-close up">$577.0</div>
+                <div class="stock-change up">+52.00 (9.90%)</div>
+              </div>
+            </div>
+            <div class="stock-meta">
+              <span>成交量 30,646張</span>
+              <span class="badge up">漲停</span>
+            </div>
+          </a>
+        </div>
+        
+        <div class="stock-card" data-code="7734">
+          
+          <div class="reason-tip">印能科技為半導體與面板製程設備及清洗相關設備供應商，位於半導體設備供應鏈。今日漲停推測與半導體設備族群同步走強、資金集中於設備股有關。<div class="tip-cta">點擊查看籌碼分析 ↓</div></div>
+          
+          <a href="stock/20261229/7734.html">
+            <div class="stock-header">
+              <div><span class="stock-name">印能科技</span><span class="stock-code">7734</span></div>
+              <div class="stock-price">
+                <div class="stock-close up">$1580.0</div>
+                <div class="stock-change up">+140.00 (9.72%)</div>
+              </div>
+            </div>
+            <div class="stock-meta">
+              <span>成交量 138張</span>
+              <span class="badge up">漲停</span>
+            </div>
+          </a>
+        </div>
+        
+      </div>
+    </div>
+    
+    <div class="concept-section">
+      <div class="concept-title" onclick="toggleConcept(this)">
+        <span class="icon">🔧</span>
+        <span>電子零組件</span>
+        <span class="count">4檔</span>
+        <span class="chevron">▼</span>
+      </div>
+      
+      <div class="concept-reason">電子零組件族群同日出現 4 檔漲停，屬於族群性的同步走強。這些個股分屬不同細分領域，漲停集中出現，較可能反映資金輪動至該族群，而非單一個股事件。</div>
+      
+      <div class="stock-grid">
+        
+        <div class="stock-card" data-code="6205">
+          
+          <div class="reason-tip">詮欣為電子零組件族群成員，今日漲停可能跟隨族群資金流入而同步走強，個股層面的獨立利多需進一步確認。<div class="tip-cta">點擊查看籌碼分析 ↓</div></div>
+          
+          <a href="stock/20261229/6205.html">
+            <div class="stock-header">
+              <div><span class="stock-name">詮欣</span><span class="stock-code">6205</span></div>
+              <div class="stock-price">
+                <div class="stock-close up">$64.1</div>
+                <div class="stock-change up">+5.80 (9.95%)</div>
+              </div>
+            </div>
+            <div class="stock-meta">
+              <span>成交量 706張</span>
+              <span class="badge up">漲停</span>
+            </div>
+          </a>
+        </div>
+        
+        <div class="stock-card" data-code="6538">
+          
+          <div class="reason-tip">倉和屬電子零組件族群，今日漲停推測是族群題材帶動的跟漲，以低價股的買盤集中為主要動能。<div class="tip-cta">點擊查看籌碼分析 ↓</div></div>
+          
+          <a href="stock/20261229/6538.html">
+            <div class="stock-header">
+              <div><span class="stock-name">倉和</span><span class="stock-code">6538</span></div>
+              <div class="stock-price">
+                <div class="stock-close up">$171.5</div>
+                <div class="stock-change up">+15.50 (9.94%)</div>
+              </div>
+            </div>
+            <div class="stock-meta">
+              <span>成交量 1,433張</span>
+              <span class="badge up">漲停</span>
+            </div>
+          </a>
+        </div>
+        
+        <div class="stock-card" data-code="6727">
+          
+          <div class="reason-tip">亞泰金屬為金屬加工相關之電子零組件供應商，今日漲停可能是族群資金推升，股價本身屬高價股，漲停表現較顯著。<div class="tip-cta">點擊查看籌碼分析 ↓</div></div>
+          
+          <a href="stock/20261229/6727.html">
+            <div class="stock-header">
+              <div><span class="stock-name">亞泰金屬</span><span class="stock-code">6727</span></div>
+              <div class="stock-price">
+                <div class="stock-close up">$244.5</div>
+                <div class="stock-change up">+22.00 (9.89%)</div>
+              </div>
+            </div>
+            <div class="stock-meta">
+              <span>成交量 1,980張</span>
+              <span class="badge up">漲停</span>
+            </div>
+          </a>
+        </div>
+        
+        <div class="stock-card" data-code="8071">
+          
+          <div class="reason-tip">能率網通屬網通相關電子零組件，今日漲停推測與族群同步走強有關，屬跟隨性質的買盤推動。<div class="tip-cta">點擊查看籌碼分析 ↓</div></div>
+          
+          <a href="stock/20261229/8071.html">
+            <div class="stock-header">
+              <div><span class="stock-name">能率網通</span><span class="stock-code">8071</span></div>
+              <div class="stock-price">
+                <div class="stock-close up">$20.6</div>
+                <div class="stock-change up">+1.85 (9.87%)</div>
+              </div>
+            </div>
+            <div class="stock-meta">
+              <span>成交量 1,183張</span>
+              <span class="badge up">漲停</span>
+            </div>
+          </a>
+        </div>
+        
+      </div>
+    </div>
+    
+    <div class="concept-section">
+      <div class="concept-title" onclick="toggleConcept(this)">
+        <span class="icon">📊</span>
+        <span>其他</span>
+        <span class="count">4檔</span>
+        <span class="chevron">▼</span>
+      </div>
+      
+      <div class="concept-reason">「其他」族群本日4檔同步漲停，橫跨遊艇、休閒、電子零組件與其他製造等多元產業，缺乏單一明確族群共振，多屬個股題材或籌碼面推動。</div>
+      
+      <div class="stock-grid">
+        
+        <div class="stock-card" data-code="7822">
+          
+          <div class="reason-tip">倍利科為台灣電子／工業用精密零組件與設備相關的中小型公司，股價本身屬高價股；本日漲停推測受短線資金追捧、題材話題或籌碼面影響所致。<div class="tip-cta">點擊查看籌碼分析 ↓</div></div>
+          
+          <a href="stock/20261229/7822.html">
+            <div class="stock-header">
+              <div><span class="stock-name">倍利科</span><span class="stock-code">7822</span></div>
+              <div class="stock-price">
+                <div class="stock-close up">$467.5</div>
+                <div class="stock-change up">+42.50 (10.00%)</div>
+              </div>
+            </div>
+            <div class="stock-meta">
+              <span>成交量 223張</span>
+              <span class="badge up">漲停</span>
+            </div>
+          </a>
+        </div>
+        
+        <div class="stock-card" data-code="8478">
+          
+          <div class="reason-tip">東哥遊艇主要經營遊艇製造與銷售，屬休閒運動產業；本日漲停推測受休閒產業題材或買盤推升帶動。<div class="tip-cta">點擊查看籌碼分析 ↓</div></div>
+          
+          <a href="stock/20261229/8478.html">
+            <div class="stock-header">
+              <div><span class="stock-name">東哥遊艇</span><span class="stock-code">8478</span></div>
+              <div class="stock-price">
+                <div class="stock-close up">$129.0</div>
+                <div class="stock-change up">+11.50 (9.79%)</div>
+              </div>
+            </div>
+            <div class="stock-meta">
+              <span>成交量 113張</span>
+              <span class="badge up">漲停</span>
+            </div>
+          </a>
+        </div>
+        
+        <div class="stock-card" data-code="7584">
+          
+          <div class="reason-tip">樂意為台灣中小型公司，業務以電子或工業相關製造為主；本日漲停推測由短線題材輪動或成交量放大所帶動。<div class="tip-cta">點擊查看籌碼分析 ↓</div></div>
+          
+          <a href="stock/20261229/7584.html">
+            <div class="stock-header">
+              <div><span class="stock-name">樂意</span><span class="stock-code">7584</span></div>
+              <div class="stock-price">
+                <div class="stock-close up">$34.3</div>
+                <div class="stock-change up">+3.10 (9.94%)</div>
+              </div>
+            </div>
+            <div class="stock-meta">
+              <span>成交量 83張</span>
+              <span class="badge up">漲停</span>
+            </div>
+          </a>
+        </div>
+        
+        <div class="stock-card" data-code="8937">
+          
+          <div class="reason-tip">合騏為台灣中小型公司，主要從事工業或電子相關業務；本日漲停推測受族群輪動或個股題材資金進駐影響。<div class="tip-cta">點擊查看籌碼分析 ↓</div></div>
+          
+          <a href="stock/20261229/8937.html">
+            <div class="stock-header">
+              <div><span class="stock-name">合騏*</span><span class="stock-code">8937</span></div>
+              <div class="stock-price">
+                <div class="stock-close up">$33.85</div>
+                <div class="stock-change up">+3.05 (9.90%)</div>
+              </div>
+            </div>
+            <div class="stock-meta">
+              <span>成交量 1,312張</span>
+              <span class="badge up">漲停</span>
+            </div>
+          </a>
+        </div>
+        
+      </div>
+    </div>
+    
+    <div class="concept-section">
+      <div class="concept-title" onclick="toggleConcept(this)">
+        <span class="icon">🧠</span>
+        <span>IC設計／AI邊緣運算</span>
+        <span class="count">3檔</span>
+        <span class="chevron">▼</span>
+      </div>
+      
+      <div class="concept-reason">IC設計／AI邊緣運算族群同步漲停，多為中小型IC設計與邊緣AI相關股。族群整體走強，資金集中於AI應用落地與終端晶片需求題材。</div>
+      
+      <div class="stock-grid">
+        
+        <div class="stock-card" data-code="3014">
+          
+          <div class="reason-tip">聯陽為USB與儲存控制IC設計廠，產品應用於電腦週邊與儲存裝置。今日漲停，推測與族群資金追價及端側AI相關題材帶動有關。<div class="tip-cta">點擊查看籌碼分析 ↓</div></div>
+          
+          <a href="stock/20261229/3014.html">
+            <div class="stock-header">
+              <div><span class="stock-name">聯陽</span><span class="stock-code">3014</span></div>
+              <div class="stock-price">
+                <div class="stock-close up">$135.0</div>
+                <div class="stock-change up">+12.00 (9.76%)</div>
+              </div>
+            </div>
+            <div class="stock-meta">
+              <span>成交量 1,323張</span>
+              <span class="badge up">漲停</span>
+            </div>
+          </a>
+        </div>
+        
+        <div class="stock-card" data-code="3443">
+          
+          <div class="reason-tip">創意為晶片設計服務（ASIC）與IP廠，主要承接客戶先進製程與客製化晶片設計案。今日漲停，推測受AI晶片客製化需求題材與族群走強帶動。<div class="tip-cta">點擊查看籌碼分析 ↓</div></div>
+          
+          <a href="stock/20261229/3443.html">
+            <div class="stock-header">
+              <div><span class="stock-name">創意</span><span class="stock-code">3443</span></div>
+              <div class="stock-price">
+                <div class="stock-close up">$6625.0</div>
+                <div class="stock-change up">+600.00 (9.96%)</div>
+              </div>
+            </div>
+            <div class="stock-meta">
+              <span>成交量 1,485張</span>
+              <span class="badge up">漲停</span>
+            </div>
+          </a>
+        </div>
+        
+        <div class="stock-card" data-code="6907">
+          
+          <div class="reason-tip">雅特力-KY為MCU微控制器設計廠，產品用於工業與物聯網等邊緣裝置。今日漲停，推測與邊緣AI與物聯網晶片題材受市場關注有關。<div class="tip-cta">點擊查看籌碼分析 ↓</div></div>
+          
+          <a href="stock/20261229/6907.html">
+            <div class="stock-header">
+              <div><span class="stock-name">雅特力-KY</span><span class="stock-code">6907</span></div>
+              <div class="stock-price">
+                <div class="stock-close up">$156.0</div>
+                <div class="stock-change up">+14.00 (9.86%)</div>
+              </div>
+            </div>
+            <div class="stock-meta">
+              <span>成交量 5,096張</span>
+              <span class="badge up">漲停</span>
+            </div>
+          </a>
+        </div>
+        
+      </div>
+    </div>
+    
+    <div class="concept-section">
+      <div class="concept-title" onclick="toggleConcept(this)">
+        <span class="icon">📋</span>
+        <span>PCB／CCL</span>
+        <span class="count">3檔</span>
+        <span class="chevron">▼</span>
+      </div>
+      
+      <div class="concept-reason">PCB／CCL（印刷電路板與銅箔基板）族群同日集體漲停。此族群為 AI 伺服器、高速運算與先進封裝相關供應鏈的上游，產品規格（高層數、高速材料、ABF 載板）需求持續被帶動，族群資金集中推升。推測今日為族群性題材輪動帶動，屬同類股聯動走勢。</div>
+      
+      <div class="stock-grid">
+        
+        <div class="stock-card" data-code="3037">
+          
+          <div class="reason-tip">欣興為全球領先的 ABF 載板與 PCB 大廠，產品應用於 AI 與高效能運算晶片封裝，是族群龍頭。今日漲停推測為族群資金集中於龍頭股所致。<div class="tip-cta">點擊查看籌碼分析 ↓</div></div>
+          
+          <a href="stock/20261229/3037.html">
+            <div class="stock-header">
+              <div><span class="stock-name">欣興</span><span class="stock-code">3037</span></div>
+              <div class="stock-price">
+                <div class="stock-close up">$608.0</div>
+                <div class="stock-change up">+55.00 (9.95%)</div>
+              </div>
+            </div>
+            <div class="stock-meta">
+              <span>成交量 16,866張</span>
+              <span class="badge up">漲停</span>
+            </div>
+          </a>
+        </div>
+        
+        <div class="stock-card" data-code="8046">
+          
+          <div class="reason-tip">南電為 ABF 載板主要供應商，主攻 FC-BGA 高階載板，客戶端包含高效能運算晶片。今日漲停推測為同族群聯動，帶動載板題材買盤。<div class="tip-cta">點擊查看籌碼分析 ↓</div></div>
+          
+          <a href="stock/20261229/8046.html">
+            <div class="stock-header">
+              <div><span class="stock-name">南電</span><span class="stock-code">8046</span></div>
+              <div class="stock-price">
+                <div class="stock-close up">$498.5</div>
+                <div class="stock-change up">+45.00 (9.92%)</div>
+              </div>
+            </div>
+            <div class="stock-meta">
+              <span>成交量 12,522張</span>
+              <span class="badge up">漲停</span>
+            </div>
+          </a>
+        </div>
+        
+        <div class="stock-card" data-code="8358">
+          
+          <div class="reason-tip">金居為銅箔供應商，產品用於 CCL 與 PCB 上游材料，受惠高速板與伺服器板需求。今日漲停推測為上游材料題材被帶動，跟隨 PCB／CCL 族群同步走強。<div class="tip-cta">點擊查看籌碼分析 ↓</div></div>
+          
+          <a href="stock/20261229/8358.html">
+            <div class="stock-header">
+              <div><span class="stock-name">金居</span><span class="stock-code">8358</span></div>
+              <div class="stock-price">
+                <div class="stock-close up">$244.0</div>
+                <div class="stock-change up">+22.00 (9.91%)</div>
+              </div>
+            </div>
+            <div class="stock-meta">
+              <span>成交量 6,809張</span>
+              <span class="badge up">漲停</span>
+            </div>
+          </a>
+        </div>
+        
+      </div>
+    </div>
+    
+    <div class="concept-section">
+      <div class="concept-title" onclick="toggleConcept(this)">
+        <span class="icon">🔍</span>
+        <span>半導體檢測／封測</span>
+        <span class="count">3檔</span>
+        <span class="chevron">▼</span>
+      </div>
+      
+      <div class="concept-reason">半導體檢測與封測族群今日同步走強，三檔同步漲停，顯示資金集中於半導體後段製程與測試相關標的。封測與測試服務屬於晶片出貨前後的關鍵環節，族群常因 AI 與先進封裝需求升溫而受到市場關注。推測今日族群性上攻可能與同業消息或資金輪動有關。</div>
+      
+      <div class="stock-grid">
+        
+        <div class="stock-card" data-code="3189">
+          
+          <div class="reason-tip">景碩為 IC 載板製造商，產品應用於高階處理器與記憶體封裝，屬於半導體封裝供應鏈上游關鍵材料。今日漲停推測與先進封裝載板需求預期升溫、族群資金集中有關。<div class="tip-cta">點擊查看籌碼分析 ↓</div></div>
+          
+          <a href="stock/20261229/3189.html">
+            <div class="stock-header">
+              <div><span class="stock-name">景碩</span><span class="stock-code">3189</span></div>
+              <div class="stock-price">
+                <div class="stock-close up">$391.5</div>
+                <div class="stock-change up">+35.50 (9.97%)</div>
+              </div>
+            </div>
+            <div class="stock-meta">
+              <span>成交量 28,450張</span>
+              <span class="badge up">漲停</span>
+            </div>
+          </a>
+        </div>
+        
+        <div class="stock-card" data-code="6830">
+          
+          <div class="reason-tip">汎銓為半導體測試服務業者，提供晶圓與成品測試，屬於晶片出貨前的測試環節。今日漲停推測與測試需求回溫及族群同步走強有關。<div class="tip-cta">點擊查看籌碼分析 ↓</div></div>
+          
+          <a href="stock/20261229/6830.html">
+            <div class="stock-header">
+              <div><span class="stock-name">汎銓</span><span class="stock-code">6830</span></div>
+              <div class="stock-price">
+                <div class="stock-close up">$317.0</div>
+                <div class="stock-change up">+28.50 (9.88%)</div>
+              </div>
+            </div>
+            <div class="stock-meta">
+              <span>成交量 634張</span>
+              <span class="badge up">漲停</span>
+            </div>
+          </a>
+        </div>
+        
+        <div class="stock-card" data-code="3374">
+          
+          <div class="reason-tip">精材專注於晶圓級封裝與影像感測元件封裝，為半導體後段封裝廠。今日漲停推測與先進封裝題材受市場關注，帶動股價跟随族群上漲有關。<div class="tip-cta">點擊查看籌碼分析 ↓</div></div>
+          
+          <a href="stock/20261229/3374.html">
+            <div class="stock-header">
+              <div><span class="stock-name">精材</span><span class="stock-code">3374</span></div>
+              <div class="stock-price">
+                <div class="stock-close up">$266.0</div>
+                <div class="stock-change up">+24.00 (9.92%)</div>
+              </div>
+            </div>
+            <div class="stock-meta">
+              <span>成交量 5,322張</span>
+              <span class="badge up">漲停</span>
+            </div>
+          </a>
+        </div>
+        
+      </div>
+    </div>
+    
+    <div class="concept-section">
+      <div class="concept-title" onclick="toggleConcept(this)">
+        <span class="icon">☀️</span>
+        <span>太陽能／綠能</span>
+        <span class="count">3檔</span>
+        <span class="chevron">▼</span>
+      </div>
+      
+      <div class="concept-reason">泓德能源、富威電力與碩禾同屬太陽能與綠能供應鏈，三股同日漲停，族群性走勢明顯。綠能類股的共同利多在於再生能源裝置需求與電力採購題材，可能是市場資金同步轉向綠能概念股。</div>
+      
+      <div class="stock-grid">
+        
+        <div class="stock-card" data-code="6873">
+          
+          <div class="reason-tip">泓德能源為國內風電與太陽能發電業者，主要經營再生能源電廠開發與售電，屬綠能發電端。今日漲停推測與綠電需求相關題材升溫有關，資金集中買進發電類股。<div class="tip-cta">點擊查看籌碼分析 ↓</div></div>
+          
+          <a href="stock/20261229/6873.html">
+            <div class="stock-header">
+              <div><span class="stock-name">泓德能源</span><span class="stock-code">6873</span></div>
+              <div class="stock-price">
+                <div class="stock-close up">$39.7</div>
+                <div class="stock-change up">+3.60 (9.97%)</div>
+              </div>
+            </div>
+            <div class="stock-meta">
+              <span>成交量 803張</span>
+              <span class="badge up">漲停</span>
+            </div>
+          </a>
+        </div>
+        
+        <div class="stock-card" data-code="6994">
+          
+          <div class="reason-tip">富威電力屬太陽能與綠能相關公司，業務聚焦於太陽能電廠與再生能源領域。今日漲停可能受同族群資金追捧帶動，綠能概念股同步走強。<div class="tip-cta">點擊查看籌碼分析 ↓</div></div>
+          
+          <a href="stock/20261229/6994.html">
+            <div class="stock-header">
+              <div><span class="stock-name">富威電力</span><span class="stock-code">6994</span></div>
+              <div class="stock-price">
+                <div class="stock-close up">$16.55</div>
+                <div class="stock-change up">+1.50 (9.97%)</div>
+              </div>
+            </div>
+            <div class="stock-meta">
+              <span>成交量 1,256張</span>
+              <span class="badge up">漲停</span>
+            </div>
+          </a>
+        </div>
+        
+        <div class="stock-card" data-code="3691">
+          
+          <div class="reason-tip">碩禾為太陽能封裝材料與電子材料供應商，位於太陽能產業鏈上游材料端。今日漲停推測與太陽能產業景氣或族群輪動的資金流入有關，帶動股價強勢表現。<div class="tip-cta">點擊查看籌碼分析 ↓</div></div>
+          
+          <a href="stock/20261229/3691.html">
+            <div class="stock-header">
+              <div><span class="stock-name">碩禾</span><span class="stock-code">3691</span></div>
+              <div class="stock-price">
+                <div class="stock-close up">$128.0</div>
+                <div class="stock-change up">+11.50 (9.87%)</div>
+              </div>
+            </div>
+            <div class="stock-meta">
+              <span>成交量 1,683張</span>
+              <span class="badge up">漲停</span>
+            </div>
+          </a>
+        </div>
+        
+      </div>
+    </div>
+    
+    <div class="concept-section">
+      <div class="concept-title" onclick="toggleConcept(this)">
+        <span class="icon">💊</span>
+        <span>生技醫材</span>
+        <span class="count">2檔</span>
+        <span class="chevron">▼</span>
+      </div>
+      
+      <div class="concept-reason">生技醫材族群今日有 2 檔股票漲停，個股題材各自獨立，族群層級缺乏統一的共同催化劑，推測為資金輪動帶動的族群性買盤。</div>
+      
+      <div class="stock-grid">
+        
+        <div class="stock-card" data-code="6541">
+          
+          <div class="reason-tip">泰福-KY 為國內口腔植牙與牙科醫材相關廠商，今日漲停推測與牙科醫材題材或個別訂單消息有關，但無當日新聞佐證。<div class="tip-cta">點擊查看籌碼分析 ↓</div></div>
+          
+          <a href="stock/20261229/6541.html">
+            <div class="stock-header">
+              <div><span class="stock-name">泰福-KY</span><span class="stock-code">6541</span></div>
+              <div class="stock-price">
+                <div class="stock-close up">$36.65</div>
+                <div class="stock-change up">+3.30 (9.90%)</div>
+              </div>
+            </div>
+            <div class="stock-meta">
+              <span>成交量 336張</span>
+              <span class="badge up">漲停</span>
+            </div>
+          </a>
+        </div>
+        
+        <div class="stock-card" data-code="6733">
+          
+          <div class="reason-tip">博晟生醫為醫療器材與檢驗試劑相關業者，今日漲停推測受醫材族群資金追捧或個別題材帶動，但無當日新聞佐證。<div class="tip-cta">點擊查看籌碼分析 ↓</div></div>
+          
+          <a href="stock/20261229/6733.html">
+            <div class="stock-header">
+              <div><span class="stock-name">博晟生醫</span><span class="stock-code">6733</span></div>
+              <div class="stock-price">
+                <div class="stock-close up">$29.3</div>
+                <div class="stock-change up">+2.65 (9.94%)</div>
+              </div>
+            </div>
+            <div class="stock-meta">
+              <span>成交量 998張</span>
+              <span class="badge up">漲停</span>
+            </div>
+          </a>
+        </div>
+        
+      </div>
+    </div>
+    
+    <div class="concept-section">
+      <div class="concept-title" onclick="toggleConcept(this)">
+        <span class="icon">🔩</span>
+        <span>被動元件</span>
+        <span class="count">2檔</span>
+        <span class="chevron">▼</span>
+      </div>
+      
+      <div class="concept-reason">被動元件族群今日出現 2 檔漲停。被動元件（電容、電阻、電感、石英元件等）為電子零組件供應鏈中的基礎元件，景氣與終端電子產品備料、AI 伺服器與車用電子等需求高度連動，族群齊漲通常反映市場對產業基本面與報價走勢的正向預期。</div>
+      
+      <div class="stock-grid">
+        
+        <div class="stock-card" data-code="5381">
+          
+          <div class="reason-tip">光譜為國內石英元件（晶振）與被動元件相關廠商，屬電子零組件基礎供應鏈。今日漲停推測與族群同步轉強、資金追逐相關題材有關。<div class="tip-cta">點擊查看籌碼分析 ↓</div></div>
+          
+          <a href="stock/20261229/5381.html">
+            <div class="stock-header">
+              <div><span class="stock-name">光譜</span><span class="stock-code">5381</span></div>
+              <div class="stock-price">
+                <div class="stock-close up">$18.4</div>
+                <div class="stock-change up">+1.65 (9.85%)</div>
+              </div>
+            </div>
+            <div class="stock-meta">
+              <span>成交量 336張</span>
+              <span class="badge up">漲停</span>
+            </div>
+          </a>
+        </div>
+        
+        <div class="stock-card" data-code="6173">
+          
+          <div class="reason-tip">信昌電為國內電容器與被動元件廠商，主要產品涵蓋電容相關零組件，應用於消費電子、工控與汽車等領域。今日漲停推測受族群報價與需求預期帶動，股價走勢相對強勢。<div class="tip-cta">點擊查看籌碼分析 ↓</div></div>
+          
+          <a href="stock/20261229/6173.html">
+            <div class="stock-header">
+              <div><span class="stock-name">信昌電</span><span class="stock-code">6173</span></div>
+              <div class="stock-price">
+                <div class="stock-close up">$140.0</div>
+                <div class="stock-change up">+12.50 (9.80%)</div>
+              </div>
+            </div>
+            <div class="stock-meta">
+              <span>成交量 3,943張</span>
+              <span class="badge up">漲停</span>
+            </div>
+          </a>
+        </div>
+        
+      </div>
+    </div>
+    
+    <div class="concept-section">
+      <div class="concept-title" onclick="toggleConcept(this)">
+        <span class="icon">💼</span>
+        <span>個股表現亮點</span>
+        <span class="count">2檔</span>
+        <span class="chevron">▼</span>
+      </div>
+      
+      <div class="concept-reason">佳大與宏致同屬「個股表現亮點」族群，兩者分屬被動元件與連接器／電子零組件領域，今日同步漲停，族群內個股表現突出，可能反映資金集中於基本面具題材性的中小型電子股。</div>
+      
+      <div class="stock-grid">
+        
+        <div class="stock-card" data-code="2033">
+          
+          <div class="reason-tip">佳大為台灣電子零組件與被動元件相關廠商，處於電子產業供應鏈中游。今日漲停推測與產業題材或買盤集中有關，詳細催化劑需另行查證。<div class="tip-cta">點擊查看籌碼分析 ↓</div></div>
+          
+          <a href="stock/20261229/2033.html">
+            <div class="stock-header">
+              <div><span class="stock-name">佳大</span><span class="stock-code">2033</span></div>
+              <div class="stock-price">
+                <div class="stock-close up">$85.9</div>
+                <div class="stock-change up">+7.80 (9.99%)</div>
+              </div>
+            </div>
+            <div class="stock-meta">
+              <span>成交量 2,479張</span>
+              <span class="badge up">漲停</span>
+            </div>
+          </a>
+        </div>
+        
+        <div class="stock-card" data-code="3605">
+          
+          <div class="reason-tip">宏致為連接器與電子零組件廠商，業務與電子設備及通訊相關應用緊密連結。今日漲停推測受產業題材或資金追捧帶動，具體事件需另行查證。<div class="tip-cta">點擊查看籌碼分析 ↓</div></div>
+          
+          <a href="stock/20261229/3605.html">
+            <div class="stock-header">
+              <div><span class="stock-name">宏致</span><span class="stock-code">3605</span></div>
+              <div class="stock-price">
+                <div class="stock-close up">$100.5</div>
+                <div class="stock-change up">+9.10 (9.96%)</div>
+              </div>
+            </div>
+            <div class="stock-meta">
+              <span>成交量 3,671張</span>
+              <span class="badge up">漲停</span>
+            </div>
+          </a>
+        </div>
+        
+      </div>
+    </div>
+    
+  </div>
+</div>
+
+<footer>
+  <div class="container">
+    每個交易日 16:30 自動更新 ｜ 資料來源：臺灣證券交易所 / 證券櫃檯買賣中心 ｜ 僅供研究參考，非投資建議
+  </div>
+</footer>
+
+<script>
+// 族群折疊
+window.toggleConcept = function(titleEl) {
+  titleEl.closest('.concept-section').classList.toggle('collapsed');
+};
+window.toggleAllConcepts = function(btn) {
+  const all = document.querySelectorAll('.concept-section');
+  const anyExpanded = Array.from(all).some(s => !s.classList.contains('collapsed'));
+  all.forEach(s => { anyExpanded ? s.classList.add('collapsed') : s.classList.remove('collapsed'); });
+  btn.textContent = anyExpanded ? '全部展開' : '全部收合';
+};
+window.navigateDate = function(currentDate, direction) {
+  const availableDates = ["20261229", "20261228", "20261224", "20261223", "20261222", "20261221", "20261218", "20261217", "20261216", "20261215", "20261214", "20261211", "20261210", "20261209", "20261208", "20261207", "20261204", "20261203", "20261202", "20261201", "20261130", "20261127", "20261126", "20261125", "20261124", "20261123", "20261120", "20261119", "20261118", "20261117", "20261116", "20261113", "20261112", "20261111", "20261110", "20261109", "20261106", "20261105", "20261104", "20261103", "20261102", "20261030", "20261029", "20261028", "20261027", "20261022", "20261021", "20261020", "20261019", "20261016", "20261015", "20261014", "20261013", "20261012", "20261008", "20261007", "20261006", "20261005", "20261002", "20261001", "20260930", "20260929", "20260924", "20260923", "20260922", "20260921", "20260918", "20260917", "20260916", "20260915", "20260914", "20260911", "20260910", "20260909", "20260908", "20260907", "20260904", "20260903", "20260902", "20260901", "20260831", "20260828", "20260827", "20260826", "20260825", "20260824", "20260821", "20260820", "20260819", "20260818", "20260817", "20260814", "20260813", "20260812", "20260811", "20260810", "20260807", "20260806", "20260805", "20260804", "20260803", "20260731", "20260730", "20260729", "20260728", "20260727", "20260724", "20260723", "20260722", "20260721", "20260720", "20260717", "20260716", "20260715", "20260714", "20260713", "20260709", "20260708", "20260707", "20260706", "20260703", "20260702", "20260701", "20260630", "20260629", "20260626", "20260625", "20260624", "20260623", "20260622", "20260618", "20260617", "20260616", "20260615", "20260612", "20260611", "20260610", "20260609", "20260608", "20260605", "20260604", "20260603", "20260602", "20260601", "20260529", "20260528", "20260527", "20260526", "20260525", "20260522", "20260521", "20260520", "20260519", "20260518", "20260515", "20260513", "20260512", "20260511", "20260508", "20260507", "20260506", "20260505", "20260504", "20260430", "20260429", "20260428", "20260427", "20260424", "20260423", "20260422", "20260421", "20260420", "20260417", "20260416", "20260415", "20260414", "20260413", "20260410", "20260409", "20260408", "20260407", "20260402", "20260401", "20260331", "20260330", "20260327", "20260326", "20260325", "20260324", "20260323", "20260320", "20260319", "20260318", "20260317", "20260316", "20260313", "20260312", "20260311", "20260310", "20260309"];
+  const currentIndex = availableDates.indexOf(currentDate);
+  let targetDate;
+  if (direction === -1 && currentIndex < availableDates.length - 1) {
+    targetDate = availableDates[currentIndex + 1];
+  } else if (direction === 1 && currentIndex > 0) {
+    targetDate = availableDates[currentIndex - 1];
+  }
+  if (targetDate) {
+    if (targetDate === availableDates[0]) {
+      window.location.href = 'index.html';
+    } else {
+      window.location.href = 'index-' + targetDate + '.html';
+    }
+  }
+};
+</script>
+
+<button id="back-to-top" title="回到頂部">↑</button>
+<script>
+// 搜尋自動補全
+(function(){
+  const si = document.getElementById('stock-search');
+  const dd = document.getElementById('search-dropdown');
+  if (!si || !dd) return;
+  function buildStockList() {
+    const stocks = [];
+    document.querySelectorAll('.stock-card[data-code]').forEach(card => {
+      const code = card.dataset.code;
+      const nameEl = card.querySelector('.stock-name');
+      const name = nameEl ? nameEl.textContent.trim() : '';
+      const link = card.querySelector('a');
+      const href = link ? link.getAttribute('href') : null;
+      if (code) stocks.push({ code, name, href });
+    });
+    return stocks;
+  }
+  let stocks = buildStockList();
+  const missEl = document.createElement('div');
+  Object.assign(missEl.style, {
+    position:'fixed', top:'42px', right:'8px', background:'#ED4B9E', color:'#fff',
+    padding:'4px 10px', borderRadius:'8px', fontSize:'11px', zIndex:'10000',
+    opacity:'0', transition:'opacity 0.3s', pointerEvents:'none'
+  });
+  missEl.textContent = '未在今日漲停';
+  document.body.appendChild(missEl);
+  function posDropdown() {
+    const rect = si.getBoundingClientRect();
+    dd.style.left = rect.left + 'px';
+    dd.style.top = (rect.bottom + 4) + 'px';
+    dd.style.minWidth = Math.max(rect.width, 180) + 'px';
+  }
+  function showDropdown(matches) {
+    if (!matches.length) { dd.style.display = 'none'; return; }
+    dd.innerHTML = '';
+    matches.slice(0, 10).forEach(s => {
+      const item = document.createElement('div');
+      item.className = 'sd-item';
+      item.innerHTML = '<span class="sd-name">' + s.name + '</span><span class="sd-code">' + s.code + '</span>';
+      item.addEventListener('mousedown', (e) => {
+        e.preventDefault();
+        dd.style.display = 'none';
+        si.value = '';
+        if (s.href) { window.location.href = s.href; }
+        else { doHighlight(s.code); }
+      });
+      dd.appendChild(item);
+    });
+    posDropdown();
+    dd.style.display = 'block';
+  }
+  function doHighlight(code) {
+    const card = document.querySelector('.stock-card[data-code="' + code + '"]');
+    document.querySelectorAll('.stock-card.search-hit').forEach(c => { c.style.outline = ''; c.classList.remove('search-hit'); });
+    if (card) {
+      const section = card.closest('.concept-section');
+      if (section && section.classList.contains('collapsed')) section.classList.remove('collapsed');
+      si.style.borderColor = '#E7E3EB'; missEl.style.opacity = '0';
+      card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      card.style.outline = '2px solid #1FC7D4'; card.classList.add('search-hit');
+    } else {
+      si.style.borderColor = '#ED4B9E'; missEl.style.opacity = '1';
+      setTimeout(() => { missEl.style.opacity = '0'; }, 2000);
+    }
+  }
+  si.addEventListener('input', () => {
+    const val = si.value.trim();
+    if (!val) { dd.style.display = 'none'; return; }
+    if (!stocks.length) stocks = buildStockList();
+    const filtered = stocks.filter(s => s.code.startsWith(val) || s.name.includes(val));
+    showDropdown(filtered);
+  });
+  si.addEventListener('keydown', e => {
+    if (e.key === 'Enter') { dd.style.display = 'none'; const val = si.value.trim(); if (val.length >= 4) doHighlight(val); }
+    if (e.key === 'Escape') { dd.style.display = 'none'; }
+  });
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.search-wrap')) dd.style.display = 'none';
+  });
+})();
+// 股票卡片 hover 動畫
+document.querySelectorAll('.stock-card a').forEach(card => {
+  card.addEventListener('mouseenter', function() { this.style.transform='translateY(-2px)'; this.style.boxShadow='0 4px 16px rgba(31,199,212,0.25)'; });
+  card.addEventListener('mouseleave', function() { this.style.transform='translateY(0)'; this.style.boxShadow='none'; });
+});
+// 回到頂部
+(function(){
+  const btn = document.getElementById('back-to-top');
+  if (!btn) return;
+  window.addEventListener('scroll', () => { btn.style.display = window.scrollY > 300 ? 'flex' : 'none'; });
+  btn.addEventListener('click', () => { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+})();
+</script>
+</body>
+</html>
